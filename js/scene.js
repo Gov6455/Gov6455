@@ -8,6 +8,54 @@
 (function () {
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const THEME_CANVAS_COLORS = {
+    midnight: {
+      starWarm: [255, 219, 163],
+      starCool: [232, 238, 250],
+      ringOuter: "rgba(207, 216, 230, 0.14)",
+      ringInner: "rgba(245, 185, 66, 0.28)",
+      bead: "#ffdba3",
+      ctaStops: ["rgba(255, 219, 163, 0.58)", "rgba(242, 124, 36, 0.26)", "rgba(255, 255, 255, 0.08)"],
+      ctaRing: "rgba(255, 219, 163, 0.16)",
+      ctaStroke: "rgba(255, 232, 194, 0.35)"
+    },
+    ivory: {
+      starWarm: [185, 90, 30],
+      starCool: [90, 74, 58],
+      ringOuter: "rgba(56, 42, 30, 0.16)",
+      ringInner: "rgba(185, 90, 30, 0.3)",
+      bead: "#b95a1e",
+      ctaStops: ["rgba(255, 224, 178, 0.62)", "rgba(210, 108, 42, 0.28)", "rgba(255, 255, 255, 0.08)"],
+      ctaRing: "rgba(255, 224, 178, 0.2)",
+      ctaStroke: "rgba(255, 236, 204, 0.42)"
+    },
+    crimson: {
+      starWarm: [255, 193, 59],
+      starCool: [255, 150, 130],
+      ringOuter: "rgba(255, 193, 59, 0.16)",
+      ringInner: "rgba(226, 77, 38, 0.36)",
+      bead: "#ffc13b",
+      ctaStops: ["rgba(255, 208, 92, 0.6)", "rgba(226, 77, 38, 0.3)", "rgba(255, 255, 255, 0.08)"],
+      ctaRing: "rgba(255, 208, 92, 0.18)",
+      ctaStroke: "rgba(255, 225, 155, 0.38)"
+    },
+    emerald: {
+      starWarm: [232, 198, 124],
+      starCool: [176, 232, 212],
+      ringOuter: "rgba(176, 232, 212, 0.16)",
+      ringInner: "rgba(232, 198, 124, 0.32)",
+      bead: "#e8c67c",
+      ctaStops: ["rgba(232, 198, 124, 0.56)", "rgba(43, 182, 134, 0.26)", "rgba(255, 255, 255, 0.08)"],
+      ctaRing: "rgba(232, 198, 124, 0.18)",
+      ctaStroke: "rgba(232, 198, 124, 0.36)"
+    }
+  };
+
+  function getPalette() {
+    const t = document.documentElement.dataset.theme || "midnight";
+    return THEME_CANVAS_COLORS[t] || THEME_CANVAS_COLORS.midnight;
+  }
+
   function initHeroOrbit() {
     const canvas = document.getElementById("hero-orbit-canvas");
     if (!canvas || !canvas.getContext) return;
@@ -40,20 +88,21 @@
     }
 
     function draw(t) {
+      const pal = getPalette();
+      const isLight = (document.documentElement.dataset.theme || "midnight") === "ivory";
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle starfield
+      // Subtle starfield / dust motes
       for (const s of stars) {
-        const alpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.001 * s.speed * 100 + s.twinkle));
-        ctx.fillStyle = s.warm
-          ? `rgba(255, 219, 163, ${alpha.toFixed(3)})`
-          : `rgba(232, 238, 250, ${(alpha * 0.78).toFixed(3)})`;
+        const alpha = (isLight ? 0.16 : 0.25) + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.001 * s.speed * 100 + s.twinkle));
+        const rgb = s.warm ? pal.starWarm : pal.starCool;
+        ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(s.warm ? alpha : alpha * 0.75).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x * w + pointerX * 10, s.y * h + pointerY * 8, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Orbiting brass-gold gyroscope rings positioned behind right card
+      // Orbiting gyroscope rings positioned behind right card
       const cx = w > 900 ? w * 0.74 + pointerX * 16 : w * 0.5;
       const cy = w > 900 ? h * 0.48 + pointerY * 12 : h * 0.62;
       const baseR = Math.min(w, h) * (w > 900 ? 0.34 : 0.42);
@@ -62,31 +111,28 @@
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Outer faint ice ring
       ctx.save();
       ctx.rotate(-0.38 + angle * 0.4);
       ctx.scale(1, 0.34);
-      ctx.strokeStyle = "rgba(207, 216, 230, 0.14)";
+      ctx.strokeStyle = pal.ringOuter;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(0, 0, baseR * 1.18, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      // Inner warm brass orbit
       ctx.save();
       ctx.rotate(0.45 - angle * 0.65);
       ctx.scale(1, 0.4);
-      ctx.strokeStyle = "rgba(245, 185, 66, 0.28)";
+      ctx.strokeStyle = pal.ringInner;
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.arc(0, 0, baseR, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Glowing orbital bead
       const bx = Math.cos(angle * 3.2) * baseR;
       const by = Math.sin(angle * 3.2) * baseR;
-      ctx.fillStyle = "#ffdba3";
+      ctx.fillStyle = pal.bead;
       ctx.beginPath();
       ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
       ctx.fill();
@@ -97,6 +143,7 @@
 
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("themechange", () => draw(performance.now()));
     window.addEventListener("pointermove", (e) => {
       pointerX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 1.2;
       pointerY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 1.2;
@@ -150,13 +197,14 @@
       ctx.translate(cx, cy);
       ctx.rotate(rot);
 
+      const pal = getPalette();
       const grad = ctx.createLinearGradient(-R, -R, R, R);
-      grad.addColorStop(0, "rgba(255, 219, 163, 0.58)");
-      grad.addColorStop(0.5, "rgba(242, 124, 36, 0.26)");
-      grad.addColorStop(1, "rgba(255, 255, 255, 0.08)");
+      grad.addColorStop(0, pal.ctaStops[0]);
+      grad.addColorStop(0.5, pal.ctaStops[1]);
+      grad.addColorStop(1, pal.ctaStops[2]);
 
       // Outer wireframe halo
-      ctx.strokeStyle = "rgba(255, 219, 163, 0.16)";
+      ctx.strokeStyle = pal.ctaRing;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(0, 0, R * 0.92, 0, Math.PI * 2);
@@ -175,7 +223,7 @@
       }
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = "rgba(255, 232, 194, 0.35)";
+      ctx.strokeStyle = pal.ctaStroke;
       ctx.stroke();
 
       ctx.restore();
@@ -183,6 +231,7 @@
 
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("themechange", () => draw(performance.now()));
     const observer = new IntersectionObserver((entries) => {
       visible = entries[0]?.isIntersecting ?? false;
     }, { threshold: 0.05 });

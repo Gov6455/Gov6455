@@ -13,6 +13,7 @@ window.ILV_DEFAULT_DATA = {
     email: "hello@ilovevisnagar.in",
     location: "Visnagar, Mehsana · Gujarat 384315",
     pin: "2026",
+    defaultTheme: "midnight",
     stats: {
       reach: "125K+",
       brands: "48+",

@@ -48,6 +48,32 @@
           <button type="button" class="lang-btn" data-lang="hi" title="हिन्दी" aria-pressed="false">हिं</button>
         </div>
 
+        <div class="theme-menu-wrap" id="theme-menu-wrap">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-popover" title="Change theme">
+            <span class="theme-dot-active" aria-hidden="true"></span>
+            <span class="theme-btn-label" data-i18n="theme_btn">Theme</span>
+          </button>
+          <div class="theme-popover" id="theme-popover" role="menu" aria-label="Select color theme" hidden>
+            <p class="theme-popover-title mono-kicker" data-i18n="theme_heading">Choose Theme</p>
+            <button type="button" class="theme-option is-active" data-theme-choice="midnight" role="menuitemradio" aria-checked="true">
+              <span class="theme-swatch swatch-midnight" aria-hidden="true"></span>
+              <span data-i18n="theme_midnight">Brass Night</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="ivory" role="menuitemradio" aria-checked="false">
+              <span class="theme-swatch swatch-ivory" aria-hidden="true"></span>
+              <span data-i18n="theme_ivory">Royal Ivory</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="crimson" role="menuitemradio" aria-checked="false">
+              <span class="theme-swatch swatch-crimson" aria-hidden="true"></span>
+              <span data-i18n="theme_crimson">Garba Ember</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="emerald" role="menuitemradio" aria-checked="false">
+              <span class="theme-swatch swatch-emerald" aria-hidden="true"></span>
+              <span data-i18n="theme_emerald">Heritage Emerald</span>
+            </button>
+          </div>
+        </div>
+
         <button type="button" class="nav-admin-btn" id="open-admin-btn" aria-haspopup="dialog">
           <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="3" y="3" width="6" height="6" rx="1.5"/>
@@ -72,11 +98,35 @@
         <span class="mono-kicker" id="mobile-drawer-handle">@ilovevisnagar</span>
         <button type="button" class="icon-close-btn" id="close-mobile-menu-btn" aria-label="Close menu">&times;</button>
       </div>
-      <div class="mobile-lang-grid" role="group" aria-label="Language switcher mobile">
-        <button type="button" class="lang-chip is-active" data-lang="en">English</button>
-        <button type="button" class="lang-chip" data-lang="hg">Hinglish</button>
-        <button type="button" class="lang-chip" data-lang="gu">ગુજરાતી</button>
-        <button type="button" class="lang-chip" data-lang="hi">हिन्दी</button>
+      <div class="mobile-drawer-group">
+        <span class="mono-kicker mobile-group-label" data-i18n="footer_language">LANGUAGE</span>
+        <div class="mobile-lang-grid" role="group" aria-label="Language switcher mobile">
+          <button type="button" class="lang-chip is-active" data-lang="en">English</button>
+          <button type="button" class="lang-chip" data-lang="hg">Hinglish</button>
+          <button type="button" class="lang-chip" data-lang="gu">ગુજરાતી</button>
+          <button type="button" class="lang-chip" data-lang="hi">हिन्दी</button>
+        </div>
+      </div>
+      <div class="mobile-drawer-group">
+        <span class="mono-kicker mobile-group-label" data-i18n="theme_heading">CHOOSE THEME</span>
+        <div class="mobile-theme-grid" role="group" aria-label="Theme switcher mobile">
+          <button type="button" class="theme-chip is-active" data-theme-choice="midnight">
+            <span class="theme-swatch swatch-midnight" aria-hidden="true"></span>
+            <span data-i18n="theme_midnight">Brass Night</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme-choice="ivory">
+            <span class="theme-swatch swatch-ivory" aria-hidden="true"></span>
+            <span data-i18n="theme_ivory">Royal Ivory</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme-choice="crimson">
+            <span class="theme-swatch swatch-crimson" aria-hidden="true"></span>
+            <span data-i18n="theme_crimson">Garba Ember</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme-choice="emerald">
+            <span class="theme-swatch swatch-emerald" aria-hidden="true"></span>
+            <span data-i18n="theme_emerald">Heritage Emerald</span>
+          </button>
+        </div>
       </div>
       <nav class="mobile-nav-list" aria-label="Mobile navigation">
         <a href="#live-reels" class="mobile-nav-item"><span class="idx">01</span><span data-i18n="nav_live_full">Live Reels</span></a>
@@ -432,6 +482,13 @@
 
       <div class="footer-bottom">
         <span id="footer-copyright">&copy; 2026 @ilovevisnagar · Visnagar, Gujarat</span>
+        <div class="footer-theme-strip" role="group" aria-label="Theme selector">
+          <span class="mono-kicker text-muted-dark" data-i18n="theme_btn">Theme</span>
+          <button type="button" class="footer-swatch-btn is-active" data-theme-choice="midnight" title="Brass Night" aria-label="Brass Night theme"><span class="theme-swatch swatch-midnight"></span></button>
+          <button type="button" class="footer-swatch-btn" data-theme-choice="ivory" title="Royal Ivory" aria-label="Royal Ivory theme"><span class="theme-swatch swatch-ivory"></span></button>
+          <button type="button" class="footer-swatch-btn" data-theme-choice="crimson" title="Garba Ember" aria-label="Garba Ember theme"><span class="theme-swatch swatch-crimson"></span></button>
+          <button type="button" class="footer-swatch-btn" data-theme-choice="emerald" title="Heritage Emerald" aria-label="Heritage Emerald theme"><span class="theme-swatch swatch-emerald"></span></button>
+        </div>
         <span class="mono-kicker text-muted-dark" data-i18n="footer_tagline">LIVE UPDATES · LOCAL STORIES · PROMO STUDIO</span>
       </div>
     </div>
@@ -739,9 +796,20 @@
                   <input type="text" id="st-stat-turnaround" />
                 </div>
               </div>
-              <div class="field">
-                <label for="st-pin">New Owner PIN (leave blank to keep current)</label>
-                <input type="password" id="st-pin" inputmode="numeric" placeholder="New PIN" />
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="st-default-theme">Default Theme (for new visitors)</label>
+                  <select id="st-default-theme">
+                    <option value="midnight">Brass Night</option>
+                    <option value="ivory">Royal Ivory</option>
+                    <option value="crimson">Garba Ember</option>
+                    <option value="emerald">Heritage Emerald</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="st-pin">New Owner PIN (leave blank to keep current)</label>
+                  <input type="password" id="st-pin" inputmode="numeric" placeholder="New PIN" />
+                </div>
               </div>
               <button type="submit" class="btn btn-light-solid btn-sm" data-i18n="save_settings">Save Settings</button>
             </form>

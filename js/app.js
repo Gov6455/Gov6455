@@ -7,10 +7,19 @@
 (function () {
   const STORAGE_KEY = "ilovevisnagar_state_v1";
   const LANG_KEY = "ilovevisnagar_lang_v1";
+  const THEME_KEY = "ilovevisnagar_theme_v1";
+  const VALID_THEMES = ["midnight", "ivory", "crimson", "emerald"];
+  const THEME_META_COLOR = {
+    midnight: "#060918",
+    ivory: "#f5efe4",
+    crimson: "#140608",
+    emerald: "#061814"
+  };
   const SESSION_UNLOCK_KEY = "ilovevisnagar_admin_unlocked";
 
   let state = loadState();
   let lang = loadLang();
+  let theme = loadTheme();
   let activeFilter = "all";
   let searchQuery = "";
   let activeTimelineId = state.liveReels[0]?.id || "";
@@ -70,6 +79,37 @@
     if (cat === "events") return t("cat_events");
     if (cat === "culture") return t("cat_culture");
     return cat || "";
+  }
+
+  function loadTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (VALID_THEMES.includes(saved)) return saved;
+    const def = state?.settings?.defaultTheme;
+    return VALID_THEMES.includes(def) ? def : "midnight";
+  }
+
+  function applyTheme(newTheme, persist = true, toast = false) {
+    if (!VALID_THEMES.includes(newTheme)) newTheme = "midnight";
+    theme = newTheme;
+    if (persist) localStorage.setItem(THEME_KEY, theme);
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", THEME_META_COLOR[theme] || "#060918");
+
+    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+      const active = btn.dataset.themeChoice === theme;
+      btn.classList.toggle("is-active", active);
+      if (btn.getAttribute("role") === "menuitemradio") {
+        btn.setAttribute("aria-checked", String(active));
+      }
+    });
+
+    const hero = document.querySelector(".panel-hero");
+    if (hero) hero.dataset.navTone = theme === "ivory" ? "light" : "dark";
+
+    window.dispatchEvent(new Event("themechange"));
+    if (window._ilvUpdateNavTone) window._ilvUpdateNavTone();
+    if (toast) showToast(t("toast_theme_changed"));
   }
 
   function loadLang() {
@@ -857,6 +897,8 @@
     document.getElementById("st-stat-reach").value = s.stats?.reach || "";
     document.getElementById("st-stat-brands").value = s.stats?.brands || "";
     document.getElementById("st-stat-turnaround").value = s.stats?.turnaround || "";
+    const defSel = document.getElementById("st-default-theme");
+    if (defSel) defSel.value = s.defaultTheme || "midnight";
     document.getElementById("st-pin").value = "";
   }
 
@@ -879,6 +921,7 @@
       navShell.dataset.tone = activeTone;
     }
 
+    window._ilvUpdateNavTone = updateTone;
     window.addEventListener("scroll", updateTone, { passive: true });
     window.addEventListener("resize", updateTone);
     updateTone();
@@ -900,6 +943,32 @@
 
   /* ---------------- Events ---------------- */
   function bindEvents() {
+    // Theme popover & choices
+    const themeWrap = document.getElementById("theme-menu-wrap");
+    const themeToggle = document.getElementById("theme-toggle-btn");
+    const themePopover = document.getElementById("theme-popover");
+    function setThemePopoverOpen(open) {
+      if (!themePopover || !themeToggle) return;
+      themePopover.hidden = !open;
+      themeToggle.setAttribute("aria-expanded", String(open));
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setThemePopoverOpen(themePopover.hidden);
+      });
+    }
+    document.addEventListener("click", (e) => {
+      if (themeWrap && !themeWrap.contains(e.target)) setThemePopoverOpen(false);
+    });
+    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.themeChoice, true, true);
+        setThemePopoverOpen(false);
+        if (btn.classList.contains("theme-chip")) closeMobileDrawer();
+      });
+    });
+
     // Language switchers
     document.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1089,6 +1158,7 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        setThemePopoverOpen(false);
         closeReelModal();
         closeAdminModal();
         closeMobileDrawer();
@@ -1321,6 +1391,8 @@
       state.settings.stats.reach = document.getElementById("st-stat-reach").value.trim();
       state.settings.stats.brands = document.getElementById("st-stat-brands").value.trim();
       state.settings.stats.turnaround = document.getElementById("st-stat-turnaround").value.trim();
+      const defThemeSel = document.getElementById("st-default-theme");
+      if (defThemeSel) state.settings.defaultTheme = defThemeSel.value;
       const newPin = document.getElementById("st-pin").value.trim();
       if (newPin) state.settings.pin = newPin;
       saveState();
@@ -1377,8 +1449,9 @@
   /* ---------------- Boot ---------------- */
   document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
-    applyLanguage(lang, false);
     setupNavToneObserver();
+    applyTheme(theme, false, false);
+    applyLanguage(lang, false);
     startPromoAutoCycle();
   });
 })();

@@ -177,7 +177,14 @@ window.ILV_I18N = {
     lbl_likes: "Likes",
     lbl_saves: "Shares / Saves",
     lbl_summary: "Result / Summary",
-    empty_inquiries: "No booking inquiries yet. Test the form on the page to see them arrive here!"
+    empty_inquiries: "No booking inquiries yet. Test the form on the page to see them arrive here!",
+    theme_btn: "Theme",
+    theme_heading: "Choose Theme",
+    theme_midnight: "Brass Night",
+    theme_ivory: "Royal Ivory",
+    theme_crimson: "Garba Ember",
+    theme_emerald: "Heritage Emerald",
+    toast_theme_changed: "Theme updated!"
   },
 
   hg: {
@@ -353,7 +360,14 @@ window.ILV_I18N = {
     lbl_likes: "Likes",
     lbl_saves: "Shares / Saves",
     lbl_summary: "Result / Summary",
-    empty_inquiries: "Abhi koi inquiry nahi hai. Page par booking form submit karke check karo!"
+    empty_inquiries: "Abhi koi inquiry nahi hai. Page par booking form submit karke check karo!",
+    theme_btn: "Theme",
+    theme_heading: "Theme Chuno",
+    theme_midnight: "Brass Night",
+    theme_ivory: "Royal Ivory",
+    theme_crimson: "Garba Ember",
+    theme_emerald: "Heritage Emerald",
+    toast_theme_changed: "Theme badal gayi!"
   },
 
   gu: {
@@ -529,7 +543,14 @@ window.ILV_I18N = {
     lbl_likes: "લાઇક્સ",
     lbl_saves: "શેર / સેવ",
     lbl_summary: "પરિણામ / સારાંશ",
-    empty_inquiries: "હજી કોઈ અરજી આવી નથી. પેજ પરથી બુકિંગ ફોર્મ ભરીને ચકાસો!"
+    empty_inquiries: "હજી કોઈ અરજી આવી નથી. પેજ પરથી બુકિંગ ફોર્મ ભરીને ચકાસો!",
+    theme_btn: "થીમ",
+    theme_heading: "થીમ પસંદ કરો",
+    theme_midnight: "બ્રાસ નાઇટ",
+    theme_ivory: "રોયલ આઇવરી",
+    theme_crimson: "ગરબા એમ્બર",
+    theme_emerald: "હેરિટેજ એમેરાલ્ડ",
+    toast_theme_changed: "થીમ બદલાઈ ગઈ!"
   },
 
   hi: {
@@ -705,6 +726,13 @@ window.ILV_I18N = {
     lbl_likes: "लाइक्स",
     lbl_saves: "शेयर / सेव",
     lbl_summary: "परिणाम / सारांश",
-    empty_inquiries: "अभी कोई पूछताछ नहीं आई है। पेज पर बुकिंग फॉर्म सबमिट करके जांचें!"
+    empty_inquiries: "अभी कोई पूछताछ नहीं आई है। पेज पर बुकिंग फॉर्म सबमिट करके जांचें!",
+    theme_btn: "थीम",
+    theme_heading: "थीम चुनें",
+    theme_midnight: "ब्रास नाइट",
+    theme_ivory: "रॉयल आइवरी",
+    theme_crimson: "गरबा एम्बर",
+    theme_emerald: "हेरिटेज एमराल्ड",
+    toast_theme_changed: "थीम बदल गई!"
   }
 };
