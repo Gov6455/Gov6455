@@ -352,12 +352,13 @@ window.ILV_DEFAULT_DATA = {
 
   /* Owner-controlled viewer visibility (Live Cloud Admin can publish this to all visitors) */
   visibility: {
+    gate: true,
     hero: true,
     live: true,
     statement: true,
-    promos: true,
     packages: true,
     book: true,
+    story: true,
     footer: true
   },
 

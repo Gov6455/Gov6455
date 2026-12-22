@@ -9,15 +9,34 @@
   <link rel="icon" type="image/png" href="assets/logo-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <meta property="og:title" content="@ilovevisnagar — Live Reels & Promotion Hub" />
-  <meta property="og:description" content="Catch live reels from Visnagar, explore sponsored promotions, and book your business feature in minutes." />
+  <meta property="og:description" content="Catch live reels from Visnagar, walk through Harichand Gate's story, and book your business feature in minutes." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gov6455.github.io/Gov6455/" />
+  <meta property="og:site_name" content="@ilovevisnagar" />
+  <meta property="og:image" content="https://gov6455.github.io/Gov6455/assets/hero_visnagar_night.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="@ilovevisnagar — Live Reels & Promotion Hub" />
+  <meta name="twitter:description" content="Live reels, the Visnagar story at Harichand Gate, and business promotion booking — straight from the @ilovevisnagar desk." />
+  <meta name="twitter:image" content="https://gov6455.github.io/Gov6455/assets/hero_visnagar_night.jpg" />
+  <link rel="preload" as="image" href="assets/hero_visnagar_3darwaja.jpg" />
+  <link rel="preload" as="image" href="assets/hero_visnagar_night.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/premium3d.css" />
+  <link rel="stylesheet" href="css/story.css" />
 </head>
 <body>
+  <div class="ilv-preloader" id="ilv-preloader" aria-hidden="true">
+    <div class="ilv-preloader-inner">
+      <img src="assets/logo.png" alt="" class="ilv-preloader-logo" onerror="this.style.display='none';" />
+      <span class="ilv-preloader-name">@ilovevisnagar</span>
+      <span class="ilv-preloader-line"><span></span></span>
+    </div>
+  </div>
   <div class="grain-layer" aria-hidden="true"></div>
   <a href="#live-reels" class="skip-link" data-i18n="skip_link">Skip to live reels</a>
 
@@ -37,8 +56,8 @@
       </a>
 
       <div class="nav-links" id="nav-links">
+        <a href="#visnagar-story" class="nav-link" data-i18n="nav_story">Story</a>
         <a href="#live-reels" class="nav-link" data-i18n="nav_live">Live</a>
-        <a href="#promotions" class="nav-link" data-i18n="nav_promos">Promos</a>
         <a href="#packages" class="nav-link" data-i18n="nav_packages">Packages</a>
         <a href="#book" class="nav-link" data-i18n="nav_book">Book</a>
       </div>
@@ -148,8 +167,8 @@
         </div>
       </div>
       <nav class="mobile-nav-list" aria-label="Mobile navigation">
-        <a href="#live-reels" class="mobile-nav-item"><span class="idx">01</span><span data-i18n="nav_live_full">Live Reels</span></a>
-        <a href="#promotions" class="mobile-nav-item"><span class="idx">02</span><span data-i18n="nav_promos_full">Promo Showcase</span></a>
+        <a href="#visnagar-story" class="mobile-nav-item"><span class="idx">01</span><span data-i18n="nav_story_full">Visnagar Story</span></a>
+        <a href="#live-reels" class="mobile-nav-item"><span class="idx">02</span><span data-i18n="nav_live_full">Live Reels</span></a>
         <a href="#packages" class="mobile-nav-item"><span class="idx">03</span><span data-i18n="nav_packages_full">Packages &amp; Pricing</span></a>
         <a href="#book" class="mobile-nav-item"><span class="idx">04</span><span data-i18n="nav_book_full">Book a Promotion</span></a>
       </nav>
@@ -161,6 +180,31 @@
   </div>
 
   <main id="top" class="page-frame">
+    <!-- PANEL 0: THREE DARWAJA GATE ENTRY (scroll to open) -->
+    <section class="panel panel-entry" id="entry-gate" data-section="gate" data-nav-tone="dark" aria-labelledby="story-gate-title">
+      <!-- Cinematic gate reveal -->
+      <div class="story-gate" id="story-gate">
+        <div class="story-gate-stage" id="story-gate-stage">
+          <div class="gate-backdrop" aria-hidden="true">
+            <img src="assets/hero_visnagar_night.jpg" alt="" loading="lazy" />
+            <div class="gate-glow"></div>
+            <div class="gate-embers" id="gate-embers"></div>
+          </div>
+          <div class="gate-door gate-door-left" aria-hidden="true"><span class="gate-arch-ornament"></span></div>
+          <div class="gate-door gate-door-right" aria-hidden="true"><span class="gate-arch-ornament"></span></div>
+          <div class="gate-copy">
+            <p class="mono-kicker text-gold" data-i18n="story_gate_kicker">THE VISNAGAR STORY</p>
+            <h2 class="display-xl" id="story-gate-title" data-i18n="story_gate_title">Three gates. A thousand stories.</h2>
+            <p class="gate-sub" data-i18n="story_gate_sub">Scroll to open the gates of Visnagar.</p>
+          </div>
+          <button type="button" class="gate-open-hint" id="gate-enter-btn">
+            <span class="mono-kicker" data-i18n="story_open_hint">Keep scrolling to enter</span>
+            <span class="gate-scroll-line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- PANEL 1: NOCTURNAL HERO STAGE -->
     <section class="panel panel-hero" id="hero-section" data-section="hero" data-nav-tone="dark" aria-labelledby="hero-title">
       <div class="hero-media-bg" aria-hidden="true">
@@ -184,7 +228,7 @@
           </div>
 
           <div class="hero-meta-bar">
-            <a href="#promotions" class="device-mini-btn" id="hero-device-btn">
+            <a href="#packages" class="device-mini-btn" id="hero-device-btn">
               <span class="device-mini-screen" aria-hidden="true">
                 <span class="device-mini-island"></span>
                 <span class="device-mini-sun"></span>
@@ -221,7 +265,161 @@
       </div>
     </section>
 
-    <!-- PANEL 2: LIGHT EDITORIAL LIVE REELS STAGE -->
+    <!-- PANEL 2: THE VISNAGAR STORY (OPTION B — CINEMATIC SCROLL) -->
+    <section class="panel panel-story" id="visnagar-story" data-section="story" data-nav-tone="dark" aria-labelledby="story-title">
+      <div class="story-wrap container">
+        <div class="story-head">
+          <p class="mono-kicker text-gold" data-i18n="story_eyebrow">A WORLD BEHIND THE GATES</p>
+          <h2 class="display-lg text-ice" id="story-title" data-i18n="story_title">The city that lives in its lanes.</h2>
+          <p class="section-lead text-muted-light" data-i18n="story_lead">Three doors open onto the soul of Visnagar — carved stone, hammered brass and steaming lanes. Walk through, chapter by chapter.</p>
+        </div>
+
+        <!-- Three doors -->
+        <div class="story-doors" id="story-doors">
+          <a class="story-door" href="#chapter-darwaja" style="--door-img: url('assets/hero_visnagar_3darwaja.jpg')">
+            <span class="story-door-top"><span class="story-door-num">01</span><span class="story-door-arrow" aria-hidden="true">↘</span></span>
+            <span class="story-door-body">
+              <span class="story-door-title" data-i18n="story_door1_title">Three Darwaja</span>
+              <span class="story-door-sub" data-i18n="story_door1_sub">The triple-arched gateway</span>
+            </span>
+            <span class="story-door-cta" data-i18n="story_door_cta">Open chapter</span>
+          </a>
+          <a class="story-door" href="#chapter-brass" style="--door-img: url('assets/reel_brass_craft.jpg')">
+            <span class="story-door-top"><span class="story-door-num">02</span><span class="story-door-arrow" aria-hidden="true">↘</span></span>
+            <span class="story-door-body">
+              <span class="story-door-title" data-i18n="story_door2_title">Kansara Brass</span>
+              <span class="story-door-sub" data-i18n="story_door2_sub">Where metal learns to sing</span>
+            </span>
+            <span class="story-door-cta" data-i18n="story_door_cta">Open chapter</span>
+          </a>
+          <a class="story-door" href="#chapter-food" style="--door-img: url('assets/reel_street_food.jpg')">
+            <span class="story-door-top"><span class="story-door-num">03</span><span class="story-door-arrow" aria-hidden="true">↘</span></span>
+            <span class="story-door-body">
+              <span class="story-door-title" data-i18n="story_door3_title">Food Lanes</span>
+              <span class="story-door-sub" data-i18n="story_door3_sub">Chai, fafda and midnight stories</span>
+            </span>
+            <span class="story-door-cta" data-i18n="story_door_cta">Open chapter</span>
+          </a>
+        </div>
+
+        <!-- Sticky chapter rail + chapters -->
+        <div class="story-chapters-shell">
+          <div class="story-rail" id="story-rail" role="group" aria-label="Story chapters">
+            <button type="button" class="story-rail-btn is-active" data-story-target="chapter-darwaja"><span>01</span><em data-i18n="story_rail_gate">Gate</em></button>
+            <button type="button" class="story-rail-btn" data-story-target="chapter-brass"><span>02</span><em data-i18n="story_rail_brass">Brass</em></button>
+            <button type="button" class="story-rail-btn" data-story-target="chapter-food"><span>03</span><em data-i18n="story_rail_food">Food</em></button>
+          </div>
+
+          <div class="story-chapters" id="story-chapters">
+            <article class="story-chapter" id="chapter-darwaja" data-chapter="darwaja" style="--ch-tint: rgba(245, 185, 66, 0.32)">
+              <div class="story-chapter-visual">
+                <div class="chapter-layer chapter-layer-bg" data-parallax="0.07">
+                  <img src="assets/hero_visnagar_3darwaja.jpg" alt="Harichand Gate clock tower in Visnagar at blue hour" loading="lazy" />
+                </div>
+                <div class="chapter-layer chapter-layer-glow" data-parallax="0.14"></div>
+                <span class="chapter-pill"><span class="chapter-pill-dot" aria-hidden="true"></span><span data-i18n="story_ch1_kicker">CHAPTER 01 · THE GATEWAY</span></span>
+                <span class="chapter-watermark" aria-hidden="true">01</span>
+              </div>
+              <div class="story-chapter-copy">
+                <h3 class="display-lg" data-i18n="story_ch1_title">Three Darwaja</h3>
+                <p class="chapter-body" data-i18n="story_ch1_body">Stand beneath its three arches at blue hour and the whole city seems to pass through. Carved sandstone, chhatri domes and brass lamps — Visnagar's gateway has welcomed travellers, traders and evening walkers for generations.</p>
+                <div class="chapter-facts">
+                  <div class="chapter-fact"><strong data-i18n="story_ch1_fact1_k">3 arches</strong><span data-i18n="story_ch1_fact1_v">One for every lane of the old city.</span></div>
+                  <div class="chapter-fact"><strong data-i18n="story_ch1_fact2_k">Blue hour</strong><span data-i18n="story_ch1_fact2_v">Best light right after sunset.</span></div>
+                </div>
+                <a href="#book" class="btn btn-glass btn-sm chapter-cta" data-i18n="story_ch1_cta">Shoot your reel here →</a>
+              </div>
+            </article>
+
+            <article class="story-chapter is-flip" id="chapter-brass" data-chapter="brass" style="--ch-tint: rgba(242, 124, 36, 0.32)">
+              <div class="story-chapter-visual">
+                <div class="chapter-layer chapter-layer-bg" data-parallax="0.07">
+                  <img src="assets/reel_brass_craft.jpg" alt="Artisan hand-hammering a copper vessel in a Kansara workshop" loading="lazy" />
+                </div>
+                <div class="chapter-layer chapter-layer-glow" data-parallax="0.14"></div>
+                <span class="chapter-pill"><span class="chapter-pill-dot" aria-hidden="true"></span><span data-i18n="story_ch2_kicker">CHAPTER 02 · THE CRAFT</span></span>
+                <span class="chapter-watermark" aria-hidden="true">02</span>
+              </div>
+              <div class="story-chapter-copy">
+                <h3 class="display-lg" data-i18n="story_ch2_title">Kansara Brass</h3>
+                <p class="chapter-body" data-i18n="story_ch2_body">In the Kansara lanes, hammers keep a rhythm older than the city itself. Copper and brass are shaped by hand into pots, lamps and utensils — each dent a signature, each glow a story carried home.</p>
+                <div class="chapter-facts">
+                  <div class="chapter-fact"><strong data-i18n="story_ch2_fact1_k">Hand-hammered</strong><span data-i18n="story_ch2_fact1_v">No moulds, only muscle and rhythm.</span></div>
+                  <div class="chapter-fact"><strong data-i18n="story_ch2_fact2_k">Copper &amp; brass</strong><span data-i18n="story_ch2_fact2_v">Warm metal that outlives generations.</span></div>
+                </div>
+                <a href="#book" class="btn btn-glass btn-sm chapter-cta" data-i18n="story_ch2_cta">Promote your craft →</a>
+              </div>
+            </article>
+
+            <article class="story-chapter" id="chapter-food" data-chapter="food" style="--ch-tint: rgba(255, 138, 60, 0.3)">
+              <div class="story-chapter-visual">
+                <div class="chapter-layer chapter-layer-bg" data-parallax="0.07">
+                  <img src="assets/reel_street_food.jpg" alt="Chai being poured into a clay cup beside fafda and jalebi at a Visnagar food lane" loading="lazy" />
+                </div>
+                <div class="chapter-layer chapter-layer-glow" data-parallax="0.14"></div>
+                <span class="chapter-pill"><span class="chapter-pill-dot" aria-hidden="true"></span><span data-i18n="story_ch3_kicker">CHAPTER 03 · THE FLAVOUR</span></span>
+                <span class="chapter-watermark" aria-hidden="true">03</span>
+              </div>
+              <div class="story-chapter-copy">
+                <h3 class="display-lg" data-i18n="story_ch3_title">Food Lanes</h3>
+                <p class="chapter-body" data-i18n="story_ch3_body">Fafda and jalebi at first light, steaming chai in clay cups and late-night chats by the old shops — Visnagar eats together. Every lane has its own flavour, and every flavour has its own people.</p>
+                <div class="chapter-facts">
+                  <div class="chapter-fact"><strong data-i18n="story_ch3_fact1_k">Chai in clay cups</strong><span data-i18n="story_ch3_fact1_v">Cutting chai, full adda.</span></div>
+                  <div class="chapter-fact"><strong data-i18n="story_ch3_fact2_k">Fafda · Jalebi · more</strong><span data-i18n="story_ch3_fact2_v">From first light to midnight.</span></div>
+                </div>
+                <a href="#book" class="btn btn-glass btn-sm chapter-cta" data-i18n="story_ch3_cta">Feature your cafe →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Four-step reel process -->
+        <div class="story-process">
+          <div class="section-head-split">
+            <div>
+              <p class="mono-kicker text-gold" data-i18n="story_process_kicker">HOW WE TELL IT</p>
+              <h2 class="display-lg text-ice" data-i18n="story_process_title">From a lane to a live reel.</h2>
+            </div>
+            <p class="section-lead text-muted-light" data-i18n="story_process_lead">Every @ilovevisnagar story follows the same four-step studio process — rooted in the place, built for the feed.</p>
+          </div>
+          <div class="process-grid">
+            <div class="process-card">
+              <span class="process-num">01</span>
+              <h4 data-i18n="story_p1_t">Request</h4>
+              <p data-i18n="story_p1_d">Share your place, date and idea over WhatsApp or the booking form.</p>
+            </div>
+            <div class="process-card">
+              <span class="process-num">02</span>
+              <h4 data-i18n="story_p2_t">Story &amp; Script</h4>
+              <p data-i18n="story_p2_d">We find the angle that makes your lane, craft or cafe worth watching.</p>
+            </div>
+            <div class="process-card">
+              <span class="process-num">03</span>
+              <h4 data-i18n="story_p3_t">Shoot &amp; Edit</h4>
+              <p data-i18n="story_p3_d">Cinematic 9:16 shoot in Visnagar, colour-graded with local sound.</p>
+            </div>
+            <div class="process-card">
+              <span class="process-num">04</span>
+              <h4 data-i18n="story_p4_t">Publish &amp; Amplify</h4>
+              <p data-i18n="story_p4_d">Go live on @ilovevisnagar with stories, highlights and reach reporting.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closing CTA -->
+        <div class="story-cta">
+          <div class="story-cta-copy">
+            <p class="mono-kicker text-gold" data-i18n="story_cta_kicker">YOUR TURN</p>
+            <h3 class="display-lg" data-i18n="story_cta_title">Tell your Visnagar story.</h3>
+          </div>
+          <div class="story-cta-actions">
+            <a href="#book" class="btn btn-amber-solid" data-i18n="hero_cta_promo">Book a promotion</a>
+            <a href="https://wa.me/918780199039" class="btn btn-glass" id="story-wa-link" target="_blank" rel="noopener noreferrer" data-i18n="story_cta_wa">WhatsApp us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PANEL 3: LIGHT EDITORIAL LIVE REELS STAGE -->
     <section class="panel panel-light" id="live-reels" data-section="live" data-nav-tone="light" aria-labelledby="live-section-title">
       <div class="marquee-band" aria-hidden="true">
         <div class="marquee-track" id="marquee-track">
@@ -284,7 +482,7 @@
       </div>
     </section>
 
-    <!-- PANEL 3: DEEP OBSIDIAN STATEMENT & METRICS -->
+    <!-- PANEL 4: DEEP OBSIDIAN STATEMENT & METRICS -->
     <section class="panel panel-statement" id="statement-section" data-section="statement" data-nav-tone="dark" aria-labelledby="statement-title">
       <div class="container statement-inner">
         <div class="statement-top">
@@ -311,38 +509,6 @@
         <div class="statement-bottom">
           <span class="mono-kicker statement-note" data-i18n="sample_stats_note">Sample demo insights · editable in Admin Studio</span>
           <span class="display-xl statement-word statement-word-right" data-i18n="statement_bottom">Real reach.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL 4: PROMOTION REELS SHOWCASE (NIGHT INDIGO) -->
-    <section class="panel panel-promos" id="promotions" data-section="promos" data-nav-tone="dark" aria-labelledby="promo-section-title">
-      <div class="container section-pad">
-        <div class="section-head-split">
-          <div>
-            <p class="mono-kicker text-gold" data-i18n="promo_eyebrow">02 / PROMOTION REELS</p>
-            <h2 class="display-lg text-ice" id="promo-section-title" data-i18n="promo_title">Featured business collaborations</h2>
-          </div>
-          <p class="section-lead text-muted-light" data-i18n="promo_subtitle">See how local cafes, boutiques, showrooms, and events launch across Visnagar with dedicated 9:16 promotion reels and story amplification.</p>
-        </div>
-
-        <!-- Spotlight Campaign Stage -->
-        <div class="promo-spotlight" id="promo-spotlight">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Pellucid-inspired 1px gold top-progress switcher tabs -->
-        <div class="promo-tabs" id="promo-tabs" role="tablist" aria-label="Featured promotion campaigns">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- All Promotion Reels Cards -->
-        <div class="promo-grid-header">
-          <span class="mono-kicker text-muted-light" data-i18n="all_promo_campaigns">ALL ACTIVE &amp; RECENT PROMOTIONS</span>
-          <button type="button" class="link-gold" id="promo-admin-shortcut" data-i18n="manage_promos_link">Manage promos &rarr;</button>
-        </div>
-        <div class="promo-grid" id="promo-grid">
-          <!-- Populated dynamically -->
         </div>
       </div>
     </section>
@@ -454,6 +620,7 @@
         </form>
       </div>
     </section>
+
   </main>
 
   <!-- AIRY LIGHT FOOTER (Syntico-inspired) -->
@@ -476,8 +643,8 @@
           <div class="footer-col">
             <h3 data-i18n="footer_explore">EXPLORE</h3>
             <a href="#top" data-i18n="footer_home">Home</a>
+            <a href="#visnagar-story" data-i18n="nav_story_full">Visnagar Story</a>
             <a href="#live-reels" data-i18n="nav_live_full">Live Reels</a>
-            <a href="#promotions" data-i18n="nav_promos_full">Promo Showcase</a>
             <a href="#packages" data-i18n="nav_packages_full">Packages &amp; Pricing</a>
           </div>
           <div class="footer-col">
@@ -644,8 +811,8 @@
                     <option value="assets/reel_temple_glow.jpg">Temple Night Glow</option>
                     <option value="assets/reel_garba_lights.jpg">Navratri Garba Lights</option>
                     <option value="assets/reel_lake_sunset.jpg">Lakefront Twilight</option>
-                    <option value="assets/hero_visnagar_3darwaja.jpg">Heritage Gate Night</option>
-                    <option value="assets/hero_visnagar_night.jpg">Heritage Gate Classic</option>
+                    <option value="assets/hero_visnagar_3darwaja.jpg">Harichand Gate Chowk</option>
+                    <option value="assets/hero_visnagar_night.jpg">Harichand Gate Chowk Twilight</option>
                     <option value="assets/promo_cafe_launch.jpg">Artisan Cafe</option>
                     <option value="assets/promo_boutique_showcase.jpg">Ethnic Boutique</option>
                     <option value="assets/promo_reel_shoot.jpg">Cinema Reel Shoot</option>
@@ -734,8 +901,8 @@
                     <option value="assets/reel_brass_craft.jpg">Brass Craft Workshop</option>
                     <option value="assets/reel_street_food.jpg">Gujarati Street Food</option>
                     <option value="assets/reel_garba_lights.jpg">Navratri Garba Lights</option>
-                    <option value="assets/hero_visnagar_3darwaja.jpg">Heritage Gate Night</option>
-                    <option value="assets/hero_visnagar_night.jpg">Heritage Gate Classic</option>
+                    <option value="assets/hero_visnagar_3darwaja.jpg">Harichand Gate Chowk</option>
+                    <option value="assets/hero_visnagar_night.jpg">Harichand Gate Chowk Twilight</option>
                   </select>
                 </div>
               </div>
@@ -865,25 +1032,22 @@
           <!-- TAB: VIEWER VISIBILITY -->
           <div class="admin-panel" data-admin-panel="visibility">
             <h3>Viewer Visibility Control</h3>
-            <p class="admin-help-text">Choose what website visitors can see. Hide whole sections or individual reels, promos and packages. Save here, then use <strong>☁ Cloud Live → Publish</strong> to push it to every visitor.</p>
+            <p class="admin-help-text">Choose what website visitors can see. Hide whole sections or individual reels and packages. Save here, then use <strong>☁ Cloud Live → Publish</strong> to push it to every visitor.</p>
             <form id="admin-visibility-form" class="admin-editor-card">
               <div class="vis-section-grid" id="vis-section-grid">
-                <label class="vis-toggle"><input type="checkbox" data-vis-section="hero" checked /><span><strong>Hero</strong><small>Top 3D landing section</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="gate" checked /><span><strong>Gate Entry</strong><small>Top Three Darwaja gate opening</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="hero" checked /><span><strong>Hero</strong><small>Main landing section</small></span></label>
                 <label class="vis-toggle"><input type="checkbox" data-vis-section="live" checked /><span><strong>Live Reels</strong><small>Reels grid &amp; timeline</small></span></label>
                 <label class="vis-toggle"><input type="checkbox" data-vis-section="statement" checked /><span><strong>Statement</strong><small>Local stories + metrics</small></span></label>
-                <label class="vis-toggle"><input type="checkbox" data-vis-section="promos" checked /><span><strong>Promotions</strong><small>Promo showcase</small></span></label>
                 <label class="vis-toggle"><input type="checkbox" data-vis-section="packages" checked /><span><strong>Packages</strong><small>Pricing cards</small></span></label>
                 <label class="vis-toggle"><input type="checkbox" data-vis-section="book" checked /><span><strong>Book / Contact</strong><small>Booking studio</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="story" checked /><span><strong>Visnagar Story</strong><small>Option B cinematic story</small></span></label>
                 <label class="vis-toggle"><input type="checkbox" data-vis-section="footer" checked /><span><strong>Footer</strong><small>Footer &amp; theme strip</small></span></label>
               </div>
               <div class="vis-columns">
                 <div>
                   <h4 class="vis-col-title">Live Reels — show / hide</h4>
                   <div id="vis-reels-list" class="vis-list"></div>
-                </div>
-                <div>
-                  <h4 class="vis-col-title">Promotion Reels — show / hide</h4>
-                  <div id="vis-promos-list" class="vis-list"></div>
                 </div>
                 <div>
                   <h4 class="vis-col-title">Packages — show / hide</h4>
@@ -962,5 +1126,6 @@
   <script src="js/data.js"></script>
   <script src="js/scene.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/story.js"></script>
 </body>
 </html>

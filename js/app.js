@@ -347,15 +347,16 @@
     document.getElementById("footer-ig-link").href = igUrl;
     const waDigits = String(s.whatsappNumber || "").replace(/\D/g, "");
     document.getElementById("footer-wa-link").href = waDigits ? `https://wa.me/${waDigits}` : "#book";
+    const storyWa = document.getElementById("story-wa-link");
+    if (storyWa) storyWa.href = waDigits ? `https://wa.me/${waDigits}` : "#book";
 
     const visibleLive = state.liveReels.filter((r) => !r.hidden);
-    const visiblePromos = state.promoReels.filter((p) => !p.hidden);
     const liveCount = visibleLive.filter((r) => r.status === "live").length;
     const upCount = visibleLive.filter((r) => r.status === "upcoming").length;
     const syncTag = igSyncMeta?.status === "synced" && igSyncMeta?.syncedAt
       ? `IG SYNCED · `
       : "";
-    document.getElementById("hero-live-summary").textContent = `${syncTag}${liveCount} LIVE · ${upCount} UPCOMING · ${visiblePromos.length} PROMOS`;
+    document.getElementById("hero-live-summary").textContent = `${syncTag}${liveCount} LIVE · ${upCount} UPCOMING`;
     const heroIgCaption = document.getElementById("hero-ig-caption");
     if (heroIgCaption) heroIgCaption.textContent = `${handle} · 9:16`;
     updateIgSyncCard();
@@ -494,6 +495,7 @@
     const spotlight = document.getElementById("promo-spotlight");
     const tabs = document.getElementById("promo-tabs");
     const grid = document.getElementById("promo-grid");
+    if (!spotlight || !tabs || !grid) return; // promotions panel removed from page
     const list = state.promoReels.filter((p) => !p.hidden);
 
     if (!list.length) {
@@ -631,6 +633,7 @@
     if (adminUnlocked) {
       renderAdminLists();
     }
+    document.dispatchEvent(new CustomEvent("ilv:rendered"));
   }
 
   /* ---------------- Reel Preview Modal ---------------- */
@@ -1054,6 +1057,7 @@
   /* ---------------- Promo Auto-Advance ---------------- */
   function startPromoAutoCycle() {
     stopPromoAutoCycle();
+    if (!document.getElementById("promo-spotlight")) return; // promotions panel removed from page
     promoAutoTimer = setInterval(() => {
       if (state.promoReels.length > 1) {
         activePromoIndex = (activePromoIndex + 1) % state.promoReels.length;
@@ -1129,7 +1133,8 @@
       openAdminModal("live");
       if (adminUnlocked) populateLiveForm(null);
     });
-    document.getElementById("promo-admin-shortcut").addEventListener("click", () => openAdminModal("promos"));
+    const promoShortcut = document.getElementById("promo-admin-shortcut");
+    if (promoShortcut) promoShortcut.addEventListener("click", () => openAdminModal("promos"));
     document.getElementById("close-admin-modal").addEventListener("click", closeAdminModal);
 
     // Filter jump from footer
@@ -1208,24 +1213,29 @@
       }
     });
 
-    // Promo tabs & spotlight & grid
+    // Promo tabs & spotlight & grid (only when the promotions panel is on the page)
     const promoSection = document.getElementById("promotions");
-    promoSection.addEventListener("mouseenter", stopPromoAutoCycle);
-    promoSection.addEventListener("mouseleave", startPromoAutoCycle);
-    document.getElementById("promo-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-promo-idx]");
-      if (!btn) return;
-      activePromoIndex = Number(btn.dataset.promoIdx);
-      renderPromos();
-    });
-    document.getElementById("promo-spotlight").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-book-pkg]");
-      if (btn) preselectPackageAndScroll(btn.dataset.bookPkg);
-    });
-    document.getElementById("promo-grid").addEventListener("click", (e) => {
-      const card = e.target.closest("[data-open-promo]");
-      if (card) openPromoModal(card.dataset.openPromo);
-    });
+    if (promoSection) {
+      promoSection.addEventListener("mouseenter", stopPromoAutoCycle);
+      promoSection.addEventListener("mouseleave", startPromoAutoCycle);
+      const promoTabsEl = document.getElementById("promo-tabs");
+      const promoSpotlightEl = document.getElementById("promo-spotlight");
+      const promoGridEl = document.getElementById("promo-grid");
+      if (promoTabsEl) promoTabsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-promo-idx]");
+        if (!btn) return;
+        activePromoIndex = Number(btn.dataset.promoIdx);
+        renderPromos();
+      });
+      if (promoSpotlightEl) promoSpotlightEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-book-pkg]");
+        if (btn) preselectPackageAndScroll(btn.dataset.bookPkg);
+      });
+      if (promoGridEl) promoGridEl.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-open-promo]");
+        if (card) openPromoModal(card.dataset.openPromo);
+      });
+    }
 
     // Package select
     document.getElementById("packages-grid").addEventListener("click", (e) => {
