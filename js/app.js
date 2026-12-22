@@ -1,0 +1,1384 @@
+/* =====================================================================
+   @ilovevisnagar — Core Application & Owner Admin Studio
+   Zero dependencies, zero alert()/confirm()/prompt(), localStorage state
+   with one-click js/data.js export for permanent static hosting updates.
+   ===================================================================== */
+
+(function () {
+  const STORAGE_KEY = "ilovevisnagar_state_v1";
+  const LANG_KEY = "ilovevisnagar_lang_v1";
+  const SESSION_UNLOCK_KEY = "ilovevisnagar_admin_unlocked";
+
+  let state = loadState();
+  let lang = loadLang();
+  let activeFilter = "all";
+  let searchQuery = "";
+  let activeTimelineId = state.liveReels[0]?.id || "";
+  let activePromoIndex = 0;
+  let activeChannel = "whatsapp";
+  let adminUnlocked = sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1";
+  let uploadedLiveImg = "";
+  let uploadedPromoImg = "";
+  let promoAutoTimer = null;
+
+  /* ---------------- Helpers ---------------- */
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(url, fallback = "#") {
+    const raw = String(url || "").trim();
+    if (!raw) return fallback;
+    if (/^(https?:\/\/|mailto:|tel:|assets\/|data:image\/)/i.test(raw)) return raw;
+    return fallback;
+  }
+
+  function getIgEmbedUrl(url) {
+    const m = String(url || "").match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/i);
+    return m ? `https://www.instagram.com/reel/${m[1]}/embed/` : "";
+  }
+
+  function t(key) {
+    const dict = window.ILV_I18N[lang] || window.ILV_I18N.en;
+    return dict[key] ?? window.ILV_I18N.en[key] ?? key;
+  }
+
+  function pickLoc(val) {
+    if (!val) return "";
+    if (typeof val === "string") return val;
+    return val[lang] || val.en || val.hg || val.gu || val.hi || "";
+  }
+
+  function statusLabel(status) {
+    if (status === "live") return t("filter_live");
+    if (status === "upcoming") return t("filter_upcoming");
+    return t("filter_posted");
+  }
+
+  function catLabel(cat) {
+    if (cat === "food") return t("cat_food");
+    if (cat === "heritage") return t("cat_heritage");
+    if (cat === "events") return t("cat_events");
+    if (cat === "culture") return t("cat_culture");
+    return cat || "";
+  }
+
+  function loadLang() {
+    const saved = localStorage.getItem(LANG_KEY);
+    return ["en", "hg", "gu", "hi"].includes(saved) ? saved : "en";
+  }
+
+  function loadState() {
+    const base = clone(window.ILV_DEFAULT_DATA);
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      return {
+        settings: {
+          ...base.settings,
+          ...(parsed.settings || {}),
+          stats: { ...base.settings.stats, ...(parsed.settings?.stats || {}) }
+        },
+        liveReels: Array.isArray(parsed.liveReels) ? parsed.liveReels : base.liveReels,
+        promoReels: Array.isArray(parsed.promoReels) ? parsed.promoReels : base.promoReels,
+        packages: Array.isArray(parsed.packages) ? parsed.packages : base.packages,
+        addons: Array.isArray(parsed.addons) ? parsed.addons : base.addons,
+        inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : []
+      };
+    } catch {
+      return base;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
+    } catch {
+      showToast("Storage full — try using a smaller photo or image URL.");
+      return false;
+    }
+  }
+
+  function showToast(message) {
+    const host = document.getElementById("toast-host");
+    if (!host) return;
+    const el = document.createElement("div");
+    el.className = "toast-msg";
+    el.textContent = message;
+    host.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(8px)";
+      el.style.transition = "opacity 0.25s, transform 0.25s";
+      setTimeout(() => el.remove(), 260);
+    }, 3000);
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(t("toast_copied"));
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(t("toast_copied"));
+      } finally {
+        ta.remove();
+      }
+    }
+  }
+
+  function compressImageFile(file, maxDim = 900) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("read failed"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("invalid image"));
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* ---------------- Language ---------------- */
+  function applyLanguage(newLang, toast = false) {
+    if (!["en", "hg", "gu", "hi"].includes(newLang)) return;
+    lang = newLang;
+    localStorage.setItem(LANG_KEY, lang);
+    document.documentElement.lang = lang === "hg" ? "en" : lang;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (key === "admin_demo_hint") el.innerHTML = val;
+      else el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+
+    document.querySelectorAll(".lang-btn, .lang-chip").forEach((btn) => {
+      const active = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("is-active", active);
+      if (btn.classList.contains("lang-btn")) {
+        btn.setAttribute("aria-pressed", String(active));
+      }
+    });
+
+    renderAll();
+    if (toast) showToast(t("toast_lang_changed"));
+  }
+
+  /* ---------------- Rendering ---------------- */
+  function renderSettingsBindings() {
+    const s = state.settings;
+    const handle = s.handle || "@ilovevisnagar";
+    document.getElementById("nav-brand-handle").textContent = handle;
+    document.getElementById("mobile-drawer-handle").textContent = handle;
+    document.getElementById("hero-ig-caption").textContent = `${handle} · 9:16`;
+    document.getElementById("hero-reach-stat").textContent = s.stats?.reach || "125K+";
+    document.getElementById("footer-wordmark").textContent = handle;
+    document.getElementById("footer-location").textContent = s.location || "";
+    document.getElementById("footer-email-btn").textContent = s.email || "";
+    document.getElementById("footer-phone-text").textContent = s.displayPhone || "";
+    document.getElementById("footer-copyright").textContent = `© ${new Date().getFullYear()} ${handle} · Visnagar, Gujarat`;
+    const igUrl = safeUrl(s.instagramUrl, "https://www.instagram.com/");
+    document.getElementById("mobile-ig-link").href = igUrl;
+    document.getElementById("footer-ig-link").href = igUrl;
+    const waDigits = String(s.whatsappNumber || "").replace(/\D/g, "");
+    document.getElementById("footer-wa-link").href = waDigits ? `https://wa.me/${waDigits}` : "#book";
+
+    const liveCount = state.liveReels.filter((r) => r.status === "live").length;
+    const upCount = state.liveReels.filter((r) => r.status === "upcoming").length;
+    document.getElementById("hero-live-summary").textContent = `${liveCount} LIVE · ${upCount} UPCOMING · ${state.promoReels.length} PROMOS`;
+
+    renderMetrics();
+    renderChannelTuner();
+  }
+
+  function renderMetrics() {
+    const st = state.settings.stats || {};
+    const host = document.getElementById("metrics-row");
+    const items = [
+      { v: st.reach || "125K+", l: t("metric_reach") },
+      { v: st.brands || "48+", l: t("metric_brands") },
+      { v: st.turnaround || "24h", l: t("metric_turnaround") },
+      { v: st.languages || "4", l: t("metric_langs") }
+    ];
+    host.innerHTML = items
+      .map(
+        (m) => `
+      <div class="metric-cell">
+        <span class="metric-value mono-num">${esc(m.v)}</span>
+        <span class="metric-label">${esc(m.l)}</span>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderHeroCard() {
+    const card = document.getElementById("hero-featured-card");
+    const reel = state.liveReels.find((r) => r.featured) || state.liveReels[0];
+    if (!reel) {
+      card.innerHTML = "";
+      return;
+    }
+    const statusCls = reel.status === "live" ? "status-live" : reel.status === "upcoming" ? "status-upcoming" : "status-posted";
+    card.dataset.reelId = reel.id;
+    card.innerHTML = `
+      <img src="${esc(safeUrl(reel.image, "assets/reel_brass_craft.jpg"))}" alt="${esc(pickLoc(reel.title))}" />
+      <div class="hero-card-scrim">
+        <div class="card-top-row">
+          <span class="status-tag ${statusCls}">${esc(statusLabel(reel.status))}</span>
+          <span class="card-arrow-circle" aria-hidden="true">↗</span>
+        </div>
+        <div class="hero-card-bottom">
+          <span class="reel-card-cat">${esc(reel.schedule || "")}</span>
+          <h3>${esc(pickLoc(reel.title))}</h3>
+          <p>${esc(reel.location || "")} · ${esc(reel.views || "")}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTimeline() {
+    const host = document.getElementById("live-timeline");
+    const topItems = state.liveReels.slice(0, 4);
+    if (!topItems.length) {
+      host.innerHTML = "";
+      return;
+    }
+    if (!topItems.some((r) => r.id === activeTimelineId)) {
+      activeTimelineId = topItems[0].id;
+    }
+    host.innerHTML = topItems
+      .map(
+        (r, idx) => `
+      <button type="button" class="timeline-item ${r.id === activeTimelineId ? "is-active" : ""}" data-timeline-id="${esc(r.id)}">
+        <span class="timeline-tick">0${idx + 1} · ${esc(statusLabel(r.status))}</span>
+        <span class="timeline-name">${esc(pickLoc(r.title))}</span>
+      </button>`
+      )
+      .join("");
+  }
+
+  function renderLiveReels() {
+    const grid = document.getElementById("live-reels-grid");
+    const empty = document.getElementById("live-empty-state");
+    const q = searchQuery.trim().toLowerCase();
+
+    const filtered = state.liveReels.filter((r) => {
+      if (activeFilter !== "all") {
+        const matchesStatus = r.status === activeFilter;
+        const matchesCat = r.category === activeFilter;
+        if (!matchesStatus && !matchesCat) return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        pickLoc(r.title),
+        r.title?.en,
+        r.title?.hg,
+        pickLoc(r.caption),
+        r.location,
+        r.category,
+        r.schedule
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = "";
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+
+    grid.innerHTML = filtered
+      .map((r) => {
+        const statusCls = r.status === "live" ? "status-live" : r.status === "upcoming" ? "status-upcoming" : "status-posted";
+        return `
+      <article class="reel-card" data-open-live="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(pickLoc(r.title))}">
+        <img src="${esc(safeUrl(r.image, "assets/reel_brass_craft.jpg"))}" alt="${esc(pickLoc(r.title))}" loading="lazy" />
+        <div class="reel-card-overlay">
+          <div class="card-top-row">
+            <span class="status-tag ${statusCls}">${esc(statusLabel(r.status))}</span>
+            <span class="card-arrow-circle" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <span class="reel-card-cat">${esc(catLabel(r.category))} · ${esc(r.schedule || "")}</span>
+            <h3 class="reel-card-title">${esc(pickLoc(r.title))}</h3>
+            <div class="reel-card-meta">
+              <span>${esc(r.location || "")}</span>
+              <span class="mono-num">${esc(r.views || "")}</span>
+            </div>
+          </div>
+        </div>
+      </article>`;
+      })
+      .join("");
+  }
+
+  function renderPromos() {
+    const spotlight = document.getElementById("promo-spotlight");
+    const tabs = document.getElementById("promo-tabs");
+    const grid = document.getElementById("promo-grid");
+    const list = state.promoReels;
+
+    if (!list.length) {
+      spotlight.innerHTML = "";
+      tabs.innerHTML = "";
+      grid.innerHTML = "";
+      return;
+    }
+
+    if (activePromoIndex >= list.length) activePromoIndex = 0;
+    const p = list[activePromoIndex];
+
+    spotlight.innerHTML = `
+      <div class="promo-spotlight-media">
+        <img src="${esc(safeUrl(p.image, "assets/promo_cafe_launch.jpg"))}" alt="${esc(p.client)} — ${esc(p.title)}" />
+      </div>
+      <div class="promo-spotlight-copy">
+        <span class="mono-kicker text-gold">${esc(p.category || "PROMOTION")} · ${esc(p.packageUsed || "")}</span>
+        <h3>${esc(p.client)}: ${esc(p.title)}</h3>
+        <p>${esc(p.summary || "")}</p>
+        <div class="promo-kpi-strip">
+          <div class="promo-kpi"><strong>${esc(p.reach || "—")}</strong><span>${esc(t("kpi_reach"))}</span></div>
+          <div class="promo-kpi"><strong>${esc(p.likes || "—")}</strong><span>${esc(t("kpi_likes"))}</span></div>
+          <div class="promo-kpi"><strong>${esc(p.saves || "—")}</strong><span>${esc(t("kpi_saves"))}</span></div>
+        </div>
+        <div class="modal-action-row">
+          <a href="${esc(safeUrl(p.instagramUrl, state.settings.instagramUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-amber-solid btn-sm">${esc(t("view_on_ig"))} ↗</a>
+          <button type="button" class="btn btn-glass btn-sm" data-book-pkg="${esc(p.packageUsed || "")}">${esc(t("book_similar"))}</button>
+        </div>
+      </div>
+    `;
+
+    tabs.innerHTML = list
+      .map(
+        (item, idx) => `
+      <button type="button" class="promo-tab ${idx === activePromoIndex ? "is-active" : ""}" data-promo-idx="${idx}" role="tab" aria-selected="${idx === activePromoIndex}">
+        <span class="promo-tab-brand">${esc(item.client)}</span>
+        <span class="promo-tab-cat">${esc(item.reach || "")} · ${esc(item.category || "")}</span>
+      </button>`
+      )
+      .join("");
+
+    grid.innerHTML = list
+      .map(
+        (item) => `
+      <article class="promo-card" data-open-promo="${esc(item.id)}" tabindex="0" role="button">
+        <div class="promo-card-media">
+          <img src="${esc(safeUrl(item.image, "assets/promo_cafe_launch.jpg"))}" alt="${esc(item.client)}" loading="lazy" />
+        </div>
+        <div class="promo-card-body">
+          <span class="mono-kicker text-gold">${esc(item.packageUsed || "PROMO")}</span>
+          <h4>${esc(item.client)}</h4>
+          <p>${esc(item.title)}</p>
+          <div class="promo-card-foot">
+            <span>${esc(item.reach || "—")} ${esc(t("kpi_reach"))}</span>
+            <span>${esc(item.likes || "—")} ♥</span>
+          </div>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  function renderPackages() {
+    const grid = document.getElementById("packages-grid");
+    const select = document.getElementById("inq-package");
+    const currentSelected = select.value;
+
+    grid.innerHTML = state.packages
+      .map((pkg) => {
+        const feats = Array.isArray(pkg.features) ? pkg.features : pkg.features?.[lang] || pkg.features?.en || [];
+        return `
+      <article class="package-card ${pkg.popular ? "is-popular" : ""}">
+        <div class="package-head">
+          <h3 class="package-name">${esc(pickLoc(pkg.name))}</h3>
+          ${pkg.popular ? `<span class="package-tag">${esc(t("popular_badge"))}</span>` : ""}
+        </div>
+        <div class="package-price">${esc(pkg.price)}</div>
+        <p class="package-desc">${esc(pickLoc(pkg.desc))}</p>
+        <ul class="package-features">
+          ${feats.map((f) => `<li>${esc(f)}</li>`).join("")}
+        </ul>
+        <button type="button" class="btn ${pkg.popular ? "btn-amber-solid" : "btn-dark-solid"} w-full" data-select-pkg="${esc(pickLoc(pkg.name))}">${esc(t("choose_package"))} →</button>
+      </article>`;
+      })
+      .join("");
+
+    select.innerHTML = state.packages
+      .map((pkg) => {
+        const label = `${pickLoc(pkg.name)} (${pkg.price})`;
+        return `<option value="${esc(label)}">${esc(label)}</option>`;
+      })
+      .join("");
+    if (currentSelected && [...select.options].some((o) => o.value === currentSelected)) {
+      select.value = currentSelected;
+    }
+
+    const addonsHost = document.getElementById("addons-list");
+    addonsHost.innerHTML = (state.addons || [])
+      .map((a) => `<span class="addon-chip">${esc(a.label)}<strong>${esc(a.price)}</strong></span>`)
+      .join("");
+  }
+
+  function renderChannelTuner() {
+    const s = state.settings;
+    const waDigits = String(s.whatsappNumber || "").replace(/\D/g, "");
+    const channels = {
+      whatsapp: { freq: "CH 01", idx: 0, value: s.displayPhone || `+${waDigits}`, href: waDigits ? `https://wa.me/${waDigits}` : "#" },
+      instagram: { freq: "CH 02", idx: 1, value: s.handle || "@ilovevisnagar", href: safeUrl(s.instagramUrl, "#") },
+      phone: { freq: "CH 03", idx: 2, value: s.displayPhone || "+91 98250 00000", href: `tel:${String(s.displayPhone || "").replace(/[^+\d]/g, "")}` },
+      email: { freq: "CH 04", idx: 3, value: s.email || "hello@ilovevisnagar.in", href: `mailto:${s.email || ""}` }
+    };
+    const ch = channels[activeChannel] || channels.whatsapp;
+    document.getElementById("tuner-freq").textContent = ch.freq;
+    document.getElementById("tuner-value").textContent = ch.value;
+    document.getElementById("tuner-open-btn").href = ch.href;
+    document.getElementById("tuner-needle").style.transform = `translateX(${ch.idx * 100}%)`;
+    document.querySelectorAll(".tuner-tab").forEach((btn) => {
+      const active = btn.dataset.channel === activeChannel;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  function renderAll() {
+    renderSettingsBindings();
+    renderHeroCard();
+    renderTimeline();
+    renderLiveReels();
+    renderPromos();
+    renderPackages();
+    updateInquiryBadge();
+    if (adminUnlocked) {
+      renderAdminLists();
+    }
+  }
+
+  /* ---------------- Reel Preview Modal ---------------- */
+  function openLiveModal(id) {
+    const reel = state.liveReels.find((r) => r.id === id);
+    if (!reel) return;
+    const modal = document.getElementById("reel-modal");
+    const content = document.getElementById("reel-modal-content");
+    const embedUrl = getIgEmbedUrl(reel.instagramUrl);
+    const statusCls = reel.status === "live" ? "status-live" : reel.status === "upcoming" ? "status-upcoming" : "status-posted";
+
+    content.innerHTML = `
+      <div class="modal-media-box">
+        ${embedUrl
+          ? `<iframe src="${esc(embedUrl)}" title="${esc(pickLoc(reel.title))}" style="width:100%;height:100%;border:0;min-height:420px;background:#fff;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" loading="lazy"></iframe>`
+          : `<img src="${esc(safeUrl(reel.image, "assets/reel_brass_craft.jpg"))}" alt="${esc(pickLoc(reel.title))}" />`}
+      </div>
+      <div class="modal-details">
+        <span class="status-tag ${statusCls}" style="align-self:flex-start;">${esc(statusLabel(reel.status))}</span>
+        <h3 id="reel-modal-title">${esc(pickLoc(reel.title))}</h3>
+        <div class="modal-meta-list">
+          <span>${esc(catLabel(reel.category))}</span>
+          <span>·</span>
+          <span>${esc(reel.location || "")}</span>
+          <span>·</span>
+          <span>${esc(reel.schedule || "")}</span>
+          <span>·</span>
+          <span>${esc(reel.views || "")}</span>
+        </div>
+        <p class="modal-caption">${esc(pickLoc(reel.caption))}</p>
+        <div class="modal-action-row">
+          <a href="${esc(safeUrl(reel.instagramUrl, state.settings.instagramUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-amber-solid btn-sm">${esc(t("view_on_ig"))} ↗</a>
+          <button type="button" class="btn btn-glass btn-sm" id="modal-copy-caption">${esc(t("copy_caption"))}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="modal-share-btn">${esc(t("share_reel"))}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="modal-edit-reel">${esc(t("edit_in_admin"))}</button>
+        </div>
+      </div>
+    `;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("modal-copy-caption").onclick = () => copyText(pickLoc(reel.caption));
+    document.getElementById("modal-share-btn").onclick = () => copyText(`${pickLoc(reel.title)} — ${reel.instagramUrl || window.location.href}`);
+    document.getElementById("modal-edit-reel").onclick = () => {
+      closeReelModal();
+      openAdminModal("live");
+      if (adminUnlocked) populateLiveForm(reel);
+    };
+  }
+
+  function openPromoModal(id) {
+    const promo = state.promoReels.find((p) => p.id === id);
+    if (!promo) return;
+    const modal = document.getElementById("reel-modal");
+    const content = document.getElementById("reel-modal-content");
+    const embedUrl = getIgEmbedUrl(promo.instagramUrl);
+
+    content.innerHTML = `
+      <div class="modal-media-box is-landscape">
+        ${embedUrl
+          ? `<iframe src="${esc(embedUrl)}" title="${esc(promo.title)}" style="width:100%;height:100%;border:0;min-height:380px;background:#fff;" loading="lazy"></iframe>`
+          : `<img src="${esc(safeUrl(promo.image, "assets/promo_cafe_launch.jpg"))}" alt="${esc(promo.client)}" />`}
+      </div>
+      <div class="modal-details">
+        <span class="mono-kicker text-gold">${esc(promo.category || "PROMOTION")} · ${esc(promo.packageUsed || "")}</span>
+        <h3 id="reel-modal-title">${esc(promo.client)} — ${esc(promo.title)}</h3>
+        <div class="promo-kpi-strip">
+          <div class="promo-kpi"><strong>${esc(promo.reach || "—")}</strong><span>${esc(t("kpi_reach"))}</span></div>
+          <div class="promo-kpi"><strong>${esc(promo.likes || "—")}</strong><span>${esc(t("kpi_likes"))}</span></div>
+          <div class="promo-kpi"><strong>${esc(promo.saves || "—")}</strong><span>${esc(t("kpi_saves"))}</span></div>
+        </div>
+        <p class="modal-caption">${esc(promo.summary || "")}</p>
+        <div class="modal-action-row">
+          <a href="${esc(safeUrl(promo.instagramUrl, state.settings.instagramUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-amber-solid btn-sm">${esc(t("view_on_ig"))} ↗</a>
+          <button type="button" class="btn btn-glass btn-sm" id="modal-book-promo">${esc(t("book_similar"))}</button>
+        </div>
+      </div>
+    `;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("modal-book-promo").onclick = () => {
+      closeReelModal();
+      preselectPackageAndScroll(promo.packageUsed || "");
+    };
+  }
+
+  function closeReelModal() {
+    document.getElementById("reel-modal").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function preselectPackageAndScroll(pkgName) {
+    const select = document.getElementById("inq-package");
+    if (pkgName) {
+      const found = [...select.options].find((o) => o.value.toLowerCase().includes(pkgName.toLowerCase()));
+      if (found) select.value = found.value;
+    }
+    document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => document.getElementById("inq-business").focus({ preventScroll: true }), 450);
+  }
+
+  /* ---------------- Booking Form ---------------- */
+  function readBookingForm() {
+    return {
+      business: document.getElementById("inq-business").value.trim(),
+      owner: document.getElementById("inq-owner").value.trim(),
+      phone: document.getElementById("inq-phone").value.trim(),
+      handle: document.getElementById("inq-handle").value.trim(),
+      package: document.getElementById("inq-package").value,
+      date: document.getElementById("inq-date").value,
+      brief: document.getElementById("inq-brief").value.trim()
+    };
+  }
+
+  function validateBooking(d) {
+    const err = document.getElementById("booking-error");
+    if (!d.business || !d.owner || !d.phone || !d.brief) {
+      err.textContent = t("toast_form_error");
+      err.hidden = false;
+      return false;
+    }
+    err.hidden = true;
+    return true;
+  }
+
+  function formatWhatsAppText(d) {
+    return [
+      `Namaste ${state.settings.handle || "@ilovevisnagar"}!`,
+      `New Promotion Booking Inquiry:`,
+      `• Business: ${d.business}`,
+      `• Name: ${d.owner}`,
+      `• Phone: ${d.phone}`,
+      d.handle ? `• Instagram: ${d.handle}` : "",
+      `• Package: ${d.package}`,
+      d.date ? `• Preferred Date: ${d.date}` : "",
+      `• Brief: ${d.brief}`
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  function updateInquiryBadge() {
+    const newCount = state.inquiries.filter((i) => i.status === "new").length;
+    document.getElementById("inquiries-badge").textContent = String(newCount);
+  }
+
+  /* ---------------- Admin Studio ---------------- */
+  function openAdminModal(initialTab = "live") {
+    const modal = document.getElementById("admin-modal");
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    syncAdminAuthUI();
+    if (adminUnlocked) {
+      switchAdminTab(initialTab);
+      renderAdminLists();
+    } else {
+      document.getElementById("admin-pin-input").focus();
+    }
+  }
+
+  function closeAdminModal() {
+    document.getElementById("admin-modal").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function syncAdminAuthUI() {
+    document.getElementById("admin-login-view").hidden = adminUnlocked;
+    document.getElementById("admin-body").hidden = !adminUnlocked;
+    document.getElementById("admin-lock-btn").hidden = !adminUnlocked;
+  }
+
+  function switchAdminTab(name) {
+    document.querySelectorAll(".admin-tab").forEach((b) => b.classList.toggle("is-active", b.dataset.adminTab === name));
+    document.querySelectorAll(".admin-panel").forEach((p) => p.classList.toggle("is-active", p.dataset.adminPanel === name));
+  }
+
+  function renderAdminLists() {
+    renderAdminLiveList();
+    renderAdminPromoList();
+    renderAdminPackagesEditor();
+    renderAdminInquiries();
+    populateSettingsForm();
+  }
+
+  function renderAdminLiveList() {
+    const host = document.getElementById("admin-live-list");
+    host.innerHTML = state.liveReels
+      .map(
+        (r) => `
+      <div class="admin-item">
+        <img src="${esc(safeUrl(r.image, "assets/reel_brass_craft.jpg"))}" alt="" class="admin-item-thumb" />
+        <div class="admin-item-info">
+          <h4>${esc(pickLoc(r.title))} ${r.featured ? '<span class="mono-kicker text-gold">★ HERO</span>' : ""}</h4>
+          <p>${esc(statusLabel(r.status))} · ${esc(catLabel(r.category))} · ${esc(r.location || "")} · ${esc(r.views || "")}</p>
+        </div>
+        <div class="admin-item-actions">
+          <button type="button" class="mini-pill-btn" data-feat-live="${esc(r.id)}">${r.featured ? "★" : "Pin Hero"}</button>
+          <button type="button" class="mini-pill-btn" data-edit-live="${esc(r.id)}">Edit</button>
+          <button type="button" class="mini-pill-btn mini-pill-danger" data-del-live="${esc(r.id)}">Delete</button>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function populateLiveForm(reel) {
+    const form = document.getElementById("live-reel-form");
+    form.hidden = false;
+    uploadedLiveImg = "";
+    document.getElementById("lr-id").value = reel?.id || "";
+    document.getElementById("lr-title").value = typeof reel?.title === "string" ? reel.title : reel?.title?.en || "";
+    document.getElementById("lr-title-hg").value = reel?.title?.hg || "";
+    document.getElementById("lr-title-gu").value = reel?.title?.gu || "";
+    document.getElementById("lr-title-hi").value = reel?.title?.hi || "";
+    document.getElementById("lr-status").value = reel?.status || "live";
+    document.getElementById("lr-category").value = reel?.category || "heritage";
+    document.getElementById("lr-views").value = reel?.views || "NEW";
+    document.getElementById("lr-location").value = reel?.location || "Visnagar";
+    document.getElementById("lr-schedule").value = reel?.schedule || "LIVE NOW";
+    document.getElementById("lr-ig-url").value = reel?.instagramUrl || state.settings.instagramUrl || "";
+    document.getElementById("lr-image-url").value = reel?.image && /^https?:\/\//i.test(reel.image) ? reel.image : "";
+    const presetSel = document.getElementById("lr-image-preset");
+    if (reel?.image && [...presetSel.options].some((o) => o.value === reel.image)) {
+      presetSel.value = reel.image;
+    }
+    document.getElementById("lr-caption").value = typeof reel?.caption === "string" ? reel.caption : reel?.caption?.en || "";
+    document.getElementById("lr-featured").checked = Boolean(reel?.featured);
+    form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function renderAdminPromoList() {
+    const host = document.getElementById("admin-promo-list");
+    host.innerHTML = state.promoReels
+      .map(
+        (p) => `
+      <div class="admin-item">
+        <img src="${esc(safeUrl(p.image, "assets/promo_cafe_launch.jpg"))}" alt="" class="admin-item-thumb" style="height:56px;" />
+        <div class="admin-item-info">
+          <h4>${esc(p.client)} — ${esc(p.title)}</h4>
+          <p>${esc(p.packageUsed || "")} · Reach ${esc(p.reach || "—")} · Likes ${esc(p.likes || "—")}</p>
+        </div>
+        <div class="admin-item-actions">
+          <button type="button" class="mini-pill-btn" data-edit-promo="${esc(p.id)}">Edit</button>
+          <button type="button" class="mini-pill-btn mini-pill-danger" data-del-promo="${esc(p.id)}">Delete</button>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function populatePromoForm(promo) {
+    const form = document.getElementById("promo-form");
+    form.hidden = false;
+    uploadedPromoImg = "";
+    document.getElementById("pr-id").value = promo?.id || "";
+    document.getElementById("pr-client").value = promo?.client || "";
+    document.getElementById("pr-category").value = promo?.category || "";
+    document.getElementById("pr-title").value = promo?.title || "";
+    document.getElementById("pr-package").value = promo?.packageUsed || "Promo Reel";
+    document.getElementById("pr-reach").value = promo?.reach || "";
+    document.getElementById("pr-likes").value = promo?.likes || "";
+    document.getElementById("pr-saves").value = promo?.saves || "";
+    document.getElementById("pr-ig-url").value = promo?.instagramUrl || state.settings.instagramUrl || "";
+    document.getElementById("pr-image-url").value = promo?.image && /^https?:\/\//i.test(promo.image) ? promo.image : "";
+    const presetSel = document.getElementById("pr-image-preset");
+    if (promo?.image && [...presetSel.options].some((o) => o.value === promo.image)) {
+      presetSel.value = promo.image;
+    }
+    document.getElementById("pr-summary").value = promo?.summary || "";
+    form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function renderAdminPackagesEditor() {
+    const host = document.getElementById("admin-packages-editor");
+    host.innerHTML = state.packages
+      .map(
+        (pkg, idx) => `
+      <form class="admin-editor-card pkg-edit-form" data-pkg-idx="${idx}">
+        <div class="form-row-2">
+          <div class="field">
+            <label>Package Name (EN)</label>
+            <input type="text" name="name" value="${esc(typeof pkg.name === "string" ? pkg.name : pkg.name?.en || "")}" required />
+          </div>
+          <div class="field">
+            <label>Price</label>
+            <input type="text" name="price" value="${esc(pkg.price)}" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Short Description (EN)</label>
+          <input type="text" name="desc" value="${esc(typeof pkg.desc === "string" ? pkg.desc : pkg.desc?.en || "")}" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" name="popular" ${pkg.popular ? "checked" : ""} />
+          <span>Highlight as Most Popular</span>
+        </label>
+        <div>
+          <button type="submit" class="btn btn-light-solid btn-sm">Update Package</button>
+        </div>
+      </form>`
+      )
+      .join("");
+  }
+
+  function renderAdminInquiries() {
+    const host = document.getElementById("admin-inquiries-list");
+    if (!state.inquiries.length) {
+      host.innerHTML = `<div class="admin-editor-card"><p class="admin-help-text">${esc(t("empty_inquiries"))}</p></div>`;
+      return;
+    }
+    host.innerHTML = state.inquiries
+      .map((inq) => {
+        const waDigits = String(inq.phone || "").replace(/\D/g, "");
+        const replyUrl = waDigits ? `https://wa.me/${waDigits.length === 10 ? "91" + waDigits : waDigits}?text=${encodeURIComponent(`Hi ${inq.owner}, thanks for booking "${inq.package}" with @ilovevisnagar for ${inq.business}!`)}` : "#";
+        return `
+      <div class="inquiry-card">
+        <div class="inquiry-top">
+          <div>
+            <strong>${esc(inq.business)}</strong>
+            <span class="inquiry-meta"> · ${esc(inq.package)} · ${esc(inq.createdAt || "")}</span>
+          </div>
+          <select class="inquiry-status-select" data-inq-status="${esc(inq.id)}" aria-label="Inquiry status">
+            <option value="new" ${inq.status === "new" ? "selected" : ""}>New</option>
+            <option value="contacted" ${inq.status === "contacted" ? "selected" : ""}>Contacted</option>
+            <option value="confirmed" ${inq.status === "confirmed" ? "selected" : ""}>Confirmed</option>
+            <option value="done" ${inq.status === "done" ? "selected" : ""}>Completed</option>
+          </select>
+        </div>
+        <p class="inquiry-brief">${esc(inq.brief)}</p>
+        <div class="inquiry-meta">${esc(inq.owner)} · ${esc(inq.phone)} ${inq.handle ? `· ${esc(inq.handle)}` : ""} ${inq.date ? `· Live Date: ${esc(inq.date)}` : ""}</div>
+        <div class="admin-item-actions">
+          <a href="${esc(replyUrl)}" target="_blank" rel="noopener noreferrer" class="mini-pill-btn mini-pill-accent">Reply on WhatsApp</a>
+          <button type="button" class="mini-pill-btn mini-pill-danger" data-del-inq="${esc(inq.id)}">Delete</button>
+        </div>
+      </div>`;
+      })
+      .join("");
+  }
+
+  function populateSettingsForm() {
+    const s = state.settings;
+    document.getElementById("st-handle").value = s.handle || "";
+    document.getElementById("st-ig-url").value = s.instagramUrl || "";
+    document.getElementById("st-whatsapp").value = s.whatsappNumber || "";
+    document.getElementById("st-phone").value = s.displayPhone || "";
+    document.getElementById("st-email").value = s.email || "";
+    document.getElementById("st-location").value = s.location || "";
+    document.getElementById("st-stat-reach").value = s.stats?.reach || "";
+    document.getElementById("st-stat-brands").value = s.stats?.brands || "";
+    document.getElementById("st-stat-turnaround").value = s.stats?.turnaround || "";
+    document.getElementById("st-pin").value = "";
+  }
+
+  /* ---------------- Navbar Tone Observer (Syntico) ---------------- */
+  function setupNavToneObserver() {
+    const navShell = document.getElementById("nav-shell");
+    const panels = document.querySelectorAll("[data-nav-tone]");
+    if (!navShell || !panels.length) return;
+
+    function updateTone() {
+      const probeY = 48;
+      let activeTone = "dark";
+      for (const p of panels) {
+        const rect = p.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          activeTone = p.dataset.navTone || "dark";
+          break;
+        }
+      }
+      navShell.dataset.tone = activeTone;
+    }
+
+    window.addEventListener("scroll", updateTone, { passive: true });
+    window.addEventListener("resize", updateTone);
+    updateTone();
+  }
+
+  /* ---------------- Promo Auto-Advance ---------------- */
+  function startPromoAutoCycle() {
+    stopPromoAutoCycle();
+    promoAutoTimer = setInterval(() => {
+      if (state.promoReels.length > 1) {
+        activePromoIndex = (activePromoIndex + 1) % state.promoReels.length;
+        renderPromos();
+      }
+    }, 6500);
+  }
+  function stopPromoAutoCycle() {
+    if (promoAutoTimer) clearInterval(promoAutoTimer);
+  }
+
+  /* ---------------- Events ---------------- */
+  function bindEvents() {
+    // Language switchers
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.lang, true);
+        closeMobileDrawer();
+      });
+    });
+
+    // Mobile drawer
+    const drawer = document.getElementById("mobile-drawer");
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    function closeMobileDrawer() {
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+    menuBtn.addEventListener("click", () => {
+      const open = !drawer.classList.contains("is-open");
+      drawer.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.getElementById("close-mobile-menu-btn").addEventListener("click", closeMobileDrawer);
+    drawer.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", closeMobileDrawer));
+
+    // Admin triggers
+    document.getElementById("open-admin-btn").addEventListener("click", () => openAdminModal("live"));
+    document.getElementById("mobile-open-admin-btn").addEventListener("click", () => {
+      closeMobileDrawer();
+      openAdminModal("live");
+    });
+    document.getElementById("footer-admin-btn").addEventListener("click", () => openAdminModal("live"));
+    document.getElementById("inline-add-reel-btn").addEventListener("click", () => {
+      openAdminModal("live");
+      if (adminUnlocked) populateLiveForm(null);
+    });
+    document.getElementById("promo-admin-shortcut").addEventListener("click", () => openAdminModal("promos"));
+    document.getElementById("close-admin-modal").addEventListener("click", closeAdminModal);
+
+    // Filter jump from footer
+    document.querySelectorAll("[data-filter-jump]").forEach((el) => {
+      el.addEventListener("click", () => {
+        activeFilter = el.dataset.filterJump;
+        document.querySelectorAll(".filter-pill").forEach((b) => {
+          const match = b.dataset.filter === activeFilter;
+          b.classList.toggle("is-active", match);
+          b.setAttribute("aria-selected", String(match));
+        });
+        renderLiveReels();
+      });
+    });
+
+    // Hero card open
+    const heroCard = document.getElementById("hero-featured-card");
+    heroCard.addEventListener("click", () => heroCard.dataset.reelId && openLiveModal(heroCard.dataset.reelId));
+    heroCard.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && heroCard.dataset.reelId) {
+        e.preventDefault();
+        openLiveModal(heroCard.dataset.reelId);
+      }
+    });
+
+    // Timeline click
+    document.getElementById("live-timeline").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-timeline-id]");
+      if (!btn) return;
+      activeTimelineId = btn.dataset.timelineId;
+      renderTimeline();
+      openLiveModal(activeTimelineId);
+    });
+
+    // Filter strip
+    document.getElementById("live-filter-strip").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-pill").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      renderLiveReels();
+    });
+
+    document.getElementById("live-search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderLiveReels();
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      activeFilter = "all";
+      searchQuery = "";
+      document.getElementById("live-search-input").value = "";
+      document.querySelectorAll(".filter-pill").forEach((b) => {
+        const active = b.dataset.filter === "all";
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      renderLiveReels();
+    });
+
+    // Live reels grid click
+    const liveGrid = document.getElementById("live-reels-grid");
+    liveGrid.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-open-live]");
+      if (card) openLiveModal(card.dataset.openLive);
+    });
+    liveGrid.addEventListener("keydown", (e) => {
+      const card = e.target.closest("[data-open-live]");
+      if (card && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openLiveModal(card.dataset.openLive);
+      }
+    });
+
+    // Promo tabs & spotlight & grid
+    const promoSection = document.getElementById("promotions");
+    promoSection.addEventListener("mouseenter", stopPromoAutoCycle);
+    promoSection.addEventListener("mouseleave", startPromoAutoCycle);
+    document.getElementById("promo-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-promo-idx]");
+      if (!btn) return;
+      activePromoIndex = Number(btn.dataset.promoIdx);
+      renderPromos();
+    });
+    document.getElementById("promo-spotlight").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-book-pkg]");
+      if (btn) preselectPackageAndScroll(btn.dataset.bookPkg);
+    });
+    document.getElementById("promo-grid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-open-promo]");
+      if (card) openPromoModal(card.dataset.openPromo);
+    });
+
+    // Package select
+    document.getElementById("packages-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-select-pkg]");
+      if (btn) preselectPackageAndScroll(btn.dataset.selectPkg);
+    });
+
+    // Channel tuner
+    document.querySelectorAll(".tuner-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeChannel = btn.dataset.channel;
+        renderChannelTuner();
+      });
+    });
+    document.getElementById("tuner-copy-btn").addEventListener("click", () => {
+      copyText(document.getElementById("tuner-value").textContent);
+    });
+    document.getElementById("footer-email-btn").addEventListener("click", () => {
+      copyText(state.settings.email || "hello@ilovevisnagar.in");
+    });
+
+    // Booking form submit & WhatsApp
+    document.getElementById("booking-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = readBookingForm();
+      if (!validateBooking(d)) return;
+      state.inquiries.unshift({
+        id: "inq-" + Date.now(),
+        ...d,
+        status: "new",
+        createdAt: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+      });
+      saveState();
+      updateInquiryBadge();
+      e.target.reset();
+      showToast(t("toast_inquiry_saved"));
+    });
+
+    document.getElementById("send-whatsapp-btn").addEventListener("click", () => {
+      const d = readBookingForm();
+      if (!validateBooking(d)) return;
+      const digits = String(state.settings.whatsappNumber || "").replace(/\D/g, "");
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(formatWhatsAppText(d))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Modal close handlers
+    document.getElementById("close-reel-modal").addEventListener("click", closeReelModal);
+    document.getElementById("reel-modal").addEventListener("click", (e) => {
+      if (e.target.id === "reel-modal") closeReelModal();
+    });
+    document.getElementById("admin-modal").addEventListener("click", (e) => {
+      if (e.target.id === "admin-modal") closeAdminModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeReelModal();
+        closeAdminModal();
+        closeMobileDrawer();
+      }
+    });
+
+    // Admin Login / Lock
+    document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("admin-pin-input").value.trim();
+      const err = document.getElementById("admin-login-error");
+      if (entered === String(state.settings.pin || "2026")) {
+        adminUnlocked = true;
+        sessionStorage.setItem(SESSION_UNLOCK_KEY, "1");
+        err.hidden = true;
+        document.getElementById("admin-pin-input").value = "";
+        syncAdminAuthUI();
+        renderAdminLists();
+      } else {
+        err.textContent = t("toast_pin_error");
+        err.hidden = false;
+      }
+    });
+
+    document.getElementById("admin-lock-btn").addEventListener("click", () => {
+      adminUnlocked = false;
+      sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+      syncAdminAuthUI();
+    });
+
+    // Admin Tabs
+    document.querySelectorAll(".admin-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchAdminTab(tab.dataset.adminTab));
+    });
+
+    // Admin Live Reels CRUD
+    document.getElementById("new-live-reel-btn").addEventListener("click", () => populateLiveForm(null));
+    document.getElementById("cancel-live-reel-btn").addEventListener("click", () => {
+      document.getElementById("live-reel-form").hidden = true;
+    });
+    document.getElementById("lr-image-file").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        uploadedLiveImg = await compressImageFile(file, 840);
+        showToast("Photo ready — click Save Reel.");
+      } catch {
+        showToast("Could not read image.");
+      }
+    });
+    document.getElementById("live-reel-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("lr-id").value || "lr-" + Date.now();
+      const titleEn = document.getElementById("lr-title").value.trim();
+      if (!titleEn) return;
+      const customUrl = document.getElementById("lr-image-url").value.trim();
+      const image = uploadedLiveImg || customUrl || document.getElementById("lr-image-preset").value;
+      const featured = document.getElementById("lr-featured").checked;
+      const existing = state.liveReels.find((r) => r.id === id);
+
+      const capText = document.getElementById("lr-caption").value.trim();
+      const record = {
+        id,
+        featured,
+        status: document.getElementById("lr-status").value,
+        category: document.getElementById("lr-category").value,
+        title: {
+          en: titleEn,
+          hg: document.getElementById("lr-title-hg").value.trim() || titleEn,
+          gu: document.getElementById("lr-title-gu").value.trim() || titleEn,
+          hi: document.getElementById("lr-title-hi").value.trim() || titleEn
+        },
+        caption: typeof existing?.caption === "object"
+          ? { ...existing.caption, en: capText, hg: capText || existing.caption.hg }
+          : { en: capText, hg: capText, gu: capText, hi: capText },
+        location: document.getElementById("lr-location").value.trim(),
+        schedule: document.getElementById("lr-schedule").value.trim(),
+        views: document.getElementById("lr-views").value.trim(),
+        image,
+        instagramUrl: document.getElementById("lr-ig-url").value.trim() || state.settings.instagramUrl
+      };
+
+      if (featured) {
+        state.liveReels.forEach((r) => (r.featured = false));
+      }
+      const idx = state.liveReels.findIndex((r) => r.id === id);
+      if (idx >= 0) state.liveReels[idx] = record;
+      else state.liveReels.unshift(record);
+
+      saveState();
+      e.target.hidden = true;
+      uploadedLiveImg = "";
+      renderAll();
+      showToast(t("toast_reel_saved"));
+    });
+
+    document.getElementById("admin-live-list").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-live]");
+      const delBtn = e.target.closest("[data-del-live]");
+      const featBtn = e.target.closest("[data-feat-live]");
+      if (editBtn) {
+        const reel = state.liveReels.find((r) => r.id === editBtn.dataset.editLive);
+        if (reel) populateLiveForm(reel);
+      } else if (featBtn) {
+        state.liveReels.forEach((r) => (r.featured = r.id === featBtn.dataset.featLive));
+        saveState();
+        renderAll();
+      } else if (delBtn) {
+        state.liveReels = state.liveReels.filter((r) => r.id !== delBtn.dataset.delLive);
+        saveState();
+        renderAll();
+        showToast(t("toast_reel_deleted"));
+      }
+    });
+
+    // Admin Promo Reels CRUD
+    document.getElementById("new-promo-btn").addEventListener("click", () => populatePromoForm(null));
+    document.getElementById("cancel-promo-btn").addEventListener("click", () => {
+      document.getElementById("promo-form").hidden = true;
+    });
+    document.getElementById("pr-image-file").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        uploadedPromoImg = await compressImageFile(file, 960);
+        showToast("Photo ready — click Save Promo.");
+      } catch {
+        showToast("Could not read image.");
+      }
+    });
+    document.getElementById("promo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("pr-id").value || "pr-" + Date.now();
+      const client = document.getElementById("pr-client").value.trim();
+      const title = document.getElementById("pr-title").value.trim();
+      if (!client || !title) return;
+      const customUrl = document.getElementById("pr-image-url").value.trim();
+      const record = {
+        id,
+        client,
+        category: document.getElementById("pr-category").value.trim(),
+        title,
+        packageUsed: document.getElementById("pr-package").value.trim(),
+        reach: document.getElementById("pr-reach").value.trim(),
+        likes: document.getElementById("pr-likes").value.trim(),
+        saves: document.getElementById("pr-saves").value.trim(),
+        instagramUrl: document.getElementById("pr-ig-url").value.trim() || state.settings.instagramUrl,
+        image: uploadedPromoImg || customUrl || document.getElementById("pr-image-preset").value,
+        summary: document.getElementById("pr-summary").value.trim()
+      };
+      const idx = state.promoReels.findIndex((p) => p.id === id);
+      if (idx >= 0) state.promoReels[idx] = record;
+      else state.promoReels.unshift(record);
+      saveState();
+      e.target.hidden = true;
+      uploadedPromoImg = "";
+      renderAll();
+      showToast(t("toast_promo_saved"));
+    });
+
+    document.getElementById("admin-promo-list").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-promo]");
+      const delBtn = e.target.closest("[data-del-promo]");
+      if (editBtn) {
+        const promo = state.promoReels.find((p) => p.id === editBtn.dataset.editPromo);
+        if (promo) populatePromoForm(promo);
+      } else if (delBtn) {
+        state.promoReels = state.promoReels.filter((p) => p.id !== delBtn.dataset.delPromo);
+        saveState();
+        renderAll();
+        showToast(t("toast_promo_deleted"));
+      }
+    });
+
+    // Admin Packages Editor
+    document.getElementById("admin-packages-editor").addEventListener("submit", (e) => {
+      const form = e.target.closest(".pkg-edit-form");
+      if (!form) return;
+      e.preventDefault();
+      const idx = Number(form.dataset.pkgIdx);
+      const pkg = state.packages[idx];
+      if (!pkg) return;
+      const fd = new FormData(form);
+      const newName = String(fd.get("name") || "").trim();
+      const newDesc = String(fd.get("desc") || "").trim();
+      pkg.name = typeof pkg.name === "object" ? { ...pkg.name, en: newName } : newName;
+      pkg.desc = typeof pkg.desc === "object" ? { ...pkg.desc, en: newDesc } : newDesc;
+      pkg.price = String(fd.get("price") || "").trim();
+      pkg.popular = form.querySelector("[name='popular']").checked;
+      saveState();
+      renderAll();
+      showToast(t("toast_settings_saved"));
+    });
+
+    // Admin Inquiries
+    document.getElementById("admin-inquiries-list").addEventListener("change", (e) => {
+      const sel = e.target.closest("[data-inq-status]");
+      if (!sel) return;
+      const inq = state.inquiries.find((i) => i.id === sel.dataset.inqStatus);
+      if (inq) {
+        inq.status = sel.value;
+        saveState();
+        updateInquiryBadge();
+      }
+    });
+    document.getElementById("admin-inquiries-list").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-del-inq]");
+      if (!del) return;
+      state.inquiries = state.inquiries.filter((i) => i.id !== del.dataset.delInq);
+      saveState();
+      renderAdminInquiries();
+      updateInquiryBadge();
+    });
+    document.getElementById("clear-done-inquiries-btn").addEventListener("click", () => {
+      state.inquiries = state.inquiries.filter((i) => i.status !== "done");
+      saveState();
+      renderAdminInquiries();
+      updateInquiryBadge();
+    });
+
+    // Admin Settings
+    document.getElementById("admin-settings-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.settings.handle = document.getElementById("st-handle").value.trim() || "@ilovevisnagar";
+      state.settings.instagramUrl = document.getElementById("st-ig-url").value.trim();
+      state.settings.whatsappNumber = document.getElementById("st-whatsapp").value.trim();
+      state.settings.displayPhone = document.getElementById("st-phone").value.trim();
+      state.settings.email = document.getElementById("st-email").value.trim();
+      state.settings.location = document.getElementById("st-location").value.trim();
+      state.settings.stats.reach = document.getElementById("st-stat-reach").value.trim();
+      state.settings.stats.brands = document.getElementById("st-stat-brands").value.trim();
+      state.settings.stats.turnaround = document.getElementById("st-stat-turnaround").value.trim();
+      const newPin = document.getElementById("st-pin").value.trim();
+      if (newPin) state.settings.pin = newPin;
+      saveState();
+      renderAll();
+      showToast(t("toast_settings_saved"));
+    });
+
+    // Backup / Export / Import / Reset
+    document.getElementById("export-data-js-btn").addEventListener("click", () => {
+      const content = `/* Generated by @ilovevisnagar Admin Studio */\nwindow.ILV_DEFAULT_DATA = ${JSON.stringify(state, null, 2)};\n`;
+      downloadFile("data.js", content, "text/javascript;charset=utf-8");
+      showToast("Downloaded data.js — replace js/data.js in your repo!");
+    });
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      downloadFile("ilovevisnagar-backup.json", JSON.stringify(state, null, 2), "application/json");
+    });
+    document.getElementById("import-json-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed.settings && Array.isArray(parsed.liveReels)) {
+            state = parsed;
+            saveState();
+            renderAll();
+            showToast(t("toast_imported"));
+          } else {
+            showToast("Invalid backup JSON structure.");
+          }
+        } catch {
+          showToast("Could not parse JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+    const confirmBar = document.getElementById("reset-confirm-bar");
+    document.getElementById("reset-demo-btn").addEventListener("click", () => {
+      confirmBar.hidden = false;
+    });
+    document.getElementById("confirm-reset-no").addEventListener("click", () => {
+      confirmBar.hidden = true;
+    });
+    document.getElementById("confirm-reset-yes").addEventListener("click", () => {
+      state = clone(window.ILV_DEFAULT_DATA);
+      saveState();
+      confirmBar.hidden = true;
+      renderAll();
+      showToast(t("toast_reset"));
+    });
+  }
+
+  /* ---------------- Boot ---------------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    bindEvents();
+    applyLanguage(lang, false);
+    setupNavToneObserver();
+    startPromoAutoCycle();
+  });
+})();
