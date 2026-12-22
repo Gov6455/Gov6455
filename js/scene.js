@@ -48,6 +48,56 @@
       ctaStops: ["rgba(232, 198, 124, 0.56)", "rgba(43, 182, 134, 0.26)", "rgba(255, 255, 255, 0.08)"],
       ctaRing: "rgba(232, 198, 124, 0.18)",
       ctaStroke: "rgba(232, 198, 124, 0.36)"
+    },
+    ocean: {
+      starWarm: [125, 211, 252],
+      starCool: [219, 239, 255],
+      ringOuter: "rgba(186, 230, 253, 0.15)",
+      ringInner: "rgba(56, 189, 248, 0.34)",
+      bead: "#7dd3fc",
+      ctaStops: ["rgba(125, 211, 252, 0.58)", "rgba(14, 165, 233, 0.28)", "rgba(255, 255, 255, 0.08)"],
+      ctaRing: "rgba(125, 211, 252, 0.2)",
+      ctaStroke: "rgba(186, 230, 253, 0.4)"
+    },
+    mono: {
+      starWarm: [244, 244, 246],
+      starCool: [161, 161, 170],
+      ringOuter: "rgba(244, 244, 246, 0.12)",
+      ringInner: "rgba(212, 212, 216, 0.28)",
+      bead: "#f4f4f6",
+      ctaStops: ["rgba(244, 244, 246, 0.52)", "rgba(161, 161, 170, 0.24)", "rgba(255, 255, 255, 0.06)"],
+      ctaRing: "rgba(244, 244, 246, 0.16)",
+      ctaStroke: "rgba(244, 244, 246, 0.32)"
+    },
+    sunset: {
+      starWarm: [254, 218, 117],
+      starCool: [250, 126, 30],
+      ringOuter: "rgba(214, 41, 118, 0.26)",
+      ringInner: "rgba(254, 218, 117, 0.36)",
+      bead: "#feda75",
+      ctaStops: ["rgba(254, 218, 117, 0.62)", "rgba(214, 41, 118, 0.34)", "rgba(150, 47, 191, 0.14)"],
+      ctaRing: "rgba(254, 218, 117, 0.22)",
+      ctaStroke: "rgba(255, 230, 168, 0.4)"
+    },
+    champagne: {
+      starWarm: [245, 213, 198],
+      starCool: [230, 179, 163],
+      ringOuter: "rgba(245, 213, 198, 0.16)",
+      ringInner: "rgba(230, 179, 163, 0.34)",
+      bead: "#f5d5c6",
+      ctaStops: ["rgba(245, 213, 198, 0.56)", "rgba(214, 146, 128, 0.28)", "rgba(255, 255, 255, 0.08)"],
+      ctaRing: "rgba(245, 213, 198, 0.18)",
+      ctaStroke: "rgba(245, 213, 198, 0.36)"
+    },
+    bronze: {
+      starWarm: [236, 208, 165],
+      starCool: [212, 154, 88],
+      ringOuter: "rgba(236, 208, 165, 0.14)",
+      ringInner: "rgba(212, 154, 88, 0.32)",
+      bead: "#ecd0a5",
+      ctaStops: ["rgba(236, 208, 165, 0.56)", "rgba(182, 120, 58, 0.28)", "rgba(255, 255, 255, 0.08)"],
+      ctaRing: "rgba(236, 208, 165, 0.18)",
+      ctaStroke: "rgba(236, 208, 165, 0.36)"
     }
   };
 

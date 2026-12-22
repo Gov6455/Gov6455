@@ -368,10 +368,10 @@ html[lang="hi"] .display-lg {
 }
 .mobile-drawer-inner {
   width: 100%;
-  padding: 24px;
+  padding: 20px 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   overflow-y: auto;
 }
 .mobile-drawer-header {
@@ -405,10 +405,10 @@ html[lang="hi"] .display-lg {
 .mobile-nav-item {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-  padding: 18px 0;
+  gap: 14px;
+  padding: 13px 0;
   border-bottom: 1px solid rgba(238, 241, 246, 0.12);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 500;
 }
 .mobile-nav-item .idx {
@@ -2355,15 +2355,15 @@ html[lang="hi"] .display-lg {
   position: absolute;
   top: calc(100% + 12px);
   right: 0;
-  width: 224px;
+  width: min(392px, calc(100vw - 32px));
   padding: 12px;
   border-radius: 18px;
-  background: rgba(8, 11, 22, 0.96);
+  background: rgba(8, 11, 22, 0.97);
   border: 1px solid rgba(238, 241, 246, 0.16);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.46);
   color: var(--ice);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   backdrop-filter: blur(18px);
   z-index: 120;
@@ -2375,9 +2375,13 @@ html[lang="hi"] .display-lg {
   box-shadow: 0 20px 44px rgba(10, 10, 13, 0.14);
 }
 .theme-popover-title {
+  grid-column: 1 / -1;
   padding: 2px 6px 6px;
   opacity: 0.62;
   font-size: 10px;
+}
+.theme-option:first-of-type {
+  grid-column: 1 / -1;
 }
 
 .theme-option {
@@ -2428,6 +2432,22 @@ html[lang="hi"] .display-lg {
 .swatch-emerald {
   background: linear-gradient(135deg, #051814 48%, #e8c67c 52%);
 }
+.swatch-ocean {
+  background: linear-gradient(135deg, #041524 46%, #38bdf8 54%);
+}
+.swatch-mono {
+  background: linear-gradient(135deg, #0b0b0d 48%, #f4f4f6 52%);
+  border-color: rgba(161, 161, 170, 0.45);
+}
+.swatch-sunset {
+  background: linear-gradient(135deg, #feda75 0%, #fa7e1e 34%, #d62976 68%, #962fbf 100%);
+}
+.swatch-champagne {
+  background: linear-gradient(135deg, #1b1014 46%, #e6b3a3 54%);
+}
+.swatch-bronze {
+  background: linear-gradient(135deg, #120d09 46%, #d49a58 54%);
+}
 
 /* Mobile drawer groups */
 .mobile-drawer-group {
@@ -2441,8 +2461,11 @@ html[lang="hi"] .display-lg {
 }
 .mobile-theme-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+.mobile-theme-grid .theme-chip:first-child {
+  grid-column: 1 / -1;
 }
 .theme-chip {
   display: flex;
@@ -2467,8 +2490,10 @@ html[lang="hi"] .display-lg {
 /* Footer swatch strip */
 .footer-theme-strip {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
 }
 .footer-swatch-btn {
   padding: 3px;
@@ -2675,4 +2700,254 @@ html[data-theme="emerald"] .admin-drawer {
 }
 html[data-theme="emerald"] .footer-swatch-btn.is-active {
   border-color: #0a1714;
+}
+
+/* ---------------- THEME: OCEAN BLUE (Deep Sapphire & Cyan) ---------------- */
+html[data-theme="ocean"] {
+  --grund: #e6eff5;
+  --surface-light: #f3f8fc;
+  --surface-soft: #d6e4ee;
+  --ink-dark: #07131e;
+  --ink-muted-dark: #3f5568;
+  --void: #020a12;
+  --night: #04111d;
+  --indigo: #08233a;
+  --indigo-hover: #0e3554;
+  --charcoal-ember: #030d17;
+  --gold: #38bdf8;
+  --gold-soft: #bae6fd;
+  --copper: #0284c7;
+  --crimson: #be264c;
+}
+html[data-theme="ocean"] .hero-vignette {
+  background:
+    radial-gradient(62% 62% at 78% 42%, rgba(56, 189, 248, 0.28) 0%, transparent 65%),
+    radial-gradient(52% 60% at 15% 20%, rgba(8, 35, 58, 0.92) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(3, 12, 22, 0.72) 0%, rgba(4, 17, 29, 0.56) 45%, rgba(2, 10, 18, 0.95) 100%);
+}
+html[data-theme="ocean"] .panel-statement {
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgba(56, 189, 248, 0.14) 0%, transparent 68%),
+    #030d17;
+}
+html[data-theme="ocean"] .panel-promos {
+  background:
+    radial-gradient(60% 55% at 88% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 64%),
+    linear-gradient(180deg, #04111d 0%, #092640 100%);
+}
+html[data-theme="ocean"] .panel-cta-ember {
+  background:
+    radial-gradient(55% 65% at 10% 95%, rgba(125, 211, 252, 0.34) 0%, transparent 58%),
+    linear-gradient(155deg, #0274b3 0%, #0b416c 52%, #031526 100%);
+}
+html[data-theme="ocean"] .admin-drawer {
+  background: #04101c;
+}
+html[data-theme="ocean"] .footer-swatch-btn.is-active {
+  border-color: #07131e;
+}
+
+/* ---------------- THEME: MINIMAL MONOCHROME (Obsidian & Silver) ---------------- */
+html[data-theme="mono"] {
+  --grund: #ececef;
+  --surface-light: #f7f7f8;
+  --surface-soft: #dedee3;
+  --ink-dark: #0b0b0d;
+  --ink-muted-dark: #52525b;
+  --void: #070709;
+  --night: #0d0d10;
+  --indigo: #1a1a1f;
+  --indigo-hover: #27272d;
+  --charcoal-ember: #09090b;
+  --gold: #e4e4e7;
+  --gold-soft: #f4f4f5;
+  --copper: #27272a;
+  --crimson: #7f1d1d;
+  --cream: #fafafa;
+}
+html[data-theme="mono"] .hero-bg-img {
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0.36;
+}
+html[data-theme="mono"] .hero-vignette {
+  background:
+    radial-gradient(60% 60% at 78% 42%, rgba(244, 244, 246, 0.12) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.78) 0%, rgba(12, 12, 15, 0.56) 45%, rgba(7, 7, 9, 0.96) 100%);
+}
+html[data-theme="mono"] .reel-card img,
+html[data-theme="mono"] .promo-card-media img,
+html[data-theme="mono"] .promo-spotlight-media img {
+  filter: grayscale(0.85) contrast(1.06);
+  transition: filter 0.45s var(--ease-out), transform 0.6s var(--ease-out);
+}
+html[data-theme="mono"] .reel-card:hover img,
+html[data-theme="mono"] .promo-card:hover .promo-card-media img,
+html[data-theme="mono"] .promo-spotlight:hover .promo-spotlight-media img {
+  filter: grayscale(0) contrast(1.02);
+}
+html[data-theme="mono"] .panel-statement {
+  background: #09090b;
+}
+html[data-theme="mono"] .panel-promos {
+  background: linear-gradient(180deg, #0d0d10 0%, #17171b 100%);
+}
+html[data-theme="mono"] .panel-cta-ember {
+  background:
+    radial-gradient(55% 65% at 10% 95%, rgba(255, 255, 255, 0.14) 0%, transparent 58%),
+    linear-gradient(155deg, #2b2b30 0%, #151518 52%, #060607 100%);
+}
+html[data-theme="mono"] .brand-mark path {
+  fill: #f4f4f6;
+}
+html[data-theme="mono"] .device-mini-screen {
+  background: linear-gradient(180deg, #111114 0%, #3a3a40 60%, #a1a1aa 100%);
+}
+html[data-theme="mono"] .device-mini-sun {
+  background: radial-gradient(circle, #ffffff 0%, #a1a1aa 72%, transparent 100%);
+}
+html[data-theme="mono"] .admin-drawer {
+  background: #0a0a0d;
+}
+
+/* ---------------- THEME: INSTAGRAM SUNSET (Signature Gradient) ---------------- */
+html[data-theme="sunset"] {
+  --grund: #f4edf2;
+  --surface-light: #fcf8fb;
+  --surface-soft: #ecdfe8;
+  --ink-dark: #160c14;
+  --ink-muted-dark: #5c4657;
+  --void: #0a0409;
+  --night: #120710;
+  --indigo: #240e21;
+  --indigo-hover: #351430;
+  --charcoal-ember: #0f050d;
+  --gold: #fa7e1e;
+  --gold-soft: #feda75;
+  --copper: #d62976;
+  --crimson: #b81d62;
+}
+html[data-theme="sunset"] .hero-vignette {
+  background:
+    radial-gradient(58% 60% at 80% 40%, rgba(250, 126, 30, 0.34) 0%, transparent 62%),
+    radial-gradient(55% 65% at 15% 18%, rgba(214, 41, 118, 0.28) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(16, 6, 14, 0.72) 0%, rgba(20, 7, 17, 0.52) 45%, rgba(10, 4, 9, 0.95) 100%);
+}
+html[data-theme="sunset"] .btn-amber-solid,
+html[data-theme="sunset"] .lang-btn.is-active,
+html[data-theme="sunset"] .admin-tab.is-active {
+  background: linear-gradient(110deg, #feda75 0%, #fa7e1e 48%, #d62976 100%);
+  color: #140812;
+  border-color: transparent;
+}
+html[data-theme="sunset"] .marquee-sep {
+  background: linear-gradient(135deg, #fa7e1e, #d62976);
+}
+html[data-theme="sunset"] .panel-statement {
+  background:
+    radial-gradient(58% 65% at 50% 50%, rgba(214, 41, 118, 0.16) 0%, transparent 68%),
+    #0f050d;
+}
+html[data-theme="sunset"] .panel-promos {
+  background:
+    radial-gradient(55% 55% at 88% 12%, rgba(250, 126, 30, 0.2) 0%, transparent 64%),
+    radial-gradient(45% 55% at 10% 90%, rgba(150, 47, 191, 0.18) 0%, transparent 64%),
+    linear-gradient(180deg, #120710 0%, #240c21 100%);
+}
+html[data-theme="sunset"] .panel-cta-ember {
+  background:
+    radial-gradient(55% 65% at 8% 92%, rgba(254, 218, 117, 0.45) 0%, transparent 56%),
+    linear-gradient(142deg, #fa7e1e 0%, #d62976 46%, #7d249e 82%, #2b0b38 100%);
+}
+html[data-theme="sunset"] .package-card.is-popular .package-tag {
+  background: linear-gradient(110deg, #feda75, #fa7e1e, #d62976);
+  color: #160913;
+}
+html[data-theme="sunset"] .admin-drawer {
+  background: #110610;
+}
+
+/* ---------------- THEME: CHAMPAGNE ROSE (Luxury Bridal & Boutique) ---------------- */
+html[data-theme="champagne"] {
+  --grund: #f3ecea;
+  --surface-light: #faf6f5;
+  --surface-soft: #e9ddda;
+  --ink-dark: #1d1215;
+  --ink-muted-dark: #634d52;
+  --void: #0f070a;
+  --night: #170c10;
+  --indigo: #29161d;
+  --indigo-hover: #3a2029;
+  --charcoal-ember: #13090d;
+  --gold: #e6b3a3;
+  --gold-soft: #f5d5c6;
+  --copper: #b86c5c;
+  --crimson: #8f3548;
+  --cream: #fcf7f4;
+}
+html[data-theme="champagne"] .hero-vignette {
+  background:
+    radial-gradient(62% 60% at 78% 42%, rgba(230, 179, 163, 0.26) 0%, transparent 65%),
+    radial-gradient(52% 60% at 15% 20%, rgba(41, 22, 29, 0.92) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(19, 9, 13, 0.72) 0%, rgba(23, 12, 16, 0.56) 45%, rgba(12, 6, 9, 0.95) 100%);
+}
+html[data-theme="champagne"] .panel-statement {
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgba(230, 179, 163, 0.14) 0%, transparent 68%),
+    #13090d;
+}
+html[data-theme="champagne"] .panel-promos {
+  background:
+    radial-gradient(60% 55% at 88% 12%, rgba(230, 179, 163, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, #170c10 0%, #2a171f 100%);
+}
+html[data-theme="champagne"] .panel-cta-ember {
+  background:
+    radial-gradient(55% 65% at 10% 95%, rgba(245, 213, 198, 0.34) 0%, transparent 58%),
+    linear-gradient(155deg, #9f5a55 0%, #5e2734 52%, #1d0c11 100%);
+}
+html[data-theme="champagne"] .admin-drawer {
+  background: #140a0e;
+}
+
+/* ---------------- THEME: ESPRESSO BRONZE (Quiet Luxury) ---------------- */
+html[data-theme="bronze"] {
+  --grund: #eee9e2;
+  --surface-light: #f8f5f0;
+  --surface-soft: #e2dad0;
+  --ink-dark: #18120c;
+  --ink-muted-dark: #5c4f41;
+  --void: #0b0805;
+  --night: #120d09;
+  --indigo: #241a11;
+  --indigo-hover: #35271a;
+  --charcoal-ember: #0e0a07;
+  --gold: #d49a58;
+  --gold-soft: #ecd0a5;
+  --copper: #a86b32;
+  --crimson: #8a2c24;
+  --cream: #fbf7f0;
+}
+html[data-theme="bronze"] .hero-vignette {
+  background:
+    radial-gradient(62% 60% at 78% 42%, rgba(212, 154, 88, 0.28) 0%, transparent 65%),
+    radial-gradient(52% 60% at 15% 20%, rgba(36, 26, 17, 0.92) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(16, 11, 7, 0.72) 0%, rgba(18, 13, 9, 0.54) 45%, rgba(10, 7, 4, 0.95) 100%);
+}
+html[data-theme="bronze"] .panel-statement {
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgba(212, 154, 88, 0.14) 0%, transparent 68%),
+    #0e0a07;
+}
+html[data-theme="bronze"] .panel-promos {
+  background:
+    radial-gradient(60% 55% at 88% 12%, rgba(212, 154, 88, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, #120d09 0%, #261b12 100%);
+}
+html[data-theme="bronze"] .panel-cta-ember {
+  background:
+    radial-gradient(55% 65% at 10% 95%, rgba(236, 208, 165, 0.34) 0%, transparent 58%),
+    linear-gradient(155deg, #99612d 0%, #543018 52%, #180f08 100%);
+}
+html[data-theme="bronze"] .admin-drawer {
+  background: #100b07;
 }

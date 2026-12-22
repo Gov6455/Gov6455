@@ -184,6 +184,11 @@ window.ILV_I18N = {
     theme_ivory: "Royal Ivory",
     theme_crimson: "Garba Ember",
     theme_emerald: "Heritage Emerald",
+    theme_ocean: "Ocean Blue",
+    theme_mono: "Minimal Mono",
+    theme_sunset: "Instagram Sunset",
+    theme_champagne: "Champagne Rose",
+    theme_bronze: "Espresso Bronze",
     toast_theme_changed: "Theme updated!"
   },
 
@@ -367,6 +372,11 @@ window.ILV_I18N = {
     theme_ivory: "Royal Ivory",
     theme_crimson: "Garba Ember",
     theme_emerald: "Heritage Emerald",
+    theme_ocean: "Ocean Blue",
+    theme_mono: "Minimal Mono",
+    theme_sunset: "Instagram Sunset",
+    theme_champagne: "Champagne Rose",
+    theme_bronze: "Espresso Bronze",
     toast_theme_changed: "Theme badal gayi!"
   },
 
@@ -550,6 +560,11 @@ window.ILV_I18N = {
     theme_ivory: "રોયલ આઇવરી",
     theme_crimson: "ગરબા એમ્બર",
     theme_emerald: "હેરિટેજ એમેરાલ્ડ",
+    theme_ocean: "ઓશન બ્લુ",
+    theme_mono: "મિનિમલ મોનો",
+    theme_sunset: "ઇન્સ્ટાગ્રામ સનસેટ",
+    theme_champagne: "શેમ્પેન રોઝ",
+    theme_bronze: "એસ્પ્રેસો બ્રોન્ઝ",
     toast_theme_changed: "થીમ બદલાઈ ગઈ!"
   },
 
@@ -733,6 +748,11 @@ window.ILV_I18N = {
     theme_ivory: "रॉयल आइवरी",
     theme_crimson: "गरबा एम्बर",
     theme_emerald: "हेरिटेज एमराल्ड",
+    theme_ocean: "ओशन ब्लू",
+    theme_mono: "मिनिमल मोनो",
+    theme_sunset: "इंस्टाग्राम सनसेट",
+    theme_champagne: "शैम्पेन रोज़",
+    theme_bronze: "एस्प्रेसो ब्रॉन्ज़",
     toast_theme_changed: "थीम बदल गई!"
   }
 };

@@ -8,12 +8,17 @@
   const STORAGE_KEY = "ilovevisnagar_state_v1";
   const LANG_KEY = "ilovevisnagar_lang_v1";
   const THEME_KEY = "ilovevisnagar_theme_v1";
-  const VALID_THEMES = ["midnight", "ivory", "crimson", "emerald"];
+  const VALID_THEMES = ["midnight", "ivory", "crimson", "emerald", "ocean", "mono", "sunset", "champagne", "bronze"];
   const THEME_META_COLOR = {
     midnight: "#060918",
     ivory: "#f5efe4",
     crimson: "#140608",
-    emerald: "#061814"
+    emerald: "#061814",
+    ocean: "#04111d",
+    mono: "#0b0b0d",
+    sunset: "#10060e",
+    champagne: "#140b0e",
+    bronze: "#100c09"
   };
   const SESSION_UNLOCK_KEY = "ilovevisnagar_admin_unlocked";
 
