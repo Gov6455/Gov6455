@@ -8,9 +8,11 @@ window.ILV_DEFAULT_DATA = {
   settings: {
     handle: "@ilovevisnagar",
     instagramUrl: "https://www.instagram.com/ilovevisnagar/",
-    whatsappNumber: "919825000000",
-    displayPhone: "+91 98250 00000",
+    whatsappNumber: "918780199039",
+    displayPhone: "+91 87801 99039",
     email: "hello@ilovevisnagar.in",
+    logoUrl: "assets/logo.png",
+    heroImage: "assets/hero_visnagar_3darwaja.jpg",
     location: "Visnagar, Mehsana · Gujarat 384315",
     pin: "2026",
     defaultTheme: "midnight",
@@ -347,6 +349,17 @@ window.ILV_DEFAULT_DATA = {
     { label: "Express 12h Delivery", price: "+₹499" },
     { label: "Extra 7-Day Pin", price: "+₹699" }
   ],
+
+  /* Owner-controlled viewer visibility (Live Cloud Admin can publish this to all visitors) */
+  visibility: {
+    hero: true,
+    live: true,
+    statement: true,
+    promos: true,
+    packages: true,
+    book: true,
+    footer: true
+  },
 
   inquiries: []
 };

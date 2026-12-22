@@ -6,7 +6,8 @@
   <title>@ilovevisnagar — Live Reels &amp; Promotion Hub</title>
   <meta name="description" content="Official live reels updates, upcoming drops, and business promotion booking hub for @ilovevisnagar in Visnagar, Gujarat. Available in English, Hinglish, ગુજરાતી, and हिन्दी." />
   <meta name="theme-color" content="#060918" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060918'/%3E%3Cpath d='M16 4C17.4 10.6 21.4 14.6 28 16C21.4 17.4 17.4 21.4 16 28C14.6 21.4 10.6 17.4 4 16C10.6 14.6 14.6 10.6 16 4Z' fill='%23f5b942'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23060918'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/logo-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <meta property="og:title" content="@ilovevisnagar — Live Reels & Promotion Hub" />
   <meta property="og:description" content="Catch live reels from Visnagar, explore sponsored promotions, and book your business feature in minutes." />
   <meta property="og:type" content="website" />
@@ -14,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/premium3d.css" />
 </head>
 <body>
   <div class="grain-layer" aria-hidden="true"></div>
@@ -24,7 +26,8 @@
     <nav class="nav-pill" aria-label="Primary navigation">
       <a href="#top" class="nav-brand" id="nav-brand-link" aria-label="@ilovevisnagar home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+          <img src="assets/logo.png" alt="I Love Visnagar logo" class="brand-logo-img" id="brand-logo-img" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none" id="brand-logo-fallback" style="display:none">
             <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45"/>
             <path d="M14 4.5C15.2 9.4 18.6 12.8 23.5 14C18.6 15.2 15.2 18.6 14 23.5C12.8 18.6 9.4 15.2 4.5 14C9.4 12.8 12.8 9.4 14 4.5Z" fill="#f5b942"/>
             <circle cx="14" cy="14" r="2.2" fill="#060918"/>
@@ -159,9 +162,9 @@
 
   <main id="top" class="page-frame">
     <!-- PANEL 1: NOCTURNAL HERO STAGE -->
-    <section class="panel panel-hero" data-nav-tone="dark" aria-labelledby="hero-title">
+    <section class="panel panel-hero" id="hero-section" data-section="hero" data-nav-tone="dark" aria-labelledby="hero-title">
       <div class="hero-media-bg" aria-hidden="true">
-        <img src="assets/hero_visnagar_night.jpg" alt="" class="hero-bg-img" />
+        <img src="assets/hero_visnagar_3darwaja.jpg" alt="" class="hero-bg-img" id="hero-bg-img" />
         <div class="hero-vignette"></div>
       </div>
       <canvas id="hero-orbit-canvas" class="hero-canvas" aria-hidden="true"></canvas>
@@ -219,7 +222,7 @@
     </section>
 
     <!-- PANEL 2: LIGHT EDITORIAL LIVE REELS STAGE -->
-    <section class="panel panel-light" id="live-reels" data-nav-tone="light" aria-labelledby="live-section-title">
+    <section class="panel panel-light" id="live-reels" data-section="live" data-nav-tone="light" aria-labelledby="live-section-title">
       <div class="marquee-band" aria-hidden="true">
         <div class="marquee-track" id="marquee-track">
           <span data-i18n="marquee_text">LIVE REELS · PROMOTIONS · VISNAGAR · HERITAGE · FOOD &amp; CAFES · FESTIVALS</span>
@@ -282,7 +285,7 @@
     </section>
 
     <!-- PANEL 3: DEEP OBSIDIAN STATEMENT & METRICS -->
-    <section class="panel panel-statement" data-nav-tone="dark" aria-labelledby="statement-title">
+    <section class="panel panel-statement" id="statement-section" data-section="statement" data-nav-tone="dark" aria-labelledby="statement-title">
       <div class="container statement-inner">
         <div class="statement-top">
           <span class="display-xl statement-word" data-i18n="statement_top">Local stories.</span>
@@ -313,7 +316,7 @@
     </section>
 
     <!-- PANEL 4: PROMOTION REELS SHOWCASE (NIGHT INDIGO) -->
-    <section class="panel panel-promos" id="promotions" data-nav-tone="dark" aria-labelledby="promo-section-title">
+    <section class="panel panel-promos" id="promotions" data-section="promos" data-nav-tone="dark" aria-labelledby="promo-section-title">
       <div class="container section-pad">
         <div class="section-head-split">
           <div>
@@ -345,7 +348,7 @@
     </section>
 
     <!-- PANEL 5: LIGHT PRICING & PACKAGES STAGE -->
-    <section class="panel panel-light-soft" id="packages" data-nav-tone="light" aria-labelledby="packages-section-title">
+    <section class="panel panel-light-soft" id="packages" data-section="packages" data-nav-tone="light" aria-labelledby="packages-section-title">
       <div class="container section-pad">
         <div class="section-head-split">
           <div>
@@ -369,7 +372,7 @@
     </section>
 
     <!-- PANEL 6: SUNSET-EMBER BOOKING & CHANNEL TUNER STUDIO -->
-    <section class="panel panel-cta-ember" id="book" data-nav-tone="dark" aria-labelledby="book-section-title">
+    <section class="panel panel-cta-ember" id="book" data-section="book" data-nav-tone="dark" aria-labelledby="book-section-title">
       <canvas id="cta-star-canvas" class="cta-star-canvas" aria-hidden="true"></canvas>
       <div class="container section-pad book-layout">
         <div class="book-info">
@@ -391,7 +394,7 @@
               <span class="tuner-needle" id="tuner-needle" aria-hidden="true"></span>
             </div>
             <div class="tuner-readout">
-              <strong id="tuner-value">+91 98250 00000</strong>
+              <strong id="tuner-value">+91 87801 99039</strong>
               <div class="tuner-actions">
                 <button type="button" class="mini-pill-btn" id="tuner-copy-btn" data-i18n="copy_btn">Copy</button>
                 <a href="#" class="mini-pill-btn mini-pill-accent" id="tuner-open-btn" target="_blank" rel="noopener noreferrer" data-i18n="open_btn">Open</a>
@@ -454,15 +457,18 @@
   </main>
 
   <!-- AIRY LIGHT FOOTER (Syntico-inspired) -->
-  <footer class="site-footer" data-nav-tone="light">
+  <footer class="site-footer" id="site-footer" data-section="footer" data-nav-tone="light">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand-col">
-          <div class="footer-wordmark" id="footer-wordmark">@ilovevisnagar</div>
+          <div class="footer-brand-row">
+            <img src="assets/logo.png" alt="I Love Visnagar logo" class="footer-logo-img" id="footer-logo-img" onerror="this.style.display='none';" />
+            <div class="footer-wordmark" id="footer-wordmark">@ilovevisnagar</div>
+          </div>
           <p class="footer-address" id="footer-location">Visnagar, Mehsana · Gujarat 384315</p>
           <div class="footer-direct">
             <button type="button" class="footer-copy-link" id="footer-email-btn">hello@ilovevisnagar.in</button>
-            <span id="footer-phone-text">+91 98250 00000</span>
+            <span id="footer-phone-text">+91 87801 99039</span>
           </div>
         </div>
 
@@ -558,6 +564,8 @@
           <button type="button" class="admin-tab" data-admin-tab="packages" role="tab" data-i18n="tab_packages">Packages</button>
           <button type="button" class="admin-tab" data-admin-tab="inquiries" role="tab"><span data-i18n="tab_inquiries">Inquiries</span> <span class="tab-badge" id="inquiries-badge">0</span></button>
           <button type="button" class="admin-tab" data-admin-tab="settings" role="tab" data-i18n="tab_settings">Settings</button>
+          <button type="button" class="admin-tab" data-admin-tab="visibility" role="tab">👁 Visibility</button>
+          <button type="button" class="admin-tab" data-admin-tab="cloud" role="tab">☁ Cloud Live</button>
           <button type="button" class="admin-tab" data-admin-tab="data" role="tab" data-i18n="tab_data">Backup / Code</button>
         </div>
 
@@ -636,7 +644,8 @@
                     <option value="assets/reel_temple_glow.jpg">Temple Night Glow</option>
                     <option value="assets/reel_garba_lights.jpg">Navratri Garba Lights</option>
                     <option value="assets/reel_lake_sunset.jpg">Lakefront Twilight</option>
-                    <option value="assets/hero_visnagar_night.jpg">Heritage Gate Night</option>
+                    <option value="assets/hero_visnagar_3darwaja.jpg">Heritage Gate Night</option>
+                    <option value="assets/hero_visnagar_night.jpg">Heritage Gate Classic</option>
                     <option value="assets/promo_cafe_launch.jpg">Artisan Cafe</option>
                     <option value="assets/promo_boutique_showcase.jpg">Ethnic Boutique</option>
                     <option value="assets/promo_reel_shoot.jpg">Cinema Reel Shoot</option>
@@ -725,7 +734,8 @@
                     <option value="assets/reel_brass_craft.jpg">Brass Craft Workshop</option>
                     <option value="assets/reel_street_food.jpg">Gujarati Street Food</option>
                     <option value="assets/reel_garba_lights.jpg">Navratri Garba Lights</option>
-                    <option value="assets/hero_visnagar_night.jpg">Heritage Gate Night</option>
+                    <option value="assets/hero_visnagar_3darwaja.jpg">Heritage Gate Night</option>
+                    <option value="assets/hero_visnagar_night.jpg">Heritage Gate Classic</option>
                   </select>
                 </div>
               </div>
@@ -790,11 +800,11 @@
               <div class="form-row-2">
                 <div class="field">
                   <label for="st-whatsapp">WhatsApp Number (digits with country code)</label>
-                  <input type="text" id="st-whatsapp" placeholder="919825000000" />
+                  <input type="text" id="st-whatsapp" placeholder="918780199039" />
                 </div>
                 <div class="field">
                   <label for="st-phone">Display Phone</label>
-                  <input type="text" id="st-phone" placeholder="+91 98250 00000" />
+                  <input type="text" id="st-phone" placeholder="+91 87801 99039" />
                 </div>
               </div>
               <div class="form-row-2">
@@ -823,6 +833,16 @@
               </div>
               <div class="form-row-2">
                 <div class="field">
+                  <label for="st-logo-url">Logo Image URL</label>
+                  <input type="text" id="st-logo-url" placeholder="assets/logo.png" />
+                </div>
+                <div class="field">
+                  <label for="st-hero-url">Hero Background Image URL</label>
+                  <input type="text" id="st-hero-url" placeholder="assets/hero_visnagar_3darwaja.jpg" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
                   <label for="st-default-theme">Default Theme (for new visitors)</label>
                   <select id="st-default-theme">
                     <option value="midnight">Brass Night</option>
@@ -840,6 +860,75 @@
               </div>
               <button type="submit" class="btn btn-light-solid btn-sm" data-i18n="save_settings">Save Settings</button>
             </form>
+          </div>
+
+          <!-- TAB: VIEWER VISIBILITY -->
+          <div class="admin-panel" data-admin-panel="visibility">
+            <h3>Viewer Visibility Control</h3>
+            <p class="admin-help-text">Choose what website visitors can see. Hide whole sections or individual reels, promos and packages. Save here, then use <strong>☁ Cloud Live → Publish</strong> to push it to every visitor.</p>
+            <form id="admin-visibility-form" class="admin-editor-card">
+              <div class="vis-section-grid" id="vis-section-grid">
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="hero" checked /><span><strong>Hero</strong><small>Top 3D landing section</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="live" checked /><span><strong>Live Reels</strong><small>Reels grid &amp; timeline</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="statement" checked /><span><strong>Statement</strong><small>Local stories + metrics</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="promos" checked /><span><strong>Promotions</strong><small>Promo showcase</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="packages" checked /><span><strong>Packages</strong><small>Pricing cards</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="book" checked /><span><strong>Book / Contact</strong><small>Booking studio</small></span></label>
+                <label class="vis-toggle"><input type="checkbox" data-vis-section="footer" checked /><span><strong>Footer</strong><small>Footer &amp; theme strip</small></span></label>
+              </div>
+              <div class="vis-columns">
+                <div>
+                  <h4 class="vis-col-title">Live Reels — show / hide</h4>
+                  <div id="vis-reels-list" class="vis-list"></div>
+                </div>
+                <div>
+                  <h4 class="vis-col-title">Promotion Reels — show / hide</h4>
+                  <div id="vis-promos-list" class="vis-list"></div>
+                </div>
+                <div>
+                  <h4 class="vis-col-title">Packages — show / hide</h4>
+                  <div id="vis-packages-list" class="vis-list"></div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-amber-solid btn-sm">Save Visibility</button>
+            </form>
+          </div>
+
+          <!-- TAB: LIVE CLOUD ADMIN -->
+          <div class="admin-panel" data-admin-panel="cloud">
+            <h3>Live Cloud Admin — Control What All Visitors See</h3>
+            <p class="admin-help-text">Connect a GitHub fine-grained token once. After that, any change you make in this Admin Panel (content, prices, numbers, themes, visibility, hide/show items) can be published live to <strong>every visitor</strong> with one click. Content is stored in <code>js/site-content.json</code> in your repo and goes live via GitHub Pages in ~1 minute.</p>
+            <div class="admin-editor-card">
+              <div class="field">
+                <label for="cloud-token-input">GitHub Fine-Grained Token (saved only in this browser)</label>
+                <input type="password" id="cloud-token-input" placeholder="github_pat_..." autocomplete="off" />
+              </div>
+              <div class="editor-btn-row">
+                <button type="button" class="btn btn-light-solid btn-sm" id="cloud-save-token-btn">Save Token</button>
+                <button type="button" class="btn btn-glass btn-sm" id="cloud-clear-token-btn">Forget Token</button>
+              </div>
+              <div class="cloud-status-row">Status: <strong id="cloud-status-text">Not connected</strong></div>
+              <div class="editor-btn-row">
+                <button type="button" class="btn btn-amber-solid btn-sm" id="cloud-publish-btn">🚀 Publish Live to All Visitors</button>
+                <button type="button" class="btn btn-glass btn-sm" id="cloud-load-btn">Reload from Cloud</button>
+                <a class="btn btn-glass btn-sm" id="cloud-site-link" href="https://gov6455.github.io/Gov6455/" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
+              </div>
+              <p class="admin-help-text" id="cloud-last-published">Last published: —</p>
+              <details class="cloud-help-details">
+                <summary>How to create the token (one time, 2 minutes)</summary>
+                <ol>
+                  <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.</li>
+                  <li>Token name: <code>ilovevisnagar-admin</code>, Expiration: e.g. 1 year (or No expiration).</li>
+                  <li><strong>Repository access:</strong> Only select repositories → <code>Gov6455/Gov6455</code>.</li>
+                  <li><strong>Permissions → Repository permissions → Contents:</strong> Read and write. (That's the only permission needed.)</li>
+                  <li>Click <strong>Generate token</strong>, copy it, paste above and press <strong>Save Token</strong>. Never share this token with anyone.</li>
+                </ol>
+              </details>
+            </div>
+            <div class="admin-editor-card">
+              <h4>What gets published live?</h4>
+              <p class="admin-help-text">Everything: hero background &amp; logo, phone/WhatsApp, live reels, promo reels, packages &amp; prices, stats, default theme, section visibility, hidden/shown items, booking inbox settings and custom content. Visitors refresh the site and see your latest published version.</p>
+            </div>
           </div>
 
           <!-- TAB: DATA BACKUP / CODE EXPORT -->

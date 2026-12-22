@@ -5,9 +5,13 @@
    ===================================================================== */
 
 (function () {
-  const STORAGE_KEY = "ilovevisnagar_state_v1";
+  const STORAGE_KEY = "ilovevisnagar_state_v2";
   const LANG_KEY = "ilovevisnagar_lang_v1";
   const THEME_KEY = "ilovevisnagar_theme_v1";
+  const CLOUD_TOKEN_KEY = "ilovevisnagar_gh_token_v1";
+  const CLOUD_REPO = "Gov6455/Gov6455";
+  const CLOUD_BRANCH = "main";
+  const CLOUD_FILE = "js/site-content.json";
   const VALID_THEMES = ["midnight", "ocean", "sunset", "aurora", "prism", "tropical"];
   const THEME_META_COLOR = {
     midnight: "#060918",
@@ -32,6 +36,8 @@
   let uploadedPromoImg = "";
   let promoAutoTimer = null;
   let igSyncMeta = null;
+  let cloudMeta = null;
+  let cloudBusy = false;
 
   /* ---------------- Helpers ---------------- */
   function clone(obj) {
@@ -120,24 +126,30 @@
     return ["en", "hg", "gu", "hi"].includes(saved) ? saved : "en";
   }
 
+  function mergeState(baseInput, parsed) {
+    const base = clone(baseInput || window.ILV_DEFAULT_DATA);
+    if (!parsed || typeof parsed !== "object") return base;
+    return {
+      settings: {
+        ...base.settings,
+        ...(parsed.settings || {}),
+        stats: { ...(base.settings?.stats || {}), ...(parsed.settings?.stats || {}) }
+      },
+      liveReels: Array.isArray(parsed.liveReels) ? parsed.liveReels : base.liveReels,
+      promoReels: Array.isArray(parsed.promoReels) ? parsed.promoReels : base.promoReels,
+      packages: Array.isArray(parsed.packages) ? parsed.packages : base.packages,
+      addons: Array.isArray(parsed.addons) ? parsed.addons : base.addons,
+      visibility: { ...(base.visibility || {}), ...(parsed.visibility || {}) },
+      inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : []
+    };
+  }
+
   function loadState() {
     const base = clone(window.ILV_DEFAULT_DATA);
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return base;
-      const parsed = JSON.parse(raw);
-      return {
-        settings: {
-          ...base.settings,
-          ...(parsed.settings || {}),
-          stats: { ...base.settings.stats, ...(parsed.settings?.stats || {}) }
-        },
-        liveReels: Array.isArray(parsed.liveReels) ? parsed.liveReels : base.liveReels,
-        promoReels: Array.isArray(parsed.promoReels) ? parsed.promoReels : base.promoReels,
-        packages: Array.isArray(parsed.packages) ? parsed.packages : base.packages,
-        addons: Array.isArray(parsed.addons) ? parsed.addons : base.addons,
-        inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : []
-      };
+      return mergeState(base, JSON.parse(raw));
     } catch {
       return base;
     }
@@ -259,9 +271,67 @@
     if (toast) showToast(t("toast_lang_changed"));
   }
 
+  /* ---------------- Brand Assets & Viewer Visibility ---------------- */
+  function applyBrandAssets() {
+    const s = state.settings || {};
+    const logoUrl = safeUrl(s.logoUrl || "assets/logo.png", "assets/logo.png");
+    const brandImg = document.getElementById("brand-logo-img");
+    const brandFallback = document.getElementById("brand-logo-fallback");
+    const footerLogo = document.getElementById("footer-logo-img");
+    const setLogo = (img, onOk) => {
+      if (!img) return;
+      img.onload = () => {
+        img.style.display = "";
+        if (onOk) onOk();
+      };
+      img.onerror = () => {
+        img.style.display = "none";
+      };
+      img.src = logoUrl;
+    };
+    setLogo(brandImg, () => {
+      if (brandFallback) brandFallback.style.display = "none";
+      const fav = document.querySelector('link[rel="icon"]');
+      if (fav) fav.setAttribute("href", logoUrl === "assets/logo.png" ? "assets/logo-192.png" : logoUrl);
+    });
+    if (brandFallback) {
+      if (!brandImg) brandFallback.style.display = "inline-flex";
+    }
+    setLogo(footerLogo);
+    const heroImg = document.getElementById("hero-bg-img");
+    if (heroImg) {
+      const heroSrc = safeUrl(s.heroImage || "assets/hero_visnagar_3darwaja.jpg", "assets/hero_visnagar_3darwaja.jpg");
+      if (heroImg.getAttribute("src") !== heroSrc) heroImg.setAttribute("src", heroSrc);
+    }
+  }
+
+  function isSectionVisible(key) {
+    return (state.visibility || {})[key] !== false;
+  }
+
+  function applyVisibility() {
+    document.querySelectorAll("[data-section]").forEach((el) => {
+      const key = el.dataset.section;
+      el.hidden = !isSectionVisible(key);
+    });
+    // Hide nav links pointing to hidden sections
+    document.querySelectorAll('.nav-link[href^="#"], .mobile-nav-item[href^="#"], .footer-col a[href^="#"]').forEach((a) => {
+      if (a.hasAttribute("data-filter-jump")) return;
+      const id = a.getAttribute("href").slice(1);
+      const target = id === "top" ? null : document.getElementById(id);
+      a.hidden = target && target.dataset.section ? target.hidden : false;
+    });
+    document.querySelectorAll('[data-filter-jump]').forEach((a) => {
+      const sec = document.getElementById("live-reels");
+      a.hidden = sec ? sec.hidden : false;
+    });
+    if (window._ilvUpdateNavTone) window._ilvUpdateNavTone();
+  }
+
   /* ---------------- Rendering ---------------- */
   function renderSettingsBindings() {
     const s = state.settings;
+    applyBrandAssets();
     const handle = s.handle || "@ilovevisnagar";
     document.getElementById("nav-brand-handle").textContent = handle;
     document.getElementById("mobile-drawer-handle").textContent = handle;
@@ -278,12 +348,16 @@
     const waDigits = String(s.whatsappNumber || "").replace(/\D/g, "");
     document.getElementById("footer-wa-link").href = waDigits ? `https://wa.me/${waDigits}` : "#book";
 
-    const liveCount = state.liveReels.filter((r) => r.status === "live").length;
-    const upCount = state.liveReels.filter((r) => r.status === "upcoming").length;
+    const visibleLive = state.liveReels.filter((r) => !r.hidden);
+    const visiblePromos = state.promoReels.filter((p) => !p.hidden);
+    const liveCount = visibleLive.filter((r) => r.status === "live").length;
+    const upCount = visibleLive.filter((r) => r.status === "upcoming").length;
     const syncTag = igSyncMeta?.status === "synced" && igSyncMeta?.syncedAt
       ? `IG SYNCED · `
       : "";
-    document.getElementById("hero-live-summary").textContent = `${syncTag}${liveCount} LIVE · ${upCount} UPCOMING · ${state.promoReels.length} PROMOS`;
+    document.getElementById("hero-live-summary").textContent = `${syncTag}${liveCount} LIVE · ${upCount} UPCOMING · ${visiblePromos.length} PROMOS`;
+    const heroIgCaption = document.getElementById("hero-ig-caption");
+    if (heroIgCaption) heroIgCaption.textContent = `${handle} · 9:16`;
     updateIgSyncCard();
 
     renderMetrics();
@@ -312,7 +386,8 @@
 
   function renderHeroCard() {
     const card = document.getElementById("hero-featured-card");
-    const reel = state.liveReels.find((r) => r.featured) || state.liveReels[0];
+    const visibleReels = state.liveReels.filter((r) => !r.hidden);
+    const reel = visibleReels.find((r) => r.featured) || visibleReels[0];
     if (!reel) {
       card.innerHTML = "";
       return;
@@ -337,7 +412,7 @@
 
   function renderTimeline() {
     const host = document.getElementById("live-timeline");
-    const topItems = state.liveReels.slice(0, 4);
+    const topItems = state.liveReels.filter((r) => !r.hidden).slice(0, 4);
     if (!topItems.length) {
       host.innerHTML = "";
       return;
@@ -362,6 +437,7 @@
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = state.liveReels.filter((r) => {
+      if (r.hidden) return false;
       if (activeFilter !== "all") {
         const matchesStatus = r.status === activeFilter;
         const matchesCat = r.category === activeFilter;
@@ -418,7 +494,7 @@
     const spotlight = document.getElementById("promo-spotlight");
     const tabs = document.getElementById("promo-tabs");
     const grid = document.getElementById("promo-grid");
-    const list = state.promoReels;
+    const list = state.promoReels.filter((p) => !p.hidden);
 
     if (!list.length) {
       spotlight.innerHTML = "";
@@ -485,8 +561,9 @@
     const grid = document.getElementById("packages-grid");
     const select = document.getElementById("inq-package");
     const currentSelected = select.value;
+    const visiblePackages = state.packages.filter((pkg) => !pkg.hidden);
 
-    grid.innerHTML = state.packages
+    grid.innerHTML = visiblePackages
       .map((pkg) => {
         const feats = Array.isArray(pkg.features) ? pkg.features : pkg.features?.[lang] || pkg.features?.en || [];
         return `
@@ -505,7 +582,7 @@
       })
       .join("");
 
-    select.innerHTML = state.packages
+    select.innerHTML = visiblePackages
       .map((pkg) => {
         const label = `${pickLoc(pkg.name)} (${pkg.price})`;
         return `<option value="${esc(label)}">${esc(label)}</option>`;
@@ -527,7 +604,7 @@
     const channels = {
       whatsapp: { freq: "CH 01", idx: 0, value: s.displayPhone || `+${waDigits}`, href: waDigits ? `https://wa.me/${waDigits}` : "#" },
       instagram: { freq: "CH 02", idx: 1, value: s.handle || "@ilovevisnagar", href: safeUrl(s.instagramUrl, "#") },
-      phone: { freq: "CH 03", idx: 2, value: s.displayPhone || "+91 98250 00000", href: `tel:${String(s.displayPhone || "").replace(/[^+\d]/g, "")}` },
+      phone: { freq: "CH 03", idx: 2, value: s.displayPhone || "+91 87801 99039", href: `tel:${String(s.displayPhone || "").replace(/[^+\d]/g, "")}` },
       email: { freq: "CH 04", idx: 3, value: s.email || "hello@ilovevisnagar.in", href: `mailto:${s.email || ""}` }
     };
     const ch = channels[activeChannel] || channels.whatsapp;
@@ -543,6 +620,7 @@
   }
 
   function renderAll() {
+    applyVisibility();
     renderSettingsBindings();
     renderHeroCard();
     renderTimeline();
@@ -736,6 +814,39 @@
     renderAdminPackagesEditor();
     renderAdminInquiries();
     populateSettingsForm();
+    renderAdminVisibility();
+    updateCloudUI();
+  }
+
+  function renderAdminVisibility() {
+    const vis = state.visibility || {};
+    document.querySelectorAll("[data-vis-section]").forEach((cb) => {
+      cb.checked = vis[cb.dataset.visSection] !== false;
+    });
+    const reelHost = document.getElementById("vis-reels-list");
+    const promoHost = document.getElementById("vis-promos-list");
+    const pkgHost = document.getElementById("vis-packages-list");
+    if (reelHost) {
+      reelHost.innerHTML = state.liveReels.map((r) => `
+        <label class="vis-item">
+          <input type="checkbox" data-vis-item="liveReels" data-vis-id="${esc(r.id)}" ${r.hidden ? "" : "checked"} />
+          <span>${esc(pickLoc(r.title))}</span>
+        </label>`).join("") || `<p class="admin-help-text">No reels yet.</p>`;
+    }
+    if (promoHost) {
+      promoHost.innerHTML = state.promoReels.map((p) => `
+        <label class="vis-item">
+          <input type="checkbox" data-vis-item="promoReels" data-vis-id="${esc(p.id)}" ${p.hidden ? "" : "checked"} />
+          <span>${esc(p.client)} — ${esc(p.title)}</span>
+        </label>`).join("") || `<p class="admin-help-text">No promos yet.</p>`;
+    }
+    if (pkgHost) {
+      pkgHost.innerHTML = state.packages.map((pkg) => `
+        <label class="vis-item">
+          <input type="checkbox" data-vis-item="packages" data-vis-id="${esc(pkg.id)}" ${pkg.hidden ? "" : "checked"} />
+          <span>${esc(pickLoc(pkg.name))} · ${esc(pkg.price)}</span>
+        </label>`).join("");
+    }
   }
 
   function renderAdminLiveList() {
@@ -746,11 +857,12 @@
       <div class="admin-item">
         <img src="${esc(safeUrl(r.image, "assets/reel_brass_craft.jpg"))}" alt="" class="admin-item-thumb" />
         <div class="admin-item-info">
-          <h4>${esc(pickLoc(r.title))} ${r.featured ? '<span class="mono-kicker text-gold">★ HERO</span>' : ""}</h4>
+          <h4>${esc(pickLoc(r.title))} ${r.featured ? '<span class="mono-kicker text-gold">★ HERO</span>' : ""} ${r.hidden ? '<span class="mono-kicker admin-hidden-tag">HIDDEN</span>' : ""}</h4>
           <p>${esc(statusLabel(r.status))} · ${esc(catLabel(r.category))} · ${esc(r.location || "")} · ${esc(r.views || "")}</p>
         </div>
         <div class="admin-item-actions">
           <button type="button" class="mini-pill-btn" data-feat-live="${esc(r.id)}">${r.featured ? "★" : "Pin Hero"}</button>
+          <button type="button" class="mini-pill-btn" data-toggle-live="${esc(r.id)}">${r.hidden ? "Show" : "Hide"}</button>
           <button type="button" class="mini-pill-btn" data-edit-live="${esc(r.id)}">Edit</button>
           <button type="button" class="mini-pill-btn mini-pill-danger" data-del-live="${esc(r.id)}">Delete</button>
         </div>
@@ -792,10 +904,11 @@
       <div class="admin-item">
         <img src="${esc(safeUrl(p.image, "assets/promo_cafe_launch.jpg"))}" alt="" class="admin-item-thumb" style="height:56px;" />
         <div class="admin-item-info">
-          <h4>${esc(p.client)} — ${esc(p.title)}</h4>
+          <h4>${esc(p.client)} — ${esc(p.title)} ${p.hidden ? '<span class="mono-kicker admin-hidden-tag">HIDDEN</span>' : ""}</h4>
           <p>${esc(p.packageUsed || "")} · Reach ${esc(p.reach || "—")} · Likes ${esc(p.likes || "—")}</p>
         </div>
         <div class="admin-item-actions">
+          <button type="button" class="mini-pill-btn" data-toggle-promo="${esc(p.id)}">${p.hidden ? "Show" : "Hide"}</button>
           <button type="button" class="mini-pill-btn" data-edit-promo="${esc(p.id)}">Edit</button>
           <button type="button" class="mini-pill-btn mini-pill-danger" data-del-promo="${esc(p.id)}">Delete</button>
         </div>
@@ -901,6 +1014,10 @@
     document.getElementById("st-phone").value = s.displayPhone || "";
     document.getElementById("st-email").value = s.email || "";
     document.getElementById("st-location").value = s.location || "";
+    const logoInput = document.getElementById("st-logo-url");
+    if (logoInput) logoInput.value = s.logoUrl || "assets/logo.png";
+    const heroInput = document.getElementById("st-hero-url");
+    if (heroInput) heroInput.value = s.heroImage || "assets/hero_visnagar_3darwaja.jpg";
     document.getElementById("st-stat-reach").value = s.stats?.reach || "";
     document.getElementById("st-stat-brands").value = s.stats?.brands || "";
     document.getElementById("st-stat-turnaround").value = s.stats?.turnaround || "";
@@ -1230,6 +1347,7 @@
       const record = {
         id,
         featured,
+        hidden: existing?.hidden === true,
         status: document.getElementById("lr-status").value,
         category: document.getElementById("lr-category").value,
         title: {
@@ -1266,7 +1384,16 @@
       const editBtn = e.target.closest("[data-edit-live]");
       const delBtn = e.target.closest("[data-del-live]");
       const featBtn = e.target.closest("[data-feat-live]");
-      if (editBtn) {
+      const toggleBtn = e.target.closest("[data-toggle-live]");
+      if (toggleBtn) {
+        const reel = state.liveReels.find((r) => r.id === toggleBtn.dataset.toggleLive);
+        if (reel) {
+          reel.hidden = !reel.hidden;
+          saveState();
+          renderAll();
+          showToast(reel.hidden ? "Reel hidden from visitors." : "Reel visible to visitors.");
+        }
+      } else if (editBtn) {
         const reel = state.liveReels.find((r) => r.id === editBtn.dataset.editLive);
         if (reel) populateLiveForm(reel);
       } else if (featBtn) {
@@ -1303,8 +1430,10 @@
       const title = document.getElementById("pr-title").value.trim();
       if (!client || !title) return;
       const customUrl = document.getElementById("pr-image-url").value.trim();
+      const existingPromo = state.promoReels.find((p) => p.id === id);
       const record = {
         id,
+        hidden: existingPromo?.hidden === true,
         client,
         category: document.getElementById("pr-category").value.trim(),
         title,
@@ -1329,7 +1458,16 @@
     document.getElementById("admin-promo-list").addEventListener("click", (e) => {
       const editBtn = e.target.closest("[data-edit-promo]");
       const delBtn = e.target.closest("[data-del-promo]");
-      if (editBtn) {
+      const toggleBtn = e.target.closest("[data-toggle-promo]");
+      if (toggleBtn) {
+        const promo = state.promoReels.find((p) => p.id === toggleBtn.dataset.togglePromo);
+        if (promo) {
+          promo.hidden = !promo.hidden;
+          saveState();
+          renderAll();
+          showToast(promo.hidden ? "Promo hidden from visitors." : "Promo visible to visitors.");
+        }
+      } else if (editBtn) {
         const promo = state.promoReels.find((p) => p.id === editBtn.dataset.editPromo);
         if (promo) populatePromoForm(promo);
       } else if (delBtn) {
@@ -1395,6 +1533,10 @@
       state.settings.displayPhone = document.getElementById("st-phone").value.trim();
       state.settings.email = document.getElementById("st-email").value.trim();
       state.settings.location = document.getElementById("st-location").value.trim();
+      const logoField = document.getElementById("st-logo-url");
+      if (logoField) state.settings.logoUrl = logoField.value.trim() || "assets/logo.png";
+      const heroField = document.getElementById("st-hero-url");
+      if (heroField) state.settings.heroImage = heroField.value.trim() || "assets/hero_visnagar_3darwaja.jpg";
       state.settings.stats.reach = document.getElementById("st-stat-reach").value.trim();
       state.settings.stats.brands = document.getElementById("st-stat-brands").value.trim();
       state.settings.stats.turnaround = document.getElementById("st-stat-turnaround").value.trim();
@@ -1406,6 +1548,63 @@
       renderAll();
       showToast(t("toast_settings_saved"));
     });
+
+    // Viewer Visibility form
+    const visForm = document.getElementById("admin-visibility-form");
+    if (visForm) {
+      visForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.visibility = state.visibility || {};
+        visForm.querySelectorAll("[data-vis-section]").forEach((cb) => {
+          state.visibility[cb.dataset.visSection] = cb.checked;
+        });
+        visForm.querySelectorAll("[data-vis-item]").forEach((cb) => {
+          const list = state[cb.dataset.visItem];
+          if (!Array.isArray(list)) return;
+          const item = list.find((x) => x.id === cb.dataset.visId);
+          if (item) item.hidden = !cb.checked;
+        });
+        saveState();
+        renderAll();
+        showToast("Visibility saved. Publish from ☁ Cloud Live to apply for all visitors.");
+      });
+    }
+
+    // Cloud Live Admin
+    const cloudTokenInput = document.getElementById("cloud-token-input");
+    const cloudSaveBtn = document.getElementById("cloud-save-token-btn");
+    const cloudClearBtn = document.getElementById("cloud-clear-token-btn");
+    const cloudPublishBtn = document.getElementById("cloud-publish-btn");
+    const cloudLoadBtn = document.getElementById("cloud-load-btn");
+    if (cloudSaveBtn) {
+      cloudSaveBtn.addEventListener("click", () => {
+        const tok = (cloudTokenInput?.value || "").trim();
+        if (!tok) {
+          showToast("Paste a GitHub fine-grained token first.");
+          return;
+        }
+        localStorage.setItem(CLOUD_TOKEN_KEY, tok);
+        if (cloudTokenInput) cloudTokenInput.value = "";
+        updateCloudUI();
+        showToast("Token saved in this browser only.");
+      });
+    }
+    if (cloudClearBtn) {
+      cloudClearBtn.addEventListener("click", () => {
+        localStorage.removeItem(CLOUD_TOKEN_KEY);
+        updateCloudUI();
+        showToast("Token removed from this browser.");
+      });
+    }
+    if (cloudPublishBtn) {
+      cloudPublishBtn.addEventListener("click", () => { publishToCloud(); });
+    }
+    if (cloudLoadBtn) {
+      cloudLoadBtn.addEventListener("click", async () => {
+        const ok = await loadCloudContent(true);
+        showToast(ok ? "Loaded latest published content from cloud." : "No published cloud content found yet.");
+      });
+    }
 
     // Backup / Export / Import / Reset
     document.getElementById("export-data-js-btn").addEventListener("click", () => {
@@ -1451,6 +1650,124 @@
       renderAll();
       showToast(t("toast_reset"));
     });
+  }
+
+  /* ---------------- Live Cloud Admin (GitHub Contents API) ---------------- */
+  function getCloudToken() {
+    return localStorage.getItem(CLOUD_TOKEN_KEY) || "";
+  }
+
+  function updateCloudUI() {
+    const statusEl = document.getElementById("cloud-status-text");
+    const lastEl = document.getElementById("cloud-last-published");
+    const publishBtn = document.getElementById("cloud-publish-btn");
+    if (!statusEl) return;
+    const hasToken = Boolean(getCloudToken());
+    statusEl.textContent = hasToken ? "Connected — token saved in this browser" : "Not connected — paste token above";
+    statusEl.style.color = hasToken ? "var(--live-green, #2dd483)" : "var(--gold-soft, #ffdba3)";
+    if (lastEl) {
+      lastEl.textContent = cloudMeta?.updatedAt
+        ? `Last published: ${new Date(cloudMeta.updatedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}`
+        : "Last published: not published from cloud yet";
+    }
+    if (publishBtn) {
+      publishBtn.disabled = cloudBusy;
+      publishBtn.textContent = cloudBusy ? "Publishing…" : "🚀 Publish Live to All Visitors";
+    }
+  }
+
+  function b64EncodeUnicode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function loadCloudContent(forceRender = false) {
+    try {
+      const resp = await fetch(`${CLOUD_FILE}?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) return false;
+      const data = await resp.json();
+      cloudMeta = data;
+      updateCloudUI();
+      if (!data || !data.content || typeof data.content !== "object") return false;
+      const localInquiries = Array.isArray(state.inquiries) ? state.inquiries : [];
+      state = mergeState(window.ILV_DEFAULT_DATA, data.content);
+      // Never let public cloud content overwrite local PIN or inbox
+      const localPin = localStorage.getItem("ilovevisnagar_pin_local") || String(window.ILV_DEFAULT_DATA?.settings?.pin || "2026");
+      if (!data.content.settings?.pin) state.settings.pin = localPin;
+      state.inquiries = localInquiries;
+      saveState();
+      if (forceRender) renderAll();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function publishToCloud() {
+    const token = getCloudToken();
+    if (!token) {
+      switchAdminTab("cloud");
+      showToast("Save your GitHub token in ☁ Cloud Live first.");
+      return;
+    }
+    if (cloudBusy) return;
+    cloudBusy = true;
+    updateCloudUI();
+    try {
+      const apiUrl = `https://api.github.com/repos/${CLOUD_REPO}/contents/${CLOUD_FILE}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+      // Fetch current file sha (required to update an existing file)
+      let sha = "";
+      const getResp = await fetch(`${apiUrl}?ref=${CLOUD_BRANCH}`, { headers, cache: "no-store" });
+      if (getResp.ok) {
+        const j = await getResp.json();
+        sha = j.sha || "";
+      } else if (getResp.status === 401 || getResp.status === 403) {
+        throw new Error("Token invalid or missing Contents: Read and write permission.");
+      } else if (getResp.status !== 404) {
+        throw new Error(`GitHub read error (HTTP ${getResp.status}).`);
+      }
+      const publishState = clone(state);
+      publishState.inquiries = [];
+      if (publishState.settings) delete publishState.settings.pin;
+      const payload = {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        content: publishState
+      };
+      const body = {
+        message: "chore: publish live site content from Admin Studio",
+        content: b64EncodeUnicode(JSON.stringify(payload, null, 2) + "\n"),
+        branch: CLOUD_BRANCH
+      };
+      if (sha) body.sha = sha;
+      const putResp = await fetch(apiUrl, {
+        method: "PUT",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!putResp.ok) {
+        let msg = `HTTP ${putResp.status}`;
+        try {
+          const err = await putResp.json();
+          if (err?.message) msg = err.message;
+        } catch {}
+        throw new Error(msg);
+      }
+      cloudMeta = { ...payload };
+      showToast("Published live! Website updates for all visitors in ~1 minute.");
+    } catch (err) {
+      showToast(`Publish failed: ${err?.message || "check token / internet"}`);
+    } finally {
+      cloudBusy = false;
+      updateCloudUI();
+    }
   }
 
   /* ---------------- Live Instagram Feed (js/ig-feed.json) ---------------- */
@@ -1517,6 +1834,9 @@
     applyTheme(theme, false, false);
     applyLanguage(lang, false);
     startPromoAutoCycle();
-    loadSyncedInstagramFeed();
+    (async () => {
+      await loadCloudContent(true);
+      await loadSyncedInstagramFeed();
+    })();
   });
 })();
