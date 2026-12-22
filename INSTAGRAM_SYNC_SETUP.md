@@ -1,43 +1,63 @@
 # Live Instagram Sync Setup (`@ilovevisnagar`)
 
-Aapki website ab **Official Instagram API + free GitHub Actions** ke through har **1 ghante** mein automatically live sync hone ke liye ready hai! Token kabhi bhi code ya website mein expose nahi hota — woh **GitHub Secrets** mein safely stored rehta hai.
+Aapki website Official Instagram API + free GitHub Actions ke through har **1 ghante** mein automatically live sync hoti hai. Token kabhi bhi code ya website mein expose nahi hota — woh **GitHub Secrets** mein safely stored rehta hai.
 
-> **Prerequisite:** `@ilovevisnagar` ek **Creator ya Business** account hona chahiye (jo aapka pehle se hai!).
+Script **dono Meta setups** support karta hai aur token dekhkar khud detect kar leta hai:
+
+- **Unified Login** (naye apps, 2026+) → `graph.facebook.com` — `instagram_*` permissions
+- **Instagram Login** (purane apps) → `graph.instagram.com` — `instagram_business_*` permissions
+
+> **Prerequisite:** `@ilovevisnagar` ek **Creator ya Business** (professional) account hona chahiye aur public ho.
 
 ---
 
-## Step 1 — Meta Developer Token Generate Karo (5 min, Free)
-1. [Meta for Developers](https://developers.facebook.com/apps/) par login karo aur **Create App** par click karo.
-2. App type / use case mein **Other → Business** (ya **Instagram**) choose karo aur app ka naam rakho (e.g., `ilovevisnagar-site`).
-3. App Dashboard mein **Instagram** product add karo → **API setup with Instagram login** kholo.
-4. **Add or remove Instagram testers** mein `@ilovevisnagar` add karo (phir Instagram App → **Settings → Website permissions → Apps and websites → Tester invites** mein accept karo).
-5. Meta Dashboard par wapas aakar `@ilovevisnagar` ke saamne **Generate token** par click karo aur token copy kar lo. *(Yeh 60-day long-lived token hota hai.)*
+## Step 1 — Meta Dashboard se Token Generate Karo (Free)
+
+### Naya app (Unified Login — 2026+)
+1. [Meta for Developers](https://developers.facebook.com/apps/) → **Create App**.
+2. Use case mein **"Manage messaging & content on Instagram"** choose karo (Marketing API ki zaroorat nahi).
+3. App Dashboard → **Use cases → Manage messaging & content on Instagram → Customize → API setup with Unified login**.
+4. Business portfolio attach karo (free hai, verified hona zaroori nahi). Agar Instagram account portfolio mein nahi hai: [Meta Business Suite](https://business.facebook.com) → Settings → Business settings → Accounts → Instagram accounts → **+ Add** → `@ilovevisnagar` login karke add karo.
+5. **1. Configure your app** → **Create new configuration** → default permissions ke saath **Create from template**. Token type "never expires" (system-user token) hota hai.
+6. **2. Generate access tokens** → **Add account** → **Continue** → `@ilovevisnagar` ko **Instagram Tester** role assign karo.
+7. Instagram (browser) mein `@ilovevisnagar` se login → **Settings → Website permissions → Apps and websites → Tester Invites** → invite accept karo. (Instagram mobile app mein ye option nahi hota, browser use karo.)
+8. Dashboard refresh karo → account ke saamne **Generate token** → login (Continue with Instagram/Facebook) → business portfolio aur `@ilovevisnagar` select karo → token copy karo.
+
+### Purana app (Instagram Login)
+1. App Dashboard → **Instagram → API setup with Instagram Login**.
+2. `@ilovevisnagar` account add karo → **Generate token** → copy.
+3. Ye token ~60 din valid rehta hai (renew karna padta hai).
+
+> Token sirf ek baar dikhta hai — turant copy karo. Kabhi bhi chat, code files ya public repo mein paste mat karna.
 
 ## Step 2 — GitHub Secret Add Karo (Secure!)
-> **Token kabhi bhi chat ya code files mein paste mat karna.**
-
-1. Apna repo kholo: `https://github.com/Gov6455/Gov6455`
-2. Jao **Settings → Secrets and variables → Actions → New repository secret**
+1. Repo kholo: `https://github.com/Gov6455/Gov6455`
+2. **Settings → Secrets and variables → Actions → New repository secret**
 3. **Name:** `IG_ACCESS_TOKEN`
-4. **Secret:** Step 1 wala token paste karo → **Add secret** dabao.
+4. **Secret:** Step 1 wala token paste karo → **Add secret**
+
+> Optional: Agar ek hi token se multiple Instagram accounts accessible hain, to `IG_USER_ID` naam se ek aur secret mein `@ilovevisnagar` ka Instagram account ID daal do. Warna script pehla assigned account use kar leta hai.
 
 ## Step 3 — Pehla Live Sync Chalao!
-1. Repo mein **Actions** tab kholo → **Sync Instagram Live** par click karo.
-2. **Run workflow → Run workflow** dabao.
-3. ~20 seconds mein:
+1. Repo → **Actions** → **Sync Instagram Live** → **Run workflow**.
+2. ~20–60 seconds mein:
    - Latest 24 Reels/posts fetch honge
-   - Unki cover photos `assets/ig/` mein save hongi (expired URL ka issue khatam!)
+   - Cover photos `assets/ig/` mein save hongi (expired CDN URL ka issue khatam)
    - `js/ig-feed.json` update hokar auto-commit ho jayega
-   - **https://gov6455.github.io/Gov6455/** par real Reels aur clickable embed previews live aa jayenge!
+   - **https://gov6455.github.io/Gov6455/** par real Reels aur clickable embed previews live aa jayenge
 
-Uske baad yeh **har 1 ghante** automatically run hota rahega!
+Uske baad ye **har 1 ghante** automatically run hota rahega.
 
 ---
 
 ### Promo Reels Auto-Tagging Tip
-Jis bhi Instagram Reel ke caption mein `#promo`, `#promotion`, `#sponsored`, `#collab`, ya `#grandopening` likhoge, woh automatically website ke **Promotion Reels** section mein bhi aa jayegi!
+Jis bhi Reel ke caption mein `#promo`, `#promotion`, `#sponsored`, `#paidpromo`, `#ad`, `#collab`, `#collaboration`, `#brandfeature`, ya `#grandopening` likhoge, woh automatically website ke **Promotion Reels** section mein bhi aa jayegi.
 
-### Token Renewal (Har ~60 Din)
-Meta ke long-lived Instagram tokens ~60 din valid rehte hain. Expire hone se pehle Meta Dashboard se naya token generate karke **Settings → Secrets → `IG_ACCESS_TOKEN`** update kar dena — baaki sab automatic chalta rahega.
+### Token Renewal
+- **Unified Login system-user token:** default configuration mein expire nahi hota; tab tak valid hai jab tak app ko business portfolio se remove na karo ya IG account doosre portfolio mein move na ho.
+- **Instagram Login token:** ~60 din mein expire hota hai — Meta Dashboard se naya token generate karke `IG_ACCESS_TOKEN` secret update kar dena.
 
-*(Optional: Agar aap chahte ho ki commit hone par GitHub Pages rebuild hamesha trigger ho, to note karein: GitHub Actions ka default commit message `[skip ci]` sirf Actions loop rokta hai; GitHub Pages `main` push par automatic rebuild karta hai — agar kisi wajah se GitHub Pages `GITHUB_TOKEN` push par rebuild skip kare, to hum `gh pages` build API step ya deploy action bhi add kar sakte hain!)*
+### Troubleshooting
+- Workflow log mein `Connected via unified_login as @ilovevisnagar` ya `Connected via instagram_login as @ilovevisnagar` dikhna chahiye.
+- `has no assigned Instagram account` → Step 1 mein token generate karte waqt `@ilovevisnagar` share/select nahi hua; token dobara generate karo.
+- `HTTP 400 / 190` → token galat ya expire ho gaya hai; naya token generate karo.

@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """
-Sync latest Reels and promo posts from the official Instagram API
-(Instagram API with Instagram Login — graph.instagram.com).
+Sync latest Reels and promo posts from the official Instagram API.
+
+Supports both Meta setups automatically:
+  1. Instagram API with Instagram Login  -> graph.instagram.com  (legacy apps)
+  2. Instagram API with Unified Login    -> graph.facebook.com   (new apps, 2026+)
 
 Usage:
   IG_ACCESS_TOKEN="..." python3 scripts/sync_instagram.py
+
+Optional:
+  IG_USER_ID="<instagram_account_id>"   (only needed if a Unified Login token
+                                         can access multiple IG accounts)
 
 Outputs:
   - js/ig-feed.json
@@ -28,8 +35,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "js" / "ig-feed.json"
 ASSETS_IG = ROOT / "assets" / "ig"
-API_BASE = "https://graph.instagram.com"
+API_IG = "https://graph.instagram.com"
+API_FB_VERSION = os.environ.get("IG_API_VERSION", "v27.0").strip() or "v27.0"
+API_FB = f"https://graph.facebook.com/{API_FB_VERSION}"
 MEDIA_LIMIT = 24
+MEDIA_FIELDS = "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count"
 
 
 def redact(text: str, token: str) -> str:
@@ -38,10 +48,10 @@ def redact(text: str, token: str) -> str:
     return text.replace(token, "[REDACTED]")
 
 
-def api_get(path: str, params: dict[str, str], token: str) -> dict:
+def api_get(base: str, path: str, params: dict[str, str], token: str) -> dict:
     query = dict(params)
     query["access_token"] = token
-    url = f"{API_BASE}{path}?{urllib.parse.urlencode(query)}"
+    url = f"{base}{path}?{urllib.parse.urlencode(query)}"
     req = urllib.request.Request(url, headers={"User-Agent": "ilovevisnagar-sync/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=25) as resp:
@@ -124,18 +134,63 @@ def format_schedule(ts_str: str) -> tuple[str, str]:
         return "posted", "INSTAGRAM REEL"
 
 
-def fetch_profile(token: str) -> dict:
+def fetch_profile(base: str, path: str, token: str) -> dict:
     # Try extended fields first; fall back cleanly if a scope isn't enabled
     for fields in (
-        "id,username,account_type,media_count,followers_count,follows_count,biography",
-        "id,username,account_type,media_count",
-        "id,username",
+        "username,account_type,media_count,followers_count,follows_count,biography",
+        "username,account_type,media_count",
+        "username",
     ):
         try:
-            return api_get("/me", {"fields": fields}, token)
+            return api_get(base, path, {"fields": fields}, token)
         except RuntimeError:
             continue
     return {}
+
+
+def fetch_via_instagram_login(token: str) -> tuple[dict, list]:
+    """Instagram API with Instagram Login (graph.instagram.com, /me endpoints)."""
+    profile = fetch_profile(API_IG, "/me", token)
+    if not profile:
+        raise RuntimeError("Instagram Login token did not return a profile")
+    media_resp = api_get(
+        API_IG,
+        "/me/media",
+        {"fields": MEDIA_FIELDS, "limit": str(MEDIA_LIMIT)},
+        token,
+    )
+    return profile, media_resp.get("data", [])
+
+
+def fetch_via_unified_login(token: str) -> tuple[dict, list]:
+    """Instagram API with Unified Login (graph.facebook.com, /me is a system user)."""
+    accounts_resp = api_get(API_FB, "/me/assigned_instagram_accounts", {"fields": "id,username"}, token)
+    accounts = accounts_resp.get("data", []) or []
+    if not accounts:
+        raise RuntimeError(
+            "Unified Login token has no assigned Instagram account. "
+            "In Meta Dashboard > Generate access tokens, share @ilovevisnagar with the app."
+        )
+    wanted = os.environ.get("IG_USER_ID", "").strip()
+    account = next((a for a in accounts if str(a.get("id")) == wanted), None) if wanted else None
+    if account is None:
+        account = accounts[0]
+    ig_id = str(account.get("id") or "")
+    if not ig_id:
+        raise RuntimeError("Could not determine the Instagram account ID")
+
+    profile = fetch_profile(API_FB, f"/{ig_id}", token)
+    if not profile.get("username") and account.get("username"):
+        profile["username"] = account["username"]
+    if not profile.get("id"):
+        profile["id"] = ig_id
+    media_resp = api_get(
+        API_FB,
+        f"/{ig_id}/media",
+        {"fields": MEDIA_FIELDS, "limit": str(MEDIA_LIMIT)},
+        token,
+    )
+    return profile, media_resp.get("data", [])
 
 
 def main() -> int:
@@ -145,17 +200,33 @@ def main() -> int:
         return 0
 
     ASSETS_IG.mkdir(parents=True, exist_ok=True)
-    profile = fetch_profile(token)
 
-    media_resp = api_get(
-        "/me/media",
-        {
-            "fields": "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count",
-            "limit": str(MEDIA_LIMIT),
-        },
-        token,
-    )
-    items = media_resp.get("data", [])
+    # Auto-detect which Meta setup issued the token. New apps (2026+) use
+    # Unified Login tokens that only work on graph.facebook.com.
+    errors: list[str] = []
+    profile: dict = {}
+    items: list = []
+    mode = ""
+    for name, fetcher in (
+        ("unified_login", fetch_via_unified_login),
+        ("instagram_login", fetch_via_instagram_login),
+    ):
+        try:
+            profile, items = fetcher(token)
+            # /me on graph.instagram.com can return just {"id": ...} for a
+            # Unified token; treat an empty media list on that path as failure
+            # only if the other setup hasn't been tried yet.
+            mode = name
+            if name == "instagram_login" and not profile.get("username"):
+                raise RuntimeError("Instagram Login token did not return username")
+            break
+        except RuntimeError as exc:
+            errors.append(f"{name}: {exc}")
+            continue
+    else:
+        raise RuntimeError("Instagram sync failed for both API setups -> " + " | ".join(errors))
+
+    print(f"Connected via {mode} as @{profile.get('username', 'ilovevisnagar')}.")
 
     live_reels = []
     promo_reels = []
