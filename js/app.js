@@ -8,17 +8,14 @@
   const STORAGE_KEY = "ilovevisnagar_state_v1";
   const LANG_KEY = "ilovevisnagar_lang_v1";
   const THEME_KEY = "ilovevisnagar_theme_v1";
-  const VALID_THEMES = ["midnight", "ivory", "crimson", "emerald", "ocean", "mono", "sunset", "champagne", "bronze"];
+  const VALID_THEMES = ["midnight", "ocean", "sunset", "aurora", "prism", "tropical"];
   const THEME_META_COLOR = {
     midnight: "#060918",
-    ivory: "#f5efe4",
-    crimson: "#140608",
-    emerald: "#061814",
     ocean: "#04111d",
-    mono: "#0b0b0d",
     sunset: "#10060e",
-    champagne: "#140b0e",
-    bronze: "#100c09"
+    aurora: "#040d18",
+    prism: "#0c0820",
+    tropical: "#061c24"
   };
   const SESSION_UNLOCK_KEY = "ilovevisnagar_admin_unlocked";
 
@@ -110,7 +107,7 @@
     });
 
     const hero = document.querySelector(".panel-hero");
-    if (hero) hero.dataset.navTone = theme === "ivory" ? "light" : "dark";
+    if (hero) hero.dataset.navTone = "dark";
 
     window.dispatchEvent(new Event("themechange"));
     if (window._ilvUpdateNavTone) window._ilvUpdateNavTone();
