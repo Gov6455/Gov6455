@@ -31,6 +31,7 @@
   let uploadedLiveImg = "";
   let uploadedPromoImg = "";
   let promoAutoTimer = null;
+  let igSyncMeta = null;
 
   /* ---------------- Helpers ---------------- */
   function clone(obj) {
@@ -279,7 +280,11 @@
 
     const liveCount = state.liveReels.filter((r) => r.status === "live").length;
     const upCount = state.liveReels.filter((r) => r.status === "upcoming").length;
-    document.getElementById("hero-live-summary").textContent = `${liveCount} LIVE · ${upCount} UPCOMING · ${state.promoReels.length} PROMOS`;
+    const syncTag = igSyncMeta?.status === "synced" && igSyncMeta?.syncedAt
+      ? `IG SYNCED · `
+      : "";
+    document.getElementById("hero-live-summary").textContent = `${syncTag}${liveCount} LIVE · ${upCount} UPCOMING · ${state.promoReels.length} PROMOS`;
+    updateIgSyncCard();
 
     renderMetrics();
     renderChannelTuner();
@@ -1448,6 +1453,63 @@
     });
   }
 
+  /* ---------------- Live Instagram Feed (js/ig-feed.json) ---------------- */
+  function formatCompact(n) {
+    if (typeof n !== "number" || !Number.isFinite(n)) return "";
+    if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+    if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
+    return String(n);
+  }
+
+  function updateIgSyncCard() {
+    const titleEl = document.getElementById("ig-sync-status-title");
+    const descEl = document.getElementById("ig-sync-status-desc");
+    if (!titleEl || !descEl) return;
+    if (igSyncMeta?.status === "synced" && Array.isArray(igSyncMeta.reels) && igSyncMeta.reels.length > 0) {
+      const when = igSyncMeta.syncedAt ? new Date(igSyncMeta.syncedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "recently";
+      const followers = igSyncMeta.profile?.followersCount ? ` · ${formatCompact(igSyncMeta.profile.followersCount)} followers` : "";
+      titleEl.textContent = `Instagram Live Sync: Connected (@${igSyncMeta.username || "ilovevisnagar"})`;
+      descEl.textContent = `Synced ${igSyncMeta.reels.length} live posts/reels${followers}. Last updated: ${when}. Auto-sync runs every hour via GitHub Actions.`;
+    } else {
+      titleEl.textContent = "Instagram Live Sync: Awaiting IG_ACCESS_TOKEN";
+      descEl.textContent = "Add your IG_ACCESS_TOKEN secret in GitHub Repo → Settings → Secrets → Actions, then run the 'Sync Instagram Live' workflow. Manual edits in Admin Studio work anytime.";
+    }
+  }
+
+  async function loadSyncedInstagramFeed() {
+    try {
+      const resp = await fetch("js/ig-feed.json", { cache: "no-store" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      igSyncMeta = data;
+      updateIgSyncCard();
+
+      if (data?.status !== "synced" || !Array.isArray(data.reels) || !data.reels.length) {
+        return;
+      }
+
+      // Preserve owner's custom (non-demo, non-ig) reels added manually in Admin Studio
+      const manualLive = state.liveReels.filter((r) => !String(r.id).startsWith("lr-") && !String(r.id).startsWith("ig-"));
+      const hasManualHero = manualLive.some((r) => r.featured);
+      const syncedReels = data.reels.map((r, idx) => ({
+        ...r,
+        featured: !hasManualHero && idx === 0
+      }));
+      state.liveReels = [...manualLive, ...syncedReels];
+
+      // Merge promo-tagged synced posts cleanly while preserving manual promos
+      if (Array.isArray(data.promos) && data.promos.length) {
+        const manualPromos = state.promoReels.filter((p) => !String(p.id).startsWith("ig-promo-"));
+        state.promoReels = [...data.promos, ...manualPromos];
+      }
+
+      // Refresh UI (followers count displays cleanly in the status card and hero rail)
+      renderAll();
+    } catch {
+      // Quietly keep demo/local data if offline or file:// preview
+    }
+  }
+
   /* ---------------- Boot ---------------- */
   document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
@@ -1455,5 +1517,6 @@
     applyTheme(theme, false, false);
     applyLanguage(lang, false);
     startPromoAutoCycle();
+    loadSyncedInstagramFeed();
   });
 })();
