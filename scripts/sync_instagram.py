@@ -226,6 +226,14 @@ def main() -> int:
     else:
         raise RuntimeError("Instagram sync failed for both API setups -> " + " | ".join(errors))
 
+    expected = os.environ.get("IG_EXPECTED_USERNAME", "ilovevisnagar").strip().lower()
+    got = str(profile.get("username") or "").strip().lower()
+    if expected and got and got != expected:
+        raise RuntimeError(
+            f"Token belongs to @{got}, but this website expects @{expected}. "
+            f"Generate a token for @{expected} and update IG_ACCESS_TOKEN."
+        )
+
     print(f"Connected via {mode} as @{profile.get('username', 'ilovevisnagar')}.")
 
     live_reels = []
