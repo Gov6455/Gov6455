@@ -348,6 +348,16 @@
         avgWrap.hidden = true;
       }
     }
+    const vWrap = document.getElementById("hero-avg-views-wrap");
+    const vEl = document.getElementById("hero-avg-views-stat");
+    if (vWrap && vEl) {
+      if (igInsights?.avgViews) {
+        vEl.textContent = formatCompact(igInsights.avgViews);
+        vWrap.hidden = false;
+      } else {
+        vWrap.hidden = true;
+      }
+    }
     document.getElementById("footer-wordmark").textContent = handle;
     document.getElementById("footer-location").textContent = s.location || "";
     document.getElementById("footer-email-btn").textContent = s.email || "";
@@ -1809,8 +1819,9 @@
       const ins = igSyncMeta.insights;
       const reach = ins?.reach ? ` · ${formatCompact(ins.reach)} reach` : "";
       const avg = ins?.avgLikes ? ` · ${formatCompact(ins.avgLikes)} avg likes` : "";
+      const views = ins?.avgViews ? ` · ${formatCompact(ins.avgViews)} avg views` : "";
       titleEl.textContent = `Instagram Live Sync: Connected (@${igSyncMeta.username || "ilovevisnagar"})`;
-      descEl.textContent = `Synced ${igSyncMeta.reels.length} live posts/reels${followers}${reach}${avg}. Last updated: ${when}. Auto-sync runs every hour via GitHub Actions.`;
+      descEl.textContent = `Synced ${igSyncMeta.reels.length} live posts/reels${followers}${reach}${avg}${views}. Last updated: ${when}. Auto-sync runs every hour via GitHub Actions.`;
     } else {
       titleEl.textContent = "Instagram Live Sync: Awaiting IG_ACCESS_TOKEN";
       descEl.textContent = "Add your IG_ACCESS_TOKEN secret in GitHub Repo → Settings → Secrets → Actions, then run the 'Sync Instagram Live' workflow. Manual edits in Admin Studio work anytime.";

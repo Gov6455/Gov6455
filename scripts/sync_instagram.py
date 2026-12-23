@@ -228,6 +228,25 @@ def fetch_reach(base: str, ig_id: str, token: str) -> tuple[int | None, str | No
     return None, None
 
 
+def fetch_media_views(base: str, media_id: str, token: str) -> int | None:
+    """Read a single media object's view count from its Insights edge (if allowed)."""
+    for metric in ("views", "plays"):
+        try:
+            resp = api_get(base, f"/{media_id}/insights", {"metric": metric}, token)
+        except RuntimeError:
+            continue
+        data = resp.get("data") or []
+        for item in data:
+            total = item.get("total_value") or {}
+            if isinstance(total, dict) and isinstance(total.get("value"), (int, float)):
+                return int(total["value"])
+            values = item.get("values") or []
+            nums = [v.get("value") for v in values if isinstance(v, dict) and isinstance(v.get("value"), (int, float))]
+            if nums:
+                return int(sum(nums))
+    return None
+
+
 def main() -> int:
     token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
     if not token:
@@ -358,6 +377,23 @@ def main() -> int:
                 "instagramUrl": permalink,
             })
 
+    # ---- Views: per-media insights with a circuit breaker (permission may be missing) ----
+    views_vals: list[int] = []
+    consecutive_failures = 0
+    for item in items:
+        if consecutive_failures >= 2:
+            break
+        media_id = str(item.get("id", "")).strip()
+        if not media_id:
+            continue
+        v = fetch_media_views(base, media_id, token)
+        if v is None:
+            consecutive_failures += 1
+        else:
+            consecutive_failures = 0
+            views_vals.append(v)
+    avg_views = round(sum(views_vals) / len(views_vals)) if views_vals else None
+
     # Clean up old downloaded thumbnails no longer in feed
     for f in ASSETS_IG.glob("*.jpg"):
         if f.name not in kept_files:
@@ -381,9 +417,12 @@ def main() -> int:
         "reachPeriod": reach_period,
         "avgLikes": avg_likes,
         "avgComments": avg_comments,
+        "avgViews": avg_views,
         "totalLikes": sum(likes_vals) if likes_vals else None,
+        "totalViews": sum(views_vals) if views_vals else None,
         "engagementRate": engagement_rate,
         "sampleSize": len(likes_vals),
+        "viewsSampleSize": len(views_vals),
         "followersCount": followers,
     }
     print(
@@ -392,6 +431,7 @@ def main() -> int:
         f"{(' (' + reach_period + ')') if reach_period else ''}, "
         f"avgLikes={avg_likes if avg_likes is not None else 'n/a'}, "
         f"avgComments={avg_comments if avg_comments is not None else 'n/a'}, "
+        f"avgViews={avg_views if avg_views is not None else 'n/a'}, "
         f"engagement={engagement_rate if engagement_rate is not None else 'n/a'}%, "
         f"followers={followers if followers is not None else 'n/a'}."
     )
