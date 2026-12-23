@@ -193,6 +193,41 @@ def fetch_via_unified_login(token: str) -> tuple[dict, list]:
     return profile, media_resp.get("data", [])
 
 
+def fetch_reach(base: str, ig_id: str, token: str) -> tuple[int | None, str | None]:
+    """Try to read account reach from the Insights edge.
+
+    Scope/permission varies by app review level, so each query is optional and
+    failures fall through silently. Returns (value, human_label).
+    """
+    if not ig_id:
+        return None, None
+    attempts = (
+        ({"metric": "reach", "period": "day", "metric_type": "total_value"}, "28-day reach"),
+        ({"metric": "reach", "period": "days_28"}, "28-day reach"),
+        ({"metric": "reach", "period": "week"}, "weekly reach"),
+        ({"metric": "reach", "period": "day"}, "recent reach"),
+    )
+    for params, label in attempts:
+        try:
+            resp = api_get(base, f"/{ig_id}/insights", params, token)
+        except RuntimeError:
+            continue
+        data = resp.get("data") or []
+        if not data:
+            continue
+        item = data[0]
+        total = item.get("total_value") or {}
+        if isinstance(total, dict) and isinstance(total.get("value"), (int, float)):
+            return int(total["value"]), label
+        values = item.get("values") or []
+        nums = [v.get("value") for v in values if isinstance(v, dict) and isinstance(v.get("value"), (int, float))]
+        if nums:
+            if params.get("period") == "day":
+                return int(sum(nums)), "30-day reach (sum of daily)"
+            return int(nums[-1]), label
+    return None, None
+
+
 def main() -> int:
     token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
     if not token:
@@ -235,6 +270,10 @@ def main() -> int:
         )
 
     print(f"Connected via {mode} as @{profile.get('username', 'ilovevisnagar')}.")
+
+    base = API_FB if mode == "unified_login" else API_IG
+    ig_id = str(profile.get("id") or "")
+    reach, reach_period = fetch_reach(base, ig_id, token)
 
     live_reels = []
     promo_reels = []
@@ -327,6 +366,36 @@ def main() -> int:
             except OSError:
                 pass
 
+    # ---- Insights: average likes/comments across the synced posts ----
+    likes_vals = [i.get("like_count") for i in items if isinstance(i.get("like_count"), int)]
+    comments_vals = [i.get("comments_count") for i in items if isinstance(i.get("comments_count"), int)]
+    avg_likes = round(sum(likes_vals) / len(likes_vals)) if likes_vals else None
+    avg_comments = round(sum(comments_vals) / len(comments_vals)) if comments_vals else None
+    followers = profile.get("followers_count")
+    engagement_rate = None
+    if isinstance(followers, int) and followers > 0 and avg_likes is not None:
+        engagement_rate = round(((avg_likes + (avg_comments or 0)) / followers) * 100, 2)
+
+    insights = {
+        "reach": reach,
+        "reachPeriod": reach_period,
+        "avgLikes": avg_likes,
+        "avgComments": avg_comments,
+        "totalLikes": sum(likes_vals) if likes_vals else None,
+        "engagementRate": engagement_rate,
+        "sampleSize": len(likes_vals),
+        "followersCount": followers,
+    }
+    print(
+        "Insights: "
+        f"reach={reach if reach is not None else 'n/a'}"
+        f"{(' (' + reach_period + ')') if reach_period else ''}, "
+        f"avgLikes={avg_likes if avg_likes is not None else 'n/a'}, "
+        f"avgComments={avg_comments if avg_comments is not None else 'n/a'}, "
+        f"engagement={engagement_rate if engagement_rate is not None else 'n/a'}%, "
+        f"followers={followers if followers is not None else 'n/a'}."
+    )
+
     payload = {
         "status": "synced",
         "syncedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -338,6 +407,7 @@ def main() -> int:
             "followsCount": profile.get("follows_count"),
             "biography": profile.get("biography"),
         },
+        "insights": insights,
         "reels": live_reels,
         "promos": promo_reels,
     }

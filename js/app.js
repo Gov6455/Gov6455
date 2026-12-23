@@ -36,6 +36,7 @@
   let uploadedPromoImg = "";
   let promoAutoTimer = null;
   let igSyncMeta = null;
+  let igInsights = null;
   let cloudMeta = null;
   let cloudBusy = false;
 
@@ -336,7 +337,17 @@
     document.getElementById("nav-brand-handle").textContent = handle;
     document.getElementById("mobile-drawer-handle").textContent = handle;
     document.getElementById("hero-ig-caption").textContent = `${handle} · 9:16`;
-    document.getElementById("hero-reach-stat").textContent = s.stats?.reach || "125K+";
+    document.getElementById("hero-reach-stat").textContent = igInsights?.reach ? formatCompact(igInsights.reach) : (s.stats?.reach || "125K+");
+    const avgWrap = document.getElementById("hero-avg-likes-wrap");
+    const avgEl = document.getElementById("hero-avg-likes-stat");
+    if (avgWrap && avgEl) {
+      if (igInsights?.avgLikes) {
+        avgEl.textContent = formatCompact(igInsights.avgLikes);
+        avgWrap.hidden = false;
+      } else {
+        avgWrap.hidden = true;
+      }
+    }
     document.getElementById("footer-wordmark").textContent = handle;
     document.getElementById("footer-location").textContent = s.location || "";
     document.getElementById("footer-email-btn").textContent = s.email || "";
@@ -369,7 +380,7 @@
     const st = state.settings.stats || {};
     const host = document.getElementById("metrics-row");
     const items = [
-      { v: st.reach || "125K+", l: t("metric_reach") },
+      { v: igInsights?.reach ? formatCompact(igInsights.reach) : (st.reach || "125K+"), l: t("metric_reach") },
       { v: st.brands || "48+", l: t("metric_brands") },
       { v: st.turnaround || "24h", l: t("metric_turnaround") },
       { v: st.languages || "4", l: t("metric_langs") }
@@ -1795,8 +1806,11 @@
     if (igSyncMeta?.status === "synced" && Array.isArray(igSyncMeta.reels) && igSyncMeta.reels.length > 0) {
       const when = igSyncMeta.syncedAt ? new Date(igSyncMeta.syncedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "recently";
       const followers = igSyncMeta.profile?.followersCount ? ` · ${formatCompact(igSyncMeta.profile.followersCount)} followers` : "";
+      const ins = igSyncMeta.insights;
+      const reach = ins?.reach ? ` · ${formatCompact(ins.reach)} reach` : "";
+      const avg = ins?.avgLikes ? ` · ${formatCompact(ins.avgLikes)} avg likes` : "";
       titleEl.textContent = `Instagram Live Sync: Connected (@${igSyncMeta.username || "ilovevisnagar"})`;
-      descEl.textContent = `Synced ${igSyncMeta.reels.length} live posts/reels${followers}. Last updated: ${when}. Auto-sync runs every hour via GitHub Actions.`;
+      descEl.textContent = `Synced ${igSyncMeta.reels.length} live posts/reels${followers}${reach}${avg}. Last updated: ${when}. Auto-sync runs every hour via GitHub Actions.`;
     } else {
       titleEl.textContent = "Instagram Live Sync: Awaiting IG_ACCESS_TOKEN";
       descEl.textContent = "Add your IG_ACCESS_TOKEN secret in GitHub Repo → Settings → Secrets → Actions, then run the 'Sync Instagram Live' workflow. Manual edits in Admin Studio work anytime.";
@@ -1809,6 +1823,7 @@
       if (!resp.ok) return;
       const data = await resp.json();
       igSyncMeta = data;
+      igInsights = data?.insights || null;
       updateIgSyncCard();
 
       if (data?.status !== "synced" || !Array.isArray(data.reels) || !data.reels.length) {
