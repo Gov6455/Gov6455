@@ -1,6 +1,6 @@
 {
   "status": "synced",
-  "syncedAt": "2026-12-23T11:44:48.078263+00:00",
+  "syncedAt": "2026-12-23T12:07:30.298343+00:00",
   "username": "ilovevisnagar",
   "profile": {
     "accountType": null,
@@ -8,6 +8,16 @@
     "followersCount": null,
     "followsCount": null,
     "biography": null
+  },
+  "insights": {
+    "reach": null,
+    "reachPeriod": null,
+    "avgLikes": 2904,
+    "avgComments": 61,
+    "totalLikes": 69695,
+    "engagementRate": null,
+    "sampleSize": 24,
+    "followersCount": null
   },
   "reels": [
     {
@@ -452,7 +462,7 @@
       "location": "Visnagar, Gujarat",
       "schedule": "POSTED · 10D AGO",
       "views": "38.9K ♥",
-      "likesCount": 38851,
+      "likesCount": 38850,
       "commentsCount": 780,
       "timestamp": "2026-12-13T06:51:28+0000",
       "image": "assets/ig/18135871132867542.jpg",
@@ -649,7 +659,7 @@
       "schedule": "POSTED · 12D AGO",
       "views": "1.2K ♥",
       "likesCount": 1164,
-      "commentsCount": 6,
+      "commentsCount": 7,
       "timestamp": "2026-12-11T06:32:18+0000",
       "image": "assets/ig/17887477974627184.jpg",
       "instagramUrl": "https://www.instagram.com/reel/DgzFuylg2FP/"
