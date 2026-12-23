@@ -1,8 +1,687 @@
 {
-  "status": "awaiting_token",
-  "syncedAt": null,
+  "status": "synced",
+  "syncedAt": "2026-12-23T11:44:48.078263+00:00",
   "username": "ilovevisnagar",
-  "profile": null,
-  "reels": [],
+  "profile": {
+    "accountType": null,
+    "mediaCount": null,
+    "followersCount": null,
+    "followsCount": null,
+    "biography": null
+  },
+  "reels": [
+    {
+      "id": "ig-18353619961254385",
+      "source": "instagram",
+      "isReel": true,
+      "featured": true,
+      "status": "posted",
+      "category": "events",
+      "title": {
+        "en": "Verified clothes vadnagar grand Opening 🔥",
+        "hg": "Verified clothes vadnagar grand Opening 🔥",
+        "gu": "Verified clothes vadnagar grand Opening 🔥",
+        "hi": "Verified clothes vadnagar grand Opening 🔥"
+      },
+      "caption": {
+        "en": "Verified clothes vadnagar grand Opening 🔥\n\n#vadanagar #visnagar #new #opening",
+        "hg": "Verified clothes vadnagar grand Opening 🔥\n\n#vadanagar #visnagar #new #opening",
+        "gu": "Verified clothes vadnagar grand Opening 🔥\n\n#vadanagar #visnagar #new #opening",
+        "hi": "Verified clothes vadnagar grand Opening 🔥\n\n#vadanagar #visnagar #new #opening"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 2D AGO",
+      "views": "612 ♥",
+      "likesCount": 612,
+      "commentsCount": 2,
+      "timestamp": "2026-12-21T10:10:44+0000",
+      "image": "assets/ig/18353619961254385.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhNOmVHzN7U/"
+    },
+    {
+      "id": "ig-17903671077399021",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥",
+        "hg": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥",
+        "gu": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥",
+        "hi": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥"
+      },
+      "caption": {
+        "en": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥\n\n#viral #visnagar #mahesana #news #gujarat",
+        "hg": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥\n\n#viral #visnagar #mahesana #news #gujarat",
+        "gu": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥\n\n#viral #visnagar #mahesana #news #gujarat",
+        "hi": "વિસનગરમાં કપડાંની ખરીદીમાં ફાયદો 😱🔥\n\n#viral #visnagar #mahesana #news #gujarat"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 3D AGO",
+      "views": "176 ♥",
+      "likesCount": 176,
+      "commentsCount": 0,
+      "timestamp": "2026-12-20T11:24:02+0000",
+      "image": "assets/ig/17903671077399021.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhKx3mBAk_S/"
+    },
+    {
+      "id": "ig-18411937000201009",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "events",
+      "title": {
+        "en": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉",
+        "hg": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉",
+        "gu": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉",
+        "hi": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉"
+      },
+      "caption": {
+        "en": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉\n\nશિક્ષણના નવા સપનાઓને મળશે નવી દિશા…\nવિદ્યાર્થીઓના ઉજ્જવળ ભવિષ્ય માટે હવે Kishor Institute આવી રહ્યું છે વિસનગરમાં!\n\nવિશ્વાસ, ગુણવત્તાયુક્ત શિક્ષણ અને શ્રેષ્ઠ પરિણામોની પરંપરા સાથે હવે તમારા શહેરમાં નવી શરૂઆત! ❤️\n\nવિસનગર, તૈયાર છો ને એક નવી શૈક્ષણિક ક્રાંતિ માટે? 🔥\n\n📚 Admissions Opening Soon!\n\n#Visnagar #ilovevisnagar #mahesana #gujarat #news",
+        "hg": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉\n\nશિક્ષણના નવા સપનાઓને મળશે નવી દિશા…\nવિદ્યાર્થીઓના ઉજ્જવળ ભવિષ્ય માટે હવે Kishor Institute આવી રહ્યું છે વિસનગરમાં!\n\nવિશ્વાસ, ગુણવત્તાયુક્ત શિક્ષણ અને શ્રેષ્ઠ પરિણામોની પરંપરા સાથે હવે તમારા શહેરમાં નવી શરૂઆત! ❤️\n\nવિસનગર, તૈયાર છો ને એક નવી શૈક્ષણિક ક્રાંતિ માટે? 🔥\n\n📚 Admissions Opening Soon!\n\n#Visnagar #ilovevisnagar #mahesana #gujarat #news",
+        "gu": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉\n\nશિક્ષણના નવા સપનાઓને મળશે નવી દિશા…\nવિદ્યાર્થીઓના ઉજ્જવળ ભવિષ્ય માટે હવે Kishor Institute આવી રહ્યું છે વિસનગરમાં!\n\nવિશ્વાસ, ગુણવત્તાયુક્ત શિક્ષણ અને શ્રેષ્ઠ પરિણામોની પરંપરા સાથે હવે તમારા શહેરમાં નવી શરૂઆત! ❤️\n\nવિસનગર, તૈયાર છો ને એક નવી શૈક્ષણિક ક્રાંતિ માટે? 🔥\n\n📚 Admissions Opening Soon!\n\n#Visnagar #ilovevisnagar #mahesana #gujarat #news",
+        "hi": "🚀 KISHOR INSTITUTE હવે વિસનગરમાં! 🎉\n\nશિક્ષણના નવા સપનાઓને મળશે નવી દિશા…\nવિદ્યાર્થીઓના ઉજ્જવળ ભવિષ્ય માટે હવે Kishor Institute આવી રહ્યું છે વિસનગરમાં!\n\nવિશ્વાસ, ગુણવત્તાયુક્ત શિક્ષણ અને શ્રેષ્ઠ પરિણામોની પરંપરા સાથે હવે તમારા શહેરમાં નવી શરૂઆત! ❤️\n\nવિસનગર, તૈયાર છો ને એક નવી શૈક્ષણિક ક્રાંતિ માટે? 🔥\n\n📚 Admissions Opening Soon!\n\n#Visnagar #ilovevisnagar #mahesana #gujarat #news"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 3D AGO",
+      "views": "28 ♥",
+      "likesCount": 28,
+      "commentsCount": 0,
+      "timestamp": "2026-12-20T07:59:10+0000",
+      "image": "assets/ig/18411937000201009.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhKa7nQAp-2/"
+    },
+    {
+      "id": "ig-18113570912627773",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱",
+        "hg": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱",
+        "gu": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱",
+        "hi": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱"
+      },
+      "caption": {
+        "en": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱\n\n#visnagar #mahesana #property #news #viral",
+        "hg": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱\n\n#visnagar #mahesana #property #news #viral",
+        "gu": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱\n\n#visnagar #mahesana #property #news #viral",
+        "hi": "આખો વિડીયો ખાસ જોજો 🔥🔥😱😱\n\n#visnagar #mahesana #property #news #viral"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 4D AGO",
+      "views": "86 ♥",
+      "likesCount": 86,
+      "commentsCount": 0,
+      "timestamp": "2026-12-19T11:04:04+0000",
+      "image": "assets/ig/18113570912627773.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhILPYvg5D2/"
+    },
+    {
+      "id": "ig-18134709754873268",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥",
+        "hg": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥",
+        "gu": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥",
+        "hi": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥"
+      },
+      "caption": {
+        "en": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥\n\n📅 તારીખ: 25 ડિસેમ્બર\n🎟️ રજિસ્ટ્રેશન: તદ્દન નિઃશુલ્ક\n👩 ખાસ મહિલાઓ માટેનું સેમિનાર\n\n#visnagar #mahesana #viral #news #gujarat",
+        "hg": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥\n\n📅 તારીખ: 25 ડિસેમ્બર\n🎟️ રજિસ્ટ્રેશન: તદ્દન નિઃશુલ્ક\n👩 ખાસ મહિલાઓ માટેનું સેમિનાર\n\n#visnagar #mahesana #viral #news #gujarat",
+        "gu": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥\n\n📅 તારીખ: 25 ડિસેમ્બર\n🎟️ રજિસ્ટ્રેશન: તદ્દન નિઃશુલ્ક\n👩 ખાસ મહિલાઓ માટેનું સેમિનાર\n\n#visnagar #mahesana #viral #news #gujarat",
+        "hi": "વિસનગરમાં મહિલાઓ માટે ની:શુલ્ક ઈન્વેસ્ટ અવેરનેસ સેમિનાર 🔥\n\n📅 તારીખ: 25 ડિસેમ્બર\n🎟️ રજિસ્ટ્રેશન: તદ્દન નિઃશુલ્ક\n👩 ખાસ મહિલાઓ માટેનું સેમિનાર\n\n#visnagar #mahesana #viral #news #gujarat"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 4D AGO",
+      "views": "254 ♥",
+      "likesCount": 254,
+      "commentsCount": 1,
+      "timestamp": "2026-12-19T04:55:26+0000",
+      "image": "assets/ig/18134709754873268.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhHgcSkA-uX/"
+    },
+    {
+      "id": "ig-18159347020531174",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱",
+        "hg": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱",
+        "gu": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱",
+        "hi": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱"
+      },
+      "caption": {
+        "en": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱\n\n#mahesana #visnagar #news #viral #gujarat",
+        "hg": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱\n\n#mahesana #visnagar #news #viral #gujarat",
+        "gu": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱\n\n#mahesana #visnagar #news #viral #gujarat",
+        "hi": "મહેસાણામાં કોઈ પણ interior માં 50% ફાયડો 🔥😱\n\n#mahesana #visnagar #news #viral #gujarat"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 5D AGO",
+      "views": "454 ♥",
+      "likesCount": 454,
+      "commentsCount": 2,
+      "timestamp": "2026-12-18T08:07:52+0000",
+      "image": "assets/ig/18159347020531174.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhFRBEHApnX/"
+    },
+    {
+      "id": "ig-17980944582159586",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥",
+        "hg": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥",
+        "gu": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥",
+        "hi": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥"
+      },
+      "caption": {
+        "en": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥\n\n#vadanagar #newreel #viralvideo #opning #vadnagar",
+        "hg": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥\n\n#vadanagar #newreel #viralvideo #opning #vadnagar",
+        "gu": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥\n\n#vadanagar #newreel #viralvideo #opning #vadnagar",
+        "hi": "વડનગરવાસીઓ 20/21/22 એ તૈયાર થઇ જજો 🔥\n\n#vadanagar #newreel #viralvideo #opning #vadnagar"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 6D AGO",
+      "views": "866 ♥",
+      "likesCount": 866,
+      "commentsCount": 9,
+      "timestamp": "2026-12-17T09:07:35+0000",
+      "image": "assets/ig/17980944582159586.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhC0TCNg0I4/"
+    },
+    {
+      "id": "ig-18003556952824560",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨",
+        "hg": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨",
+        "gu": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨",
+        "hi": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨"
+      },
+      "caption": {
+        "en": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨\nMasters Eduzone દ્વારા આયોજિત સેમિનારમાં વિદ્યાર્થીઓ અને વાલીઓનો અદ્ભુત પ્રતિસાદ મળ્યો! 🚀📚\nહવે વારો છે તમારી પ્રતિભા બતાવવાનો! 🎯\nઆગામી ૨૦ ડિસેમ્બરના રોજ ASTRA Scholarship Test નું ભવ્ય આયોજન કરવામાં આવ્યું છે. આ સુવર્ણ તક ચૂકશો નહીં!\n✨ આ ટેસ્ટ શા માટે ખાસ છે?\n✅ તમારી ક્ષમતા ચકાસવાની શ્રેષ્ઠ તક\n✅ આકર્ષક સ્કોલરશિપ અને ઇનામો જીતવાનો મોકો 🎁\n✅ ઉજ્જવળ ભવિષ્ય માટે સચોટ માર્ગદર્શન\n\n⏳ મર્યાદિત સીટો હોવાથી આજે જ તમારું રજિસ્ટ્રેશન કરાવો!\n\n📞 રજિસ્ટ્રેશન અને વધુ માહિતી માટે સંપર્ક કરો:\n📲 096243 03202\n\n📍 વિસનગર (Visnagar)\n#MastersEduzone #ASTRAScholarshipTest #Visnagar #ScholarshipTest #20December StudentSuccess CareerGuidance EducationGujarat RegisterNow",
+        "hg": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨\nMasters Eduzone દ્વારા આયોજિત સેમિનારમાં વિદ્યાર્થીઓ અને વાલીઓનો અદ્ભુત પ્રતિસાદ મળ્યો! 🚀📚\nહવે વારો છે તમારી પ્રતિભા બતાવવાનો! 🎯\nઆગામી ૨૦ ડિસેમ્બરના રોજ ASTRA Scholarship Test નું ભવ્ય આયોજન કરવામાં આવ્યું છે. આ સુવર્ણ તક ચૂકશો નહીં!\n✨ આ ટેસ્ટ શા માટે ખાસ છે?\n✅ તમારી ક્ષમતા ચકાસવાની શ્રેષ્ઠ તક\n✅ આકર્ષક સ્કોલરશિપ અને ઇનામો જીતવાનો મોકો 🎁\n✅ ઉજ્જવળ ભવિષ્ય માટે સચોટ માર્ગદર્શન\n\n⏳ મર્યાદિત સીટો હોવાથી આજે જ તમારું રજિસ્ટ્રેશન કરાવો!\n\n📞 રજિસ્ટ્રેશન અને વધુ માહિતી માટે સંપર્ક કરો:\n📲 096243 03202\n\n📍 વિસનગર (Visnagar)\n#MastersEduzone #ASTRAScholarshipTest #Visnagar #ScholarshipTest #20December StudentSuccess CareerGuidance EducationGujarat RegisterNow",
+        "gu": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨\nMasters Eduzone દ્વારા આયોજિત સેમિનારમાં વિદ્યાર્થીઓ અને વાલીઓનો અદ્ભુત પ્રતિસાદ મળ્યો! 🚀📚\nહવે વારો છે તમારી પ્રતિભા બતાવવાનો! 🎯\nઆગામી ૨૦ ડિસેમ્બરના રોજ ASTRA Scholarship Test નું ભવ્ય આયોજન કરવામાં આવ્યું છે. આ સુવર્ણ તક ચૂકશો નહીં!\n✨ આ ટેસ્ટ શા માટે ખાસ છે?\n✅ તમારી ક્ષમતા ચકાસવાની શ્રેષ્ઠ તક\n✅ આકર્ષક સ્કોલરશિપ અને ઇનામો જીતવાનો મોકો 🎁\n✅ ઉજ્જવળ ભવિષ્ય માટે સચોટ માર્ગદર્શન\n\n⏳ મર્યાદિત સીટો હોવાથી આજે જ તમારું રજિસ્ટ્રેશન કરાવો!\n\n📞 રજિસ્ટ્રેશન અને વધુ માહિતી માટે સંપર્ક કરો:\n📲 096243 03202\n\n📍 વિસનગર (Visnagar)\n#MastersEduzone #ASTRAScholarshipTest #Visnagar #ScholarshipTest #20December StudentSuccess CareerGuidance EducationGujarat RegisterNow",
+        "hi": "સફળતાની શરૂઆત યોગ્ય માર્ગદર્શનથી થાય છે! ✨\nMasters Eduzone દ્વારા આયોજિત સેમિનારમાં વિદ્યાર્થીઓ અને વાલીઓનો અદ્ભુત પ્રતિસાદ મળ્યો! 🚀📚\nહવે વારો છે તમારી પ્રતિભા બતાવવાનો! 🎯\nઆગામી ૨૦ ડિસેમ્બરના રોજ ASTRA Scholarship Test નું ભવ્ય આયોજન કરવામાં આવ્યું છે. આ સુવર્ણ તક ચૂકશો નહીં!\n✨ આ ટેસ્ટ શા માટે ખાસ છે?\n✅ તમારી ક્ષમતા ચકાસવાની શ્રેષ્ઠ તક\n✅ આકર્ષક સ્કોલરશિપ અને ઇનામો જીતવાનો મોકો 🎁\n✅ ઉજ્જવળ ભવિષ્ય માટે સચોટ માર્ગદર્શન\n\n⏳ મર્યાદિત સીટો હોવાથી આજે જ તમારું રજિસ્ટ્રેશન કરાવો!\n\n📞 રજિસ્ટ્રેશન અને વધુ માહિતી માટે સંપર્ક કરો:\n📲 096243 03202\n\n📍 વિસનગર (Visnagar)\n#MastersEduzone #ASTRAScholarshipTest #Visnagar #ScholarshipTest #20December StudentSuccess CareerGuidance EducationGujarat RegisterNow"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 6D AGO",
+      "views": "87 ♥",
+      "likesCount": 87,
+      "commentsCount": 0,
+      "timestamp": "2026-12-17T04:27:23+0000",
+      "image": "assets/ig/18003556952824560.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DhCURpmAoby/"
+    },
+    {
+      "id": "ig-18660065893061228",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબ…",
+        "hg": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબ…",
+        "gu": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબ…",
+        "hi": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબ…"
+      },
+      "caption": {
+        "en": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબુ છોડીને સ્થળ ખાલી કર્યું 🙌\n\nFollow for more ilovevisnagar \n\n#vairal #visnagar #gurudvara #demolition #news",
+        "hg": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબુ છોડીને સ્થળ ખાલી કર્યું 🙌\n\nFollow for more ilovevisnagar \n\n#vairal #visnagar #gurudvara #demolition #news",
+        "gu": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબુ છોડીને સ્થળ ખાલી કર્યું 🙌\n\nFollow for more ilovevisnagar \n\n#vairal #visnagar #gurudvara #demolition #news",
+        "hi": "વિસનગર ગુરુદ્વારા અને મહાકાળી મંદિરના વિવાદ નો સુખદ અંત, શીખ સમુદાયે તંબુ છોડીને સ્થળ ખાલી કર્યું 🙌\n\nFollow for more ilovevisnagar \n\n#vairal #visnagar #gurudvara #demolition #news"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 7D AGO",
+      "views": "563 ♥",
+      "likesCount": 563,
+      "commentsCount": 1,
+      "timestamp": "2026-12-16T05:21:39+0000",
+      "image": "assets/ig/18660065893061228.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg_1mNzgvHG/"
+    },
+    {
+      "id": "ig-18504726904108413",
+      "source": "instagram",
+      "isReel": false,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમં…",
+        "hg": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમં…",
+        "gu": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમં…",
+        "hi": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમં…"
+      },
+      "caption": {
+        "en": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમંદ લોકોના કલ્યાણ માટે સતત કાર્ય કરતા સેવાભાવી વ્યક્તિ સાથે એક યાદગાર મુલાકાત.\n\nસમાજમાં આવા લોકો જ સાચા અર્થમાં માનવતા અને સેવાભાવનું ઉદાહરણ પૂરું પાડે છે.\n\nસેવા એ જ સંસ્કાર, શિક્ષણ એ જ સાચું કલ્યાણ! 🙏❤️\n\nઆવા ઉમદા સેવાકાર્યોને હૃદયપૂર્વક વંદન.\n\nmahipatsinh_chauhan_official \n\n#Humanity #SocialService #EducationForAll #SevaBhav #Gujarat",
+        "hg": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમંદ લોકોના કલ્યાણ માટે સતત કાર્ય કરતા સેવાભાવી વ્યક્તિ સાથે એક યાદગાર મુલાકાત.\n\nસમાજમાં આવા લોકો જ સાચા અર્થમાં માનવતા અને સેવાભાવનું ઉદાહરણ પૂરું પાડે છે.\n\nસેવા એ જ સંસ્કાર, શિક્ષણ એ જ સાચું કલ્યાણ! 🙏❤️\n\nઆવા ઉમદા સેવાકાર્યોને હૃદયપૂર્વક વંદન.\n\nmahipatsinh_chauhan_official \n\n#Humanity #SocialService #EducationForAll #SevaBhav #Gujarat",
+        "gu": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમંદ લોકોના કલ્યાણ માટે સતત કાર્ય કરતા સેવાભાવી વ્યક્તિ સાથે એક યાદગાર મુલાકાત.\n\nસમાજમાં આવા લોકો જ સાચા અર્થમાં માનવતા અને સેવાભાવનું ઉદાહરણ પૂરું પાડે છે.\n\nસેવા એ જ સંસ્કાર, શિક્ષણ એ જ સાચું કલ્યાણ! 🙏❤️\n\nઆવા ઉમદા સેવાકાર્યોને હૃદયપૂર્વક વંદન.\n\nmahipatsinh_chauhan_official \n\n#Humanity #SocialService #EducationForAll #SevaBhav #Gujarat",
+        "hi": "લવાલ ખાતે વૃદ્ધાશ્રમમાં વડીલોની સેવા, અનાથ બાળકોના શિક્ષણ અને જરૂરિયાતમંદ લોકોના કલ્યાણ માટે સતત કાર્ય કરતા સેવાભાવી વ્યક્તિ સાથે એક યાદગાર મુલાકાત.\n\nસમાજમાં આવા લોકો જ સાચા અર્થમાં માનવતા અને સેવાભાવનું ઉદાહરણ પૂરું પાડે છે.\n\nસેવા એ જ સંસ્કાર, શિક્ષણ એ જ સાચું કલ્યાણ! 🙏❤️\n\nઆવા ઉમદા સેવાકાર્યોને હૃદયપૂર્વક વંદન.\n\nmahipatsinh_chauhan_official \n\n#Humanity #SocialService #EducationForAll #SevaBhav #Gujarat"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 8D AGO",
+      "views": "120 ♥",
+      "likesCount": 120,
+      "commentsCount": 5,
+      "timestamp": "2026-12-14T16:55:01+0000",
+      "image": "assets/ig/18504726904108413.jpg",
+      "instagramUrl": "https://www.instagram.com/p/Dg77R0SAyLd/"
+    },
+    {
+      "id": "ig-17981343258175354",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્…",
+        "hg": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્…",
+        "gu": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્…",
+        "hi": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્…"
+      },
+      "caption": {
+        "en": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્યું.❤️🙌\n\nmahipatsinh_chauhan_official \n\n#visnagar #laval #mahipatsinh_chauhan #news #viral",
+        "hg": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્યું.❤️🙌\n\nmahipatsinh_chauhan_official \n\n#visnagar #laval #mahipatsinh_chauhan #news #viral",
+        "gu": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્યું.❤️🙌\n\nmahipatsinh_chauhan_official \n\n#visnagar #laval #mahipatsinh_chauhan #news #viral",
+        "hi": "વિસનગરવાસીઓના સહયોગથી એકત્રિત દાન મહિપતસિંહ સેવા ફાઉન્ડેશન સુધી પહોંચાડ્યું.❤️🙌\n\nmahipatsinh_chauhan_official \n\n#visnagar #laval #mahipatsinh_chauhan #news #viral"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 8D AGO",
+      "views": "990 ♥",
+      "likesCount": 990,
+      "commentsCount": 19,
+      "timestamp": "2026-12-14T15:02:28+0000",
+      "image": "assets/ig/17981343258175354.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg7ubO6Am4j/"
+    },
+    {
+      "id": "ig-17917092435666581",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!",
+        "hg": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!",
+        "gu": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!",
+        "hi": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!"
+      },
+      "caption": {
+        "en": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!\n\nવિસનગરમાં વિશ્વ હિન્દુ પરિષદ, બજરંગ દળ તેમજ ભારતીય જનતા પાર્ટીના કાર્યકરોની ઉપસ્થિતિમાં મહાકાળી માતાના મંદિરનું ખાતમુહૂર્ત કરવામાં આવ્યું હતું.\n\nઆ પ્રસંગે ઉપસ્થિત લોકોએ પૂજા-અર્ચના કરી માતાજીના આશીર્વાદ મેળવ્યા હતા. 🙏🚩\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #MahakaliMata #VishvaHinduParishad #BajrangDal",
+        "hg": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!\n\nવિસનગરમાં વિશ્વ હિન્દુ પરિષદ, બજરંગ દળ તેમજ ભારતીય જનતા પાર્ટીના કાર્યકરોની ઉપસ્થિતિમાં મહાકાળી માતાના મંદિરનું ખાતમુહૂર્ત કરવામાં આવ્યું હતું.\n\nઆ પ્રસંગે ઉપસ્થિત લોકોએ પૂજા-અર્ચના કરી માતાજીના આશીર્વાદ મેળવ્યા હતા. 🙏🚩\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #MahakaliMata #VishvaHinduParishad #BajrangDal",
+        "gu": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!\n\nવિસનગરમાં વિશ્વ હિન્દુ પરિષદ, બજરંગ દળ તેમજ ભારતીય જનતા પાર્ટીના કાર્યકરોની ઉપસ્થિતિમાં મહાકાળી માતાના મંદિરનું ખાતમુહૂર્ત કરવામાં આવ્યું હતું.\n\nઆ પ્રસંગે ઉપસ્થિત લોકોએ પૂજા-અર્ચના કરી માતાજીના આશીર્વાદ મેળવ્યા હતા. 🙏🚩\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #MahakaliMata #VishvaHinduParishad #BajrangDal",
+        "hi": "🙏 વિસનગરમાં મહાકાળી માતાના મંદિરના નિર્માણ કાર્યનો શુભ પ્રારંભ!\n\nવિસનગરમાં વિશ્વ હિન્દુ પરિષદ, બજરંગ દળ તેમજ ભારતીય જનતા પાર્ટીના કાર્યકરોની ઉપસ્થિતિમાં મહાકાળી માતાના મંદિરનું ખાતમુહૂર્ત કરવામાં આવ્યું હતું.\n\nઆ પ્રસંગે ઉપસ્થિત લોકોએ પૂજા-અર્ચના કરી માતાજીના આશીર્વાદ મેળવ્યા હતા. 🙏🚩\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #MahakaliMata #VishvaHinduParishad #BajrangDal"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 9D AGO",
+      "views": "602 ♥",
+      "likesCount": 602,
+      "commentsCount": 21,
+      "timestamp": "2026-12-14T02:00:17+0000",
+      "image": "assets/ig/17917092435666581.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg6U-c8I0WC/"
+    },
+    {
+      "id": "ig-18115359173624622",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨",
+        "hg": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨",
+        "gu": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨",
+        "hi": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨"
+      },
+      "caption": {
+        "en": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨\n\n#visnagar #news #demolition#mahesana",
+        "hg": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨\n\n#visnagar #news #demolition#mahesana",
+        "gu": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨\n\n#visnagar #news #demolition#mahesana",
+        "hi": "વધુ અપડેટ માટે ફોલ્લો કરો 🚨\n\n#visnagar #news #demolition#mahesana"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 10D AGO",
+      "views": "1.3K ♥",
+      "likesCount": 1269,
+      "commentsCount": 13,
+      "timestamp": "2026-12-13T10:12:44+0000",
+      "image": "assets/ig/18115359173624622.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg4ojj0APPU/"
+    },
+    {
+      "id": "ig-17925618108465190",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar",
+        "hg": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar",
+        "gu": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar",
+        "hi": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar"
+      },
+      "caption": {
+        "en": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar \n\n#visnagar #news #demolition #mahesana #gujarat",
+        "hg": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar \n\n#visnagar #news #demolition #mahesana #gujarat",
+        "gu": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar \n\n#visnagar #news #demolition #mahesana #gujarat",
+        "hi": "નવી અપડેટ માટે ફોલો કરો ilovevisnagar \n\n#visnagar #news #demolition #mahesana #gujarat"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 10D AGO",
+      "views": "511 ♥",
+      "likesCount": 511,
+      "commentsCount": 3,
+      "timestamp": "2026-12-13T08:53:06+0000",
+      "image": "assets/ig/17925618108465190.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg4fhVqAe4m/"
+    },
+    {
+      "id": "ig-18105713336537512",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!",
+        "hg": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!",
+        "gu": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!",
+        "hi": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!"
+      },
+      "caption": {
+        "en": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!\n\nવિસનગરમાં ગુરુદ્વારા સાહિબ અને મહાકાળી માતાના મંદિરના ડિમોલિશન મામલે હવે મધ્યપ્રદેશના દેવાસ જિલ્લાના સતવાસ નગરથી શીખ સંગત વિસનગર પહોંચી છે.\n\nસંગતના સભ્યોએ આ સમગ્ર મામલે નારાજગી વ્યક્ત કરી હતી અને જવાબદાર લોકો સામે કડક કાર્યવાહી કરવાની માંગ કરી હતી.\n\nસાથે જ ગુરુ ગ્રંથ સાહિબની ગરિમા અને ધાર્મિક લાગણીઓનું સન્માન જળવાય તે જરૂરી હોવાનું જણાવ્યું હતું.\n\nહવે આ મામલે ન્યાય અને જવાબદારીની માંગ વધુ તેજ બની રહી છે.\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #Gurudwara #SikhCommunity #GujaratNews",
+        "hg": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!\n\nવિસનગરમાં ગુરુદ્વારા સાહિબ અને મહાકાળી માતાના મંદિરના ડિમોલિશન મામલે હવે મધ્યપ્રદેશના દેવાસ જિલ્લાના સતવાસ નગરથી શીખ સંગત વિસનગર પહોંચી છે.\n\nસંગતના સભ્યોએ આ સમગ્ર મામલે નારાજગી વ્યક્ત કરી હતી અને જવાબદાર લોકો સામે કડક કાર્યવાહી કરવાની માંગ કરી હતી.\n\nસાથે જ ગુરુ ગ્રંથ સાહિબની ગરિમા અને ધાર્મિક લાગણીઓનું સન્માન જળવાય તે જરૂરી હોવાનું જણાવ્યું હતું.\n\nહવે આ મામલે ન્યાય અને જવાબદારીની માંગ વધુ તેજ બની રહી છે.\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #Gurudwara #SikhCommunity #GujaratNews",
+        "gu": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!\n\nવિસનગરમાં ગુરુદ્વારા સાહિબ અને મહાકાળી માતાના મંદિરના ડિમોલિશન મામલે હવે મધ્યપ્રદેશના દેવાસ જિલ્લાના સતવાસ નગરથી શીખ સંગત વિસનગર પહોંચી છે.\n\nસંગતના સભ્યોએ આ સમગ્ર મામલે નારાજગી વ્યક્ત કરી હતી અને જવાબદાર લોકો સામે કડક કાર્યવાહી કરવાની માંગ કરી હતી.\n\nસાથે જ ગુરુ ગ્રંથ સાહિબની ગરિમા અને ધાર્મિક લાગણીઓનું સન્માન જળવાય તે જરૂરી હોવાનું જણાવ્યું હતું.\n\nહવે આ મામલે ન્યાય અને જવાબદારીની માંગ વધુ તેજ બની રહી છે.\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #Gurudwara #SikhCommunity #GujaratNews",
+        "hi": "🚨 વિસનગર ગુરુદ્વારા વિવાદમાં હવે મધ્યપ્રદેશની શીખ સંગતનો પણ વિરોધ!\n\nવિસનગરમાં ગુરુદ્વારા સાહિબ અને મહાકાળી માતાના મંદિરના ડિમોલિશન મામલે હવે મધ્યપ્રદેશના દેવાસ જિલ્લાના સતવાસ નગરથી શીખ સંગત વિસનગર પહોંચી છે.\n\nસંગતના સભ્યોએ આ સમગ્ર મામલે નારાજગી વ્યક્ત કરી હતી અને જવાબદાર લોકો સામે કડક કાર્યવાહી કરવાની માંગ કરી હતી.\n\nસાથે જ ગુરુ ગ્રંથ સાહિબની ગરિમા અને ધાર્મિક લાગણીઓનું સન્માન જળવાય તે જરૂરી હોવાનું જણાવ્યું હતું.\n\nહવે આ મામલે ન્યાય અને જવાબદારીની માંગ વધુ તેજ બની રહી છે.\n\n📍 વિસનગર, મહેસાણા\n\n#Visnagar #VisnagarNews #Gurudwara #SikhCommunity #GujaratNews"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 10D AGO",
+      "views": "1.7K ♥",
+      "likesCount": 1714,
+      "commentsCount": 26,
+      "timestamp": "2026-12-13T07:25:41+0000",
+      "image": "assets/ig/18105713336537512.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg4VUXAADFj/"
+    },
+    {
+      "id": "ig-18135871132867542",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "ફોલ્લો ilovevisnagar",
+        "hg": "ફોલ્લો ilovevisnagar",
+        "gu": "ફોલ્લો ilovevisnagar",
+        "hi": "ફોલ્લો ilovevisnagar"
+      },
+      "caption": {
+        "en": "ફોલ્લો ilovevisnagar \n\n#visnagar #news #visnagardemolition #mahesana #gujarat",
+        "hg": "ફોલ્લો ilovevisnagar \n\n#visnagar #news #visnagardemolition #mahesana #gujarat",
+        "gu": "ફોલ્લો ilovevisnagar \n\n#visnagar #news #visnagardemolition #mahesana #gujarat",
+        "hi": "ફોલ્લો ilovevisnagar \n\n#visnagar #news #visnagardemolition #mahesana #gujarat"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 10D AGO",
+      "views": "38.9K ♥",
+      "likesCount": 38851,
+      "commentsCount": 780,
+      "timestamp": "2026-12-13T06:51:28+0000",
+      "image": "assets/ig/18135871132867542.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg4Rg8cTKWS/"
+    },
+    {
+      "id": "ig-18036548783681582",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨",
+        "hg": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨",
+        "gu": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨",
+        "hi": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨"
+      },
+      "caption": {
+        "en": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨\n\n#visnagar #news#demolition",
+        "hg": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨\n\n#visnagar #news#demolition",
+        "gu": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨\n\n#visnagar #news#demolition",
+        "hi": "વિસનગર માં ગુરુદ્વારા નો મામલો વધુ ગરમાયો 🚨\n\n#visnagar #news#demolition"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 10D AGO",
+      "views": "19.9K ♥",
+      "likesCount": 19937,
+      "commentsCount": 558,
+      "timestamp": "2026-12-13T06:28:37+0000",
+      "image": "assets/ig/18036548783681582.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg4O9XXA9GS/"
+    },
+    {
+      "id": "ig-18035641919683067",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "Live Reel from Visnagar",
+        "hg": "Live Reel from Visnagar",
+        "gu": "Live Reel from Visnagar",
+        "hi": "Live Reel from Visnagar"
+      },
+      "caption": {
+        "en": "",
+        "hg": "",
+        "gu": "",
+        "hi": ""
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 10D AGO",
+      "views": "224 ♥",
+      "likesCount": 224,
+      "commentsCount": 4,
+      "timestamp": "2026-12-12T15:55:14+0000",
+      "image": "assets/ig/18035641919683067.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg2q213A8Dv/"
+    },
+    {
+      "id": "ig-18124287911051701",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥",
+        "hg": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥",
+        "gu": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥",
+        "hi": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥"
+      },
+      "caption": {
+        "en": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥\n\n#visnagar #mahesana #india #viral #news",
+        "hg": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥\n\n#visnagar #mahesana #india #viral #news",
+        "gu": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥\n\n#visnagar #mahesana #india #viral #news",
+        "hi": "તારીખ 14&15 ના તૈયાર થઇ જજો 😱🔥\n\n#visnagar #mahesana #india #viral #news"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 11D AGO",
+      "views": "68 ♥",
+      "likesCount": 68,
+      "commentsCount": 3,
+      "timestamp": "2026-12-12T04:16:29+0000",
+      "image": "assets/ig/18124287911051701.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg1a_Pkgw3c/"
+    },
+    {
+      "id": "ig-18418526842088342",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!",
+        "hg": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!",
+        "gu": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!",
+        "hi": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!"
+      },
+      "caption": {
+        "en": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!\n\nDyCM હર્ષ સંઘવીની મધ્યસ્થી બાદ વિસનગરમાં શીખ સમાજ માટે નવા ગુરુદ્વારાના નિર્માણનો નિર્ણય.",
+        "hg": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!\n\nDyCM હર્ષ સંઘવીની મધ્યસ્થી બાદ વિસનગરમાં શીખ સમાજ માટે નવા ગુરુદ્વારાના નિર્માણનો નિર્ણય.",
+        "gu": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!\n\nDyCM હર્ષ સંઘવીની મધ્યસ્થી બાદ વિસનગરમાં શીખ સમાજ માટે નવા ગુરુદ્વારાના નિર્માણનો નિર્ણય.",
+        "hi": "20 વર્ષ જૂના ગુરુદ્વારા વિવાદનો આવ્યો સુખદ અંત!\n\nDyCM હર્ષ સંઘવીની મધ્યસ્થી બાદ વિસનગરમાં શીખ સમાજ માટે નવા ગુરુદ્વારાના નિર્માણનો નિર્ણય."
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 11D AGO",
+      "views": "301 ♥",
+      "likesCount": 301,
+      "commentsCount": 6,
+      "timestamp": "2026-12-11T16:03:59+0000",
+      "image": "assets/ig/18418526842088342.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg0HMk7gLKj/"
+    },
+    {
+      "id": "ig-17959385160325453",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજ…",
+        "hg": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજ…",
+        "gu": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજ…",
+        "hi": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજ…"
+      },
+      "caption": {
+        "en": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજે DyCM હર્ષ સંઘવી વિસનગરની મુલાકાતે\n\nITI ચોકડી પાસે 20 વર્ષ જૂનું દબાણ હટાવવા જતાં શીખ સમુદાયનો ઉગ્ર વિરોધ અને હોબાળો\n\nગુજરાત ભાજપ પ્રભારી તરુણ ચુગે સ્થાનિક નેતાઓ સાથે હર્ષ સંઘવીને વીડિયો કોલ કરી મામલાની ગંભીરતા જણાવી\n\nવિસનગર શહેરના ITI ચોકડીથી રામદેવપીર મંદિર તરફ જતા માર્ગ પર આવેલું 20 વર્ષ જૂનું દબાણ તંત્ર દ્વારા દૂર કરવામાં આવતાં સર્જાયેલો વિવાદ હવે રાજ્ય અને રાષ્ટ્રીય સ્તરે પહોંચ્યો છે. ગુરુદ્વારા અને કાલકા માતાના મંદિર સહિતનાં બાંધકામો તોડી પાડવામાં આવતાં શીખ (સિકલીગર) સમુદાયમાં ભારે રોષ જોવા મળી રહ્યો છે. આ મામલે પંજાબના સ્થાનિક નેતાઓને સાથે રાખી ગુજરાત ભાજપના પ્રભારી તરુણ ચુગે નાયબ મુખ્યમંત્રી (DyCM) હર્ષ સંઘવી સાથે 5 મિનિટ વીડિયો કોલ પર વાતચીત કરી હતી. જેના અનુસંધાનમાં પરિસ્થિતિનો તાગ મેળવવા અને સમાજના આગેવાનો સાથે સંવાદ કરવા આજે DyCM હર્ષ સંઘવી વિસનગર ખાત�",
+        "hg": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજે DyCM હર્ષ સંઘવી વિસનગરની મુલાકાતે\n\nITI ચોકડી પાસે 20 વર્ષ જૂનું દબાણ હટાવવા જતાં શીખ સમુદાયનો ઉગ્ર વિરોધ અને હોબાળો\n\nગુજરાત ભાજપ પ્રભારી તરુણ ચુગે સ્થાનિક નેતાઓ સાથે હર્ષ સંઘવીને વીડિયો કોલ કરી મામલાની ગંભીરતા જણાવી\n\nવિસનગર શહેરના ITI ચોકડીથી રામદેવપીર મંદિર તરફ જતા માર્ગ પર આવેલું 20 વર્ષ જૂનું દબાણ તંત્ર દ્વારા દૂર કરવામાં આવતાં સર્જાયેલો વિવાદ હવે રાજ્ય અને રાષ્ટ્રીય સ્તરે પહોંચ્યો છે. ગુરુદ્વારા અને કાલકા માતાના મંદિર સહિતનાં બાંધકામો તોડી પાડવામાં આવતાં શીખ (સિકલીગર) સમુદાયમાં ભારે રોષ જોવા મળી રહ્યો છે. આ મામલે પંજાબના સ્થાનિક નેતાઓને સાથે રાખી ગુજરાત ભાજપના પ્રભારી તરુણ ચુગે નાયબ મુખ્યમંત્રી (DyCM) હર્ષ સંઘવી સાથે 5 મિનિટ વીડિયો કોલ પર વાતચીત કરી હતી. જેના અનુસંધાનમાં પરિસ્થિતિનો તાગ મેળવવા અને સમાજના આગેવાનો સાથે સંવાદ કરવા આજે DyCM હર્ષ સંઘવી વિસનગર ખાત�",
+        "gu": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજે DyCM હર્ષ સંઘવી વિસનગરની મુલાકાતે\n\nITI ચોકડી પાસે 20 વર્ષ જૂનું દબાણ હટાવવા જતાં શીખ સમુદાયનો ઉગ્ર વિરોધ અને હોબાળો\n\nગુજરાત ભાજપ પ્રભારી તરુણ ચુગે સ્થાનિક નેતાઓ સાથે હર્ષ સંઘવીને વીડિયો કોલ કરી મામલાની ગંભીરતા જણાવી\n\nવિસનગર શહેરના ITI ચોકડીથી રામદેવપીર મંદિર તરફ જતા માર્ગ પર આવેલું 20 વર્ષ જૂનું દબાણ તંત્ર દ્વારા દૂર કરવામાં આવતાં સર્જાયેલો વિવાદ હવે રાજ્ય અને રાષ્ટ્રીય સ્તરે પહોંચ્યો છે. ગુરુદ્વારા અને કાલકા માતાના મંદિર સહિતનાં બાંધકામો તોડી પાડવામાં આવતાં શીખ (સિકલીગર) સમુદાયમાં ભારે રોષ જોવા મળી રહ્યો છે. આ મામલે પંજાબના સ્થાનિક નેતાઓને સાથે રાખી ગુજરાત ભાજપના પ્રભારી તરુણ ચુગે નાયબ મુખ્યમંત્રી (DyCM) હર્ષ સંઘવી સાથે 5 મિનિટ વીડિયો કોલ પર વાતચીત કરી હતી. જેના અનુસંધાનમાં પરિસ્થિતિનો તાગ મેળવવા અને સમાજના આગેવાનો સાથે સંવાદ કરવા આજે DyCM હર્ષ સંઘવી વિસનગર ખાત�",
+        "hi": "વિસનગરમાં ગુરુદ્વારા ડિમોલિશન વિવાદ વકર્યો: પંજાબના નેતાઓની રજૂઆત બાદ આજે DyCM હર્ષ સંઘવી વિસનગરની મુલાકાતે\n\nITI ચોકડી પાસે 20 વર્ષ જૂનું દબાણ હટાવવા જતાં શીખ સમુદાયનો ઉગ્ર વિરોધ અને હોબાળો\n\nગુજરાત ભાજપ પ્રભારી તરુણ ચુગે સ્થાનિક નેતાઓ સાથે હર્ષ સંઘવીને વીડિયો કોલ કરી મામલાની ગંભીરતા જણાવી\n\nવિસનગર શહેરના ITI ચોકડીથી રામદેવપીર મંદિર તરફ જતા માર્ગ પર આવેલું 20 વર્ષ જૂનું દબાણ તંત્ર દ્વારા દૂર કરવામાં આવતાં સર્જાયેલો વિવાદ હવે રાજ્ય અને રાષ્ટ્રીય સ્તરે પહોંચ્યો છે. ગુરુદ્વારા અને કાલકા માતાના મંદિર સહિતનાં બાંધકામો તોડી પાડવામાં આવતાં શીખ (સિકલીગર) સમુદાયમાં ભારે રોષ જોવા મળી રહ્યો છે. આ મામલે પંજાબના સ્થાનિક નેતાઓને સાથે રાખી ગુજરાત ભાજપના પ્રભારી તરુણ ચુગે નાયબ મુખ્યમંત્રી (DyCM) હર્ષ સંઘવી સાથે 5 મિનિટ વીડિયો કોલ પર વાતચીત કરી હતી. જેના અનુસંધાનમાં પરિસ્થિતિનો તાગ મેળવવા અને સમાજના આગેવાનો સાથે સંવાદ કરવા આજે DyCM હર્ષ સંઘવી વિસનગર ખાત�"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 11D AGO",
+      "views": "355 ♥",
+      "likesCount": 355,
+      "commentsCount": 5,
+      "timestamp": "2026-12-11T15:44:25+0000",
+      "image": "assets/ig/17959385160325453.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg0E5eGATH_/"
+    },
+    {
+      "id": "ig-17909220360356485",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવ…",
+        "hg": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવ…",
+        "gu": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવ…",
+        "hi": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવ…"
+      },
+      "caption": {
+        "en": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવી અને મંત્રી ઋષિકેશ પટેલ શીખ સમુદાયના લોકો સાથે મુલાકાત કરી\n\nFollow for more ilovevisnagar \n\n#visnagar #news #ᴠɪsɴᴀɢᴀʀ #mahesana",
+        "hg": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવી અને મંત્રી ઋષિકેશ પટેલ શીખ સમુદાયના લોકો સાથે મુલાકાત કરી\n\nFollow for more ilovevisnagar \n\n#visnagar #news #ᴠɪsɴᴀɢᴀʀ #mahesana",
+        "gu": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવી અને મંત્રી ઋષિકેશ પટેલ શીખ સમુદાયના લોકો સાથે મુલાકાત કરી\n\nFollow for more ilovevisnagar \n\n#visnagar #news #ᴠɪsɴᴀɢᴀʀ #mahesana",
+        "hi": "વિસનગરમાં ગુરુદ્વારા તોડી પાડવાના વિવાદ વચ્ચે, ગૃહ રાજ્યમંત્રી હર્ષ સંઘવી અને મંત્રી ઋષિકેશ પટેલ શીખ સમુદાયના લોકો સાથે મુલાકાત કરી\n\nFollow for more ilovevisnagar \n\n#visnagar #news #ᴠɪsɴᴀɢᴀʀ #mahesana"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 11D AGO",
+      "views": "401 ♥",
+      "likesCount": 401,
+      "commentsCount": 7,
+      "timestamp": "2026-12-11T15:10:56+0000",
+      "image": "assets/ig/17909220360356485.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dg0BBTDz0Qw/"
+    },
+    {
+      "id": "ig-17887477974627184",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "લોન લેવામાં 50% ફાયદો 🔥😱",
+        "hg": "લોન લેવામાં 50% ફાયદો 🔥😱",
+        "gu": "લોન લેવામાં 50% ફાયદો 🔥😱",
+        "hi": "લોન લેવામાં 50% ફાયદો 🔥😱"
+      },
+      "caption": {
+        "en": "લોન લેવામાં 50% ફાયદો 🔥😱\n\n#visnagar #mahesana #news #instgram #viral",
+        "hg": "લોન લેવામાં 50% ફાયદો 🔥😱\n\n#visnagar #mahesana #news #instgram #viral",
+        "gu": "લોન લેવામાં 50% ફાયદો 🔥😱\n\n#visnagar #mahesana #news #instgram #viral",
+        "hi": "લોન લેવામાં 50% ફાયદો 🔥😱\n\n#visnagar #mahesana #news #instgram #viral"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 12D AGO",
+      "views": "1.2K ♥",
+      "likesCount": 1164,
+      "commentsCount": 6,
+      "timestamp": "2026-12-11T06:32:18+0000",
+      "image": "assets/ig/17887477974627184.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/DgzFuylg2FP/"
+    },
+    {
+      "id": "ig-18138700528864290",
+      "source": "instagram",
+      "isReel": true,
+      "featured": false,
+      "status": "posted",
+      "category": "culture",
+      "title": {
+        "en": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱",
+        "hg": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱",
+        "gu": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱",
+        "hi": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱"
+      },
+      "caption": {
+        "en": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱\n\n#visnagar #viral #new #news #mahesana",
+        "hg": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱\n\n#visnagar #viral #new #news #mahesana",
+        "gu": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱\n\n#visnagar #viral #new #news #mahesana",
+        "hi": "વિસનગરવાસીઓ તૈયાર થઇ જજો 🔥😱\n\n#visnagar #viral #new #news #mahesana"
+      },
+      "location": "Visnagar, Gujarat",
+      "schedule": "POSTED · 13D AGO",
+      "views": "63 ♥",
+      "likesCount": 63,
+      "commentsCount": 0,
+      "timestamp": "2026-12-10T10:57:15+0000",
+      "image": "assets/ig/18138700528864290.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/Dgw_GqlgPEM/"
+    }
+  ],
   "promos": []
 }
